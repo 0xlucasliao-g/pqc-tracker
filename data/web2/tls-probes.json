@@ -1,0 +1,336 @@
+{
+ "probed_at": "2026-12-09T01:19Z",
+ "tool": "tools/probe_tls.py (OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026))",
+ "method": "Handshake offering only X25519MLKEM768 (support test) plus one offering X25519MLKEM768:X25519:P-256 (default pick).",
+ "results": [
+  {
+   "company": "apple",
+   "host": "www.apple.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "apple",
+   "host": "www.icloud.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "aws",
+   "host": "kms.us-east-1.amazonaws.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "aws",
+   "host": "aws.amazon.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "gcp",
+   "host": "www.googleapis.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "gcp",
+   "host": "cloud.google.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "azure",
+   "host": "management.azure.com",
+   "pq_supported": false,
+   "negotiated_when_offered_with_classical": "prime256v1",
+   "error": "handshake failed"
+  },
+  {
+   "company": "azure",
+   "host": "azure.microsoft.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "oracle",
+   "host": "www.oracle.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "oracle",
+   "host": "cloud.oracle.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "ibm",
+   "host": "www.ibm.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "ibm",
+   "host": "cloud.ibm.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "alibaba",
+   "host": "www.alibabacloud.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "cloudflare",
+   "host": "www.cloudflare.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "akamai",
+   "host": "www.akamai.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "fastly",
+   "host": "www.fastly.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "windows",
+   "host": "www.microsoft.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "android",
+   "host": "developer.android.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "samsung",
+   "host": "www.samsung.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "openssl",
+   "host": "www.openssl.org",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "openssl",
+   "host": "www.openssh.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "signal",
+   "host": "signal.org",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "meta",
+   "host": "www.whatsapp.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "meta",
+   "host": "www.facebook.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "zoom",
+   "host": "zoom.us",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "letsencrypt",
+   "host": "acme-v02.api.letsencrypt.org",
+   "pq_supported": false,
+   "negotiated_when_offered_with_classical": "X25519",
+   "error": "alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40"
+  },
+  {
+   "company": "letsencrypt",
+   "host": "letsencrypt.org",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "digicert",
+   "host": "www.digicert.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "sectigo",
+   "host": "www.sectigo.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "okta",
+   "host": "www.okta.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "okta",
+   "host": "login.okta.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "thales",
+   "host": "cpl.thalesgroup.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "entrust",
+   "host": "www.entrust.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "utimaco",
+   "host": "utimaco.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "visa",
+   "host": "www.visa.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "visa",
+   "host": "developer.visa.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "mastercard",
+   "host": "www.mastercard.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "mastercard",
+   "host": "developer.mastercard.com",
+   "pq_supported": false,
+   "negotiated_when_offered_with_classical": null,
+   "error": "alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40"
+  },
+  {
+   "company": "paypal",
+   "host": "www.paypal.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "paypal",
+   "host": "api-m.paypal.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "stripe",
+   "host": "api.stripe.com",
+   "pq_supported": false,
+   "negotiated_when_offered_with_classical": "X25519",
+   "error": "alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40"
+  },
+  {
+   "company": "stripe",
+   "host": "dashboard.stripe.com",
+   "pq_supported": false,
+   "negotiated_when_offered_with_classical": "X25519",
+   "error": "alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40"
+  },
+  {
+   "company": "stripe",
+   "host": "checkout.stripe.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "swift",
+   "host": "www.swift.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "intel",
+   "host": "www.intel.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "nxp",
+   "host": "www.nxp.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  },
+  {
+   "company": "infineon",
+   "host": "www.infineon.com",
+   "pq_supported": true,
+   "negotiated_when_offered_with_classical": "X25519MLKEM768",
+   "error": null
+  }
+ ]
+}
