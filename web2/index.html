@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web2 Post-Quantum Readiness Tracker</title>
+  <meta name="description" content="Independent tracker of post-quantum cryptography research and deployment across major technology companies, by web2 cryptographic layer.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='4' fill='%2338bdf8'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5' fill='none' stroke='%2338bdf8' stroke-width='1.6'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5' transform='rotate(60 16 16)' fill='none' stroke='%2338bdf8' stroke-width='1.6'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5' transform='rotate(120 16 16)' fill='none' stroke='%2338bdf8' stroke-width='1.6'/%3E%3C/svg%3E">
+  <script>try{var t=localStorage.getItem("pqc-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/web2.css">
+</head>
+<body>
+  <a class="skip" href="#overview">Skip to content</a>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../" aria-label="Post-Quantum Readiness Tracker, home">
+        <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><circle cx="16" cy="16" r="3.4" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="16" cy="16" rx="13" ry="5"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(120 16 16)"/></g></svg>
+        <span>PQ Tracker</span>
+      </a>
+      <nav class="sitetabs" aria-label="Tracker sections">
+        <a href="../">Home</a>
+        <a href="../web3/">Web3</a>
+        <a href="../web2/" aria-current="page">Web2</a>
+      </nav>
+      <span class="topbar-spacer"></span>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme" title="Toggle theme">
+        <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="subnav"><div class="wrap"><nav class="nav" id="nav" aria-label="Sections on this page">
+        <a href="#overview">Overview</a>
+        <a href="#matrix">Matrix</a>
+        <a href="#company-cards">Companies</a>
+        <a href="#standards">Standards</a>
+        <a href="#details">Details</a>
+        <a href="#companies">Drill-down</a>
+        <a href="#probes">Live probe</a>
+        <a href="#algorithms">Algorithms</a>
+        <a href="#changelog">Changelog</a>
+        <a href="#methodology">Method</a>
+      </nav></div></div>
+  </header>
+
+  <main id="top">
+    <div class="wrap latest-wrap" id="latest-update" hidden></div>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <div class="badges">
+            <span class="badge live"><i class="dot"></i><span id="last-updated">Loading…</span></span>
+            <span class="badge" id="hero-scope"></span>
+          </div>
+          <h1 id="hero-title">Web2 Post-Quantum <span class="grad">Readiness Tracker</span></h1>
+          <p class="thesis">Every handshake, certificate, firmware signature and stored key behind the internet's biggest platforms: what a quantum computer breaks, and what each company has <em>actually shipped</em>, made <em>available</em>, or only <em>announced</em>.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#matrix">Explore the matrix
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn" href="#standards">Standards &amp; deadlines</a>
+          </div>
+        </div>
+        <div class="hero-meter glass" id="hero-meter" aria-live="polite"></div>
+      </div>
+      <div class="wrap">
+        <div class="stats" id="summary-cards"></div>
+      </div>
+    </section>
+
+    <div class="wrap content">
+      <noscript><p class="notice">This dashboard renders from <a href="../data/web2/pqc-web2.json">data/web2/pqc-web2.json</a> and needs JavaScript.</p></noscript>
+      <div id="load-error" class="notice error" hidden></div>
+
+      <section id="overview" class="panel reveal" aria-labelledby="overview-h">
+        <div class="sec-head"><span class="sec-icon" data-icon="pulse"></span><div><h2 id="overview-h">Why now</h2><p class="sub">Recent events shaping the migration timeline.</p></div></div>
+        <div class="context" id="context"></div>
+      </section>
+
+      <section id="matrix" class="panel reveal" aria-labelledby="matrix-h">
+        <div class="sec-head"><span class="sec-icon" data-icon="grid"></span><div><h2 id="matrix-h">Company × crypto-layer matrix</h2><p class="sub">Each cell is coloured by the <em>most advanced</em> status among that layer's tracked components; “lowest:” shows the least-ready one when they differ (e.g. default-on APIs but opt-in load balancers). Hover for every component, click to filter the table below. “–” means nothing tracked there yet, not “safe”.</p></div></div>
+        <div class="tierrow" id="tierrow"></div>
+        <div class="legend" id="legend"></div>
+        <div class="table-scroll"><table class="heatmap" id="heatmap"></table></div>
+      </section>
+
+      <section id="company-cards" class="reveal" aria-labelledby="cc-h">
+        <div class="sec-head"><span class="sec-icon" data-icon="layers"></span><div><h2 id="cc-h">Companies at a glance</h2><p class="sub">Deployment mix across each company's tracked components. Filter by segment; select a company for its full lifecycle.</p></div></div>
+        <div class="seg-chips" id="seg-chips" role="group" aria-label="Filter by segment"></div>
+        <div class="chain-grid" id="company-grid"></div>
+      </section>
+
+      <section id="standards" class="panel reveal" aria-labelledby="standards-h">
+        <div class="sec-head"><span class="sec-icon" data-icon="clock"></span><div><h2 id="standards-h">Standards &amp; regulation timeline</h2><p class="sub">NIST, NSA, IETF, CA/Browser Forum, EU, UK and US deadlines. Red entries are future deadlines.</p></div></div>
+        <div class="tl-filter seg-chips" id="tl-filter" role="group" aria-label="Filter timeline"></div>
+        <ol class="timeline" id="timeline"></ol>
+      </section>
+
+      <section id="details" class="panel reveal" aria-labelledby="details-h">
+        <div class="sec-head"><span class="sec-icon" data-icon="table"></span><div><h2 id="details-h">Detail table</h2><p class="sub">Every component with the vulnerable primitive, the proposal, what has shipped, and sources. Click a column header to sort.</p></div></div>
+        <form class="filters" id="filters" onsubmit="return false">
+          <label>Segment <select id="f-seg"><option value="">All</option></select></label>
+          <label>Company <select id="f-company"><option value="">All</option></select></label>
+          <label>Layer <select id="f-layer"><option value="">All</option></select></label>
+          <label>Deployment <select id="f-tier"><option value="">All</option></select></label>
+          <label>Status <select id="f-status"><option value="">All</option></select></label>
+          <label class="grow">Search <input type="search" id="f-q" placeholder="ML-KEM, MTC, firmware, opt-in…"></label>
+          <button type="button" class="btn small" id="f-reset">Reset</button>
+        </form>
+        <p class="hint mono" id="row-count"></p>
+        <div class="table-scroll"><table class="data stack" id="detail-table">
+          <thead><tr>
+            <th data-sort="company" scope="col">Company</th>
+            <th data-sort="layer" scope="col">Layer</th>
+            <th data-sort="component" scope="col">Component</th>
+            <th scope="col">Vulnerable</th>
+            <th scope="col">Proposed</th>
+            <th scope="col">Shipped / confirmed</th>
+            <th data-sort="status" scope="col">Status</th>
+            <th scope="col">Sources</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table></div>
+      </section>
+
+      <section id="companies" class="panel reveal" aria-labelledby="companies-h">
+        <div class="sec-head"><span class="sec-icon" data-icon="route"></span><div><h2 id="companies-h">Per-company drill-down</h2><p class="sub">The full crypto lifecycle for one company.</p></div></div>
+        <div class="chain-tabs" id="company-tabs" role="tablist"></div>
+        <div id="company-detail"></div>
+      </section>
+
+      <section id="probes" class="panel reveal" aria-labelledby="probes-h">
+        <div class="sec-head"><span class="sec-icon" data-icon="pulse"></span><div><h2 id="probes-h">Live TLS probe</h2><p class="sub" id="probe-sub">Can each company's public endpoints complete a TLS 1.3 handshake using only hybrid ML-KEM?</p></div></div>
+        <div class="table-scroll"><table class="data stack" id="probe-table">
+          <thead><tr><th scope="col">Company</th><th scope="col">Host</th><th scope="col">X25519MLKEM768 only</th><th scope="col">Picks when classical also offered</th><th scope="col">Note</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+      </section>
+
+      <section id="algorithms" class="panel reveal" aria-labelledby="algorithms-h">
+        <div class="sec-head"><span class="sec-icon" data-icon="atom"></span><div><h2 id="algorithms-h">Algorithm reference</h2><p class="sub">What each quantum algorithm does to the primitives web infrastructure uses, and the standard replacements.</p></div></div>
+        <div class="duo">
+          <div class="duo-card shor"><h3>Shor's algorithm <span class="tag-red">breaks</span></h3><p>Solves factoring and discrete logarithms in polynomial time, so RSA, Diffie-Hellman and every elliptic-curve scheme (ECDH, ECDSA, EdDSA) fall outright. TLS key exchange, certificates, code signing and roots of trust all need replacing.</p></div>
+          <div class="duo-card grover"><h3>Grover's algorithm <span class="tag-amber">weakens</span></h3><p>Only a quadratic speed-up for brute-force search: AES and SHA-2/3 lose roughly half their security bits. AES-256 and SHA-256+ stay adequate, so stored data is safe if its keys are.</p></div>
+        </div>
+        <div id="algo-groups"></div>
+      </section>
+
+      <section id="changelog" class="panel reveal" aria-labelledby="changelog-h">
+        <div class="sec-head"><span class="sec-icon" data-icon="clock"></span><div><h2 id="changelog-h">Changelog</h2><p class="sub">Daily scan results, newest first.</p></div></div>
+        <ol class="changelog" id="changelog-list"></ol>
+      </section>
+
+      <section id="methodology" class="panel reveal" aria-labelledby="methodology-h">
+        <div class="sec-head"><span class="sec-icon" data-icon="book"></span><div><h2 id="methodology-h">Methodology &amp; sources</h2><p class="sub">How companies, layers and statuses are defined.</p></div></div>
+        <div id="methodology-body"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Independent, vendor-neutral tracker. Data: <a href="../data/web2/pqc-web2.json">pqc-web2.json</a> · <a href="../data/web2/tls-probes.json">tls-probes.json</a> · <a href="../data/web2/changelog.json">changelog.json</a> · <a href="../data/web2/latest-update.json">latest-update.json</a>. <a href="../">Home</a> · <a href="../web3/">Web3 tracker</a> · <a href="../web2/">Web2 tracker</a></p>
+      <p>Not security advice: statuses summarise public statements and documentation; always check the linked primary sources. Claims marked <span class="unconf">Unconfirmed</span> rest only on secondary reports.</p>
+    </div>
+  </footer>
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+  <script src="../assets/common.js"></script>
+  <script src="../assets/web2.js" defer></script>
+</body>
+</html>
