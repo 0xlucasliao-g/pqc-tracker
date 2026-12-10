@@ -74,7 +74,7 @@
   function icon(name, size) {
     return '<svg viewBox="0 0 24 24" width="' + (size || 20) + '" height="' + (size || 20) + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || "") + "</svg>";
   }
-  var STATUS_COLOR = { "Confirmed solution": "#15803d", "Proposed": "#2563eb", "In research": "#f59e0b", "No solution": "#dc2626", "Unknown": "#64748b", "Not required": "#2f6f60" };
+  var STATUS_COLOR = { "Confirmed solution": "var(--c-confirmed)", "Proposed": "var(--c-proposed)", "In research": "var(--c-research)", "No solution": "var(--c-none)", "Unknown": "var(--c-unknown)", "Not required": "var(--c-notreq)" };
 
 
   /* Latest Update banner: rendered by assets/common.js */
@@ -181,7 +181,7 @@
     }).join("");
     $("#hero-meter").innerHTML =
       '<div class="meter"><svg viewBox="0 0 200 200" role="img" aria-label="' + pct + ' percent of chain and stage cells use Shor-broken cryptography">' +
-      '<defs><linearGradient id="mgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#f87171"/></linearGradient></defs>' +
+      '<defs><linearGradient id="mgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE900"/><stop offset="1" stop-color="#F8545F"/></linearGradient></defs>' +
       '<circle class="track" cx="100" cy="100" r="80" fill="none" stroke-width="14"/>' +
       '<circle id="meter-arc" class="arc" cx="100" cy="100" r="80" fill="none" stroke-width="14" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '" data-final="' + (C * (1 - pct / 100)).toFixed(1) + '"/></svg>' +
       '<div class="center"><div class="pct"><span data-count="' + pct + '">0</span><small>%</small></div><div class="cap">Shor-exposed</div></div></div>' +
@@ -231,7 +231,7 @@
   function renderLegend() {
     $("#legend").innerHTML = STATUS_ORDER.slice().reverse().map(function (s) {
       return '<span><i class="swatch ' + statusClass(s) + '"></i>' + esc(s) + "</span>";
-    }).join("") + '<span><i class="swatch" style="background:#fafafa"></i>No component at this stage</span>';
+    }).join("") + '<span><i class="swatch swatch-na"></i>No component at this stage</span>';
   }
 
   /* ---------- Heatmap ---------- */
