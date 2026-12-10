@@ -11,18 +11,19 @@
   /* BNB Chain brand */
   --bnb-logo:#F0B90B;            /* brand-guidelines yellow (logo) */
   --bnb-yellow:#FFE900;          /* yellow 500: site "brand" colour (CTA buttons, highlighted headings) */
-  /* status palette (same in both themes; each text colour meets AA on its chip) */
-  --c-complete:#115F39;--c-complete-t:#FFFFFF;   /* green 900 */
-  --c-default:#0E8149;--c-default-t:#FFFFFF;     /* green 800 */
-  --c-confirmed:#0E8149;--c-confirmed-t:#FFFFFF; /* green 800 */
-  --c-partial:#8CF2C1;--c-partial-t:#143D29;     /* green 300 / green 1000 */
-  --c-optin:#FFF68F;--c-optin-t:#665800;         /* yellow 300 / yellow 1000 */
-  --c-testing:#FFBA89;--c-testing-t:#5C2600;     /* orange 300 / orange 900 */
-  --c-proposed:#FF8A38;--c-proposed-t:#3D1A00;   /* orange 500 / orange 1000 */
-  --c-research:#BC4E00;--c-research-t:#FFFFFF;   /* orange 700 */
-  --c-none:#D31724;--c-none-t:#FFFFFF;           /* red 700 */
-  --c-unknown:#8C8F9B;--c-unknown-t:#181A1E;     /* graphite 500 / graphite 900 */
-  --c-notreq:#373943;--c-notreq-t:#E1E2E5;       /* graphite 700 / graphite 300 */
+  /* status palette: a bad-to-good ramp red -> orange -> yellow -> lime -> light green -> green -> dark green,
+     plus two neutral greys (Unknown, Not required). Same in both themes; each text colour meets AA on its chip. */
+  --c-none:#D31724;--c-none-t:#FFFFFF;           /* No solution: red 700 */
+  --c-research:#FF8A38;--c-research-t:#3D1A00;   /* In research: orange 500 / orange 1000 */
+  --c-proposed:#F0B90B;--c-proposed-t:#181A1E;   /* Proposed: BNB logo yellow */
+  --c-testing:#C6E85A;--c-testing-t:#2A3D00;     /* Testing: lime (off-palette, between yellow and green) */
+  --c-optin:#8CF2C1;--c-optin-t:#143D29;         /* Available (opt-in): green 300 / green 1000 */
+  --c-partial:#18DC7E;--c-partial-t:#143D29;     /* Partially deployed: green 500 / green 1000 */
+  --c-default:#0E8149;--c-default-t:#FFFFFF;     /* Default on: green 800 */
+  --c-confirmed:#0E8149;--c-confirmed-t:#FFFFFF; /* Confirmed solution: green 800 */
+  --c-complete:#115F39;--c-complete-t:#FFFFFF;   /* Complete: green 900 */
+  --c-unknown:#8C8F9B;--c-unknown-t:#181A1E;     /* Unknown: graphite 500 (neutral) */
+  --c-notreq:#373943;--c-notreq-t:#E1E2E5;       /* Not required: graphite 700 (neutral) */
 }
 html[data-theme="dark"]{
   --bg:#14151A;--bg2:#14151A;--panel:rgba(24,26,30,.82);--panel-solid:#181A1E;--panel2:rgba(247,247,248,.04);
@@ -35,6 +36,7 @@ html[data-theme="dark"]{
   --shor:#FF7A84;--grover:#FFA260;--ok:#18DC7E;
   --chip-edge:rgba(255,255,255,.16);
   --warn:#FFA260;
+  --unconf:#C4C5CB;              /* Unconfirmed: neutral dashed outline, kept apart from the orange "In research" */
 }
 html[data-theme="light"]{
   --bg:#FFFFFF;--bg2:#F7F7F8;--panel:rgba(255,255,255,.86);--panel-solid:#FFFFFF;--panel2:#F7F7F8;
@@ -47,6 +49,7 @@ html[data-theme="light"]{
   --shor:#A91E27;--grover:#933D00;--ok:#0E8149;
   --chip-edge:rgba(24,26,30,.16);
   --warn:#933D00;
+  --unconf:#5C5F6A;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -311,7 +314,7 @@ code{font-family:var(--mono);font-size:.85em;background:var(--panel2);padding:1p
 }
 
 /* ---------- Shared site chrome (tabs, landing) and the Unconfirmed marker ---------- */
-.unconf{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;vertical-align:middle;color:var(--warn);border:1px dashed currentColor;background:color-mix(in srgb,var(--warn) 12%,transparent);cursor:help}
+.unconf{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;vertical-align:middle;color:var(--unconf);border:1px dashed currentColor;background:transparent;cursor:help}
 .sitetabs{display:flex;gap:4px;padding:3px;border:1px solid var(--line);background:var(--panel2);border-radius:999px;flex:none}
 .sitetabs a{color:var(--muted);text-decoration:none;font-size:.84rem;font-weight:600;padding:5px 14px;border-radius:999px;white-space:nowrap;transition:color .15s,background .15s}
 .sitetabs a:hover{color:var(--ink)}

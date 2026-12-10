@@ -163,7 +163,7 @@
     var mixLegend = TIER_ORDER.filter(function (t) { return tiers[t]; }).map(function (t) { return '<span class="tier-' + t + '"><i style="background:var(--tc)"></i>' + esc(tierLabel(t)) + " " + tiers[t] + "</span>"; }).join("");
     $("#hero-meter").innerHTML =
       '<div class="meter"><svg viewBox="0 0 200 200" role="img" aria-label="' + pct + ' percent of Shor-exposed components have post-quantum protection shipped in production">' +
-      '<defs><linearGradient id="mgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18DC7E"/><stop offset="1" stop-color="#FFE900"/></linearGradient></defs>' +
+      '<defs><linearGradient id="mgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18DC7E"/><stop offset="1" stop-color="#C6E85A"/></linearGradient></defs>' +
       '<circle class="track" cx="100" cy="100" r="80" fill="none" stroke-width="14"/>' +
       '<circle id="meter-arc" class="arc" cx="100" cy="100" r="80" fill="none" stroke-width="14" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '" data-final="' + (C * (1 - pct / 100)).toFixed(1) + '" style="filter:drop-shadow(0 0 8px rgba(24,220,126,.45))"/></svg>' +
       '<div class="center"><div class="pct"><span data-count="' + pct + '">0</span><small>%</small></div><div class="cap">PQ shipped</div></div></div>' +
@@ -222,7 +222,7 @@
         '<div class="ccard-top"><h3>' + esc(c.name) + '</h3></div><div class="seg">' + esc(d.segById[c.segment].name) + "</div>" +
         '<div class="cons">' + esc(c.roadmap && c.roadmap !== "-" ? c.roadmap : "No dated company-wide target published") + "</div>" +
         '<div class="kpis"><div><b>' + shipped + '</b>PQ shipped</div><div><b>' + avail + '</b>opt-in / preview</div><div><b>' + exposed.length + "</b>exposed</div></div>" +
-        '<div><div class="exposure" data-tip="' + pctShip + '% of exposed components have PQ shipped"><span style="width:' + pctShip + '%;background:linear-gradient(90deg,#FFE900,#18DC7E)"></span></div></div>' +
+        '<div><div class="exposure" data-tip="' + pctShip + '% of exposed components have PQ shipped"><span style="width:' + pctShip + '%;background:linear-gradient(90deg,#C6E85A,#18DC7E)"></span></div></div>' +
         '<div><div class="bar" aria-hidden="true">' + sb.bar + '</div><div class="bar-legend">' + sb.legend + "</div></div>" +
         (pr ? '<div class="probe-badge">Live probe: <span class="' + (pr.ok ? "probe-ok" : "probe-no") + '">' + pr.ok + "/" + pr.n + "</span> endpoints accept hybrid ML-KEM</div>" : "") +
         '<span class="go">View lifecycle ' + icon("route", 14) + "</span></a>";
