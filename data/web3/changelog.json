@@ -1,6 +1,118 @@
 {
   "entries": [
     {
+      "date": "2026-12-11",
+      "chain": "bitcoin",
+      "type": "proposal",
+      "summary": "bitcoin/bips PR #2407 (opened 10 Dec 2026, 18:16 UTC) submits the full SHRINCS specification and reference code, a hash-based semi-stateful signature scheme, as an unnumbered BIP draft. It covers the signature scheme only, not Script integration or an output type, so signing stays In research.",
+      "url": "https://github.com/bitcoin/bips/pull/2407"
+    },
+    {
+      "date": "2026-12-11",
+      "chain": "ethereum",
+      "type": "plan",
+      "summary": "ACDC #193 (10 Dec 2026) declined FOCIL for Hegotá and scheduled validator post-quantum key registration (EIP-8483) and EIP-8365, as recorded on pq.ethereum.org; the Hegotá meta EIP-8081 has not been updated yet. EIP-8483 was also updated to 144-bit single-tree leanXMSS keys (EIPs PR #12888).",
+      "url": "https://pq.ethereum.org/updates/"
+    },
+    {
+      "date": "2026-12-11",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "EIP-8051 revised by its authors (EIPs PR #12883, merged 10 Dec 2026 UTC): it now specifies only ML-DSA-65 and ML-DSA-87 precompiles (provisional addresses 0x25 and 0x26); ML-DSA-44 and the EVM-friendly variant were removed.",
+      "url": "https://github.com/ethereum/EIPs/pull/12883"
+    },
+    {
+      "date": "2026-12-11",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "Ethlabs proposed pq-orbit (10 Dec 2026): limit how many validators attest per epoch so leanXMSS signatures can replace BLS without leanVM aggregation, targeting a post-quantum consensus layer in Q1 2027. Not adopted by ACD; no status change.",
+      "url": "https://ethlabs.org/writings/pq-orbit.html"
+    },
+    {
+      "date": "2026-12-11",
+      "chain": "zcash",
+      "type": "plan",
+      "summary": "ZIP 280 now sets the NU8 Testnet activation height to 4,726,000 (zips PR #1545, merged 10 Dec 2026 UTC). NU8 carries the post-quantum transparent ZIPs 273, 274 and 333; the Mainnet activation height is still to be determined (PR #1546 open).",
+      "url": "https://github.com/zcash/zips/pull/1545"
+    },
+    {
+      "date": "2026-12-11",
+      "chain": "solana",
+      "type": "proposal",
+      "summary": "SIMD-0759 Typed Transaction Signers (PR opened 8 Dec 2026, open) proposes non-Ed25519 transaction signers, starting with ML-DSA-44, so post-quantum wallets need not rely on an Ed25519 fee payer. Added to the signing row; no status change.",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/759"
+    },
+    {
+      "date": "2026-12-11",
+      "chain": "xrpl",
+      "type": "correction",
+      "summary": "The AlphaNet test-network claim is now backed by a primary source, so its Unconfirmed tag was removed: the XRPL Foundation's quantum-migration page documents key moves to ML-DSA-44 (3 Dec 2026), UOV (5 Dec) and Falcon-512 (7 Dec) without a chain reset, with SHRINCS next. No algorithm has been chosen for mainnet. The Ripple CEO remark stays Unconfirmed.",
+      "url": "https://pages.xrpl.foundation/quantum-migration/"
+    },
+    {
+      "date": "2026-12-11",
+      "chain": "tempo",
+      "type": "plan",
+      "summary": "Tempo formed a Post-Quantum Readiness Group (blog, 7 Dec 2026) with 28 founding members, including Stripe, Coinbase, Chainlink, Fireblocks and Commonware, to agree on post-quantum standards and migrate wallets, custodians, ramps and bridges on Tempo by Q1 2027 or as soon as safely possible.",
+      "url": "https://tempo.com/blog/post-quantum-readiness-group"
+    },
+    {
+      "date": "2026-12-11",
+      "chain": "all",
+      "type": "context",
+      "summary": "Google Quantum AI preprint (8 Dec 2026): spreading Shor's algorithm across 13 quantumly or 37 classically networked, pre-primed machines could cut secp256k1 key recovery to about 21 seconds, raising estimated Bitcoin on-spend attack success from ~61% to ~96% and putting Ethereum on-spend attacks in reach. This is a resource estimate; no such machine exists.",
+      "url": "https://arxiv.org/abs/2612.13694"
+    },
+    {
+      "date": "2026-12-10",
+      "chain": "zcash",
+      "type": "status-change",
+      "summary": "ZIP 273 (Post-Quantum Transparent Protocol, NU8), ZIP 274 (Bonsai hash-based signature) and ZIP 333 (PQ key and address derivation) were merged into the ZIPs repo as drafts on 9 Dec 2026 UTC (PRs #1518, #1520, #1521). Transparent keygen and signing move from In research to Proposed; nothing is deployed yet.",
+      "url": "https://github.com/zcash/zips/pull/1518"
+    },
+    {
+      "date": "2026-12-10",
+      "chain": "zcash",
+      "type": "plan",
+      "summary": "ZIP editors agreed to deploy ML-DSA (FIPS 204) and an ML-DSA hybrid (probably with ECDSA over P-384) for PQ transparent signatures \"immediately (i.e. next NU)\"; tracked in zips issue #1525 and not yet specified.",
+      "url": "https://github.com/zcash/zips/issues/1525"
+    },
+    {
+      "date": "2026-12-10",
+      "chain": "bitcoin",
+      "type": "proposal",
+      "summary": "bitcoin/bips PR #2388 merged (9 Dec 2026, 15:20 UTC): BIP-360 (P2MR) restores depth-zero Script execution. BIP-360 remains Draft.",
+      "url": "https://github.com/bitcoin/bips/pull/2388"
+    },
+    {
+      "date": "2026-12-10",
+      "chain": "bitcoin",
+      "type": "proposal",
+      "summary": "bitcoin/bips PR #2395 (unnumbered OP_CHECKSIGPQ extension to BIP-360) was closed without merge on 9 Dec 2026 UTC. Signing stays In research; PR #2398 (ML-DSA-65) is still open.",
+      "url": "https://github.com/bitcoin/bips/pull/2395"
+    },
+    {
+      "date": "2026-12-10",
+      "chain": "solana",
+      "type": "plan",
+      "summary": "The Solana Foundation formed a Post-Quantum Working Group with 60 initial members (including Anza, Firedancer, Coinbase, Mastercard, Stripe and Ledger), reaffirming post-quantum asset security on mainnet by 31 Mar 2027 and post-quantum consensus by the end of 2027.",
+      "url": "https://solana.com/news/announcing-solanas-post-quantum-working-group"
+    },
+    {
+      "date": "2026-12-10",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "\"Post-Quantum Privacy Pool\" (hash-based keys, STARK owner proofs, ML-KEM-768 note encryption) was opened as EIP-8291 in EIPs PR #12878 on 9 Dec 2026; editors judged it an application-layer standard, so it was closed and reopened as ERC-8291 (ERCs PR #2362, 10 Dec 2026, open). App-level, no row status change.",
+      "url": "https://github.com/ethereum/ERCs/pull/2362"
+    },
+    {
+      "date": "2026-12-10",
+      "chain": "all",
+      "type": "context",
+      "summary": "Blockchain Association joint letter (9 Dec 2026) signed by 83 organisations, including Coinbase, PayPal, Block, Ripple and Uniswap Labs, commits to open PQ research, building on NIST's PQC standards as applicable, and publishing PQ roadmaps. No deadlines.",
+      "url": "https://theblockchainassociation.org/posts/digital-asset-organizations-commit-to-post-quantum-security-in-joint-industry-letter"
+    },
+    {
       "date": "2026-12-09",
       "chain": "ethereum",
       "type": "correction",
