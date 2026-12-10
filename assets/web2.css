@@ -5,13 +5,14 @@
 .st-Partially-deployed{background:var(--c-partial);color:var(--c-partial-t)}
 .st-Available-opt-in{background:var(--c-optin);color:var(--c-optin-t)}
 .st-Testing{background:var(--c-testing);color:var(--c-testing-t)}
-/* tier colours (BNB Chain green / yellow / orange / red scales; darker shades on light backgrounds for AA text) */
+/* tier colours follow the status ramp: Shipped = green, Available / preview = lime, Announced = BNB logo yellow, No plan / unknown = red.
+   Light theme uses darker shades of the same hues so the chip text meets AA. */
 .tier-shipped{--tc:var(--tier-shipped)}
 .tier-available{--tc:var(--tier-available)}
 .tier-announced{--tc:var(--tier-announced)}
 .tier-none{--tc:var(--tier-none)}
-html[data-theme="dark"]{--tier-shipped:#18DC7E;--tier-available:#FFE900;--tier-announced:#FFA260;--tier-none:#FF7A84}
-html[data-theme="light"]{--tier-shipped:#0E8149;--tier-available:#665800;--tier-announced:#BC4E00;--tier-none:#A91E27}
+html[data-theme="dark"]{--tier-shipped:#18DC7E;--tier-available:#C6E85A;--tier-announced:#F0B90B;--tier-none:#F8545F}
+html[data-theme="light"]{--tier-shipped:#115F39;--tier-available:#3F6200;--tier-announced:#755A00;--tier-none:#A91E27}
 .tierchip{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--tc) 50%,transparent);color:var(--tc);background:color-mix(in srgb,var(--tc) 12%,transparent);white-space:nowrap}
 .tierchip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--tc);box-shadow:0 0 6px var(--tc)}
 .tierrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:4px 0 16px}
