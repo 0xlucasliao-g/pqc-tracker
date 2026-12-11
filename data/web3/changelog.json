@@ -1,6 +1,62 @@
 {
   "entries": [
     {
+      "date": "2026-12-12",
+      "chain": "bitcoin",
+      "type": "proposal",
+      "summary": "Two more unnumbered post-quantum BIP drafts were opened on 11 Dec 2026 UTC: PR #2409 \"BIP PQDESC\" defines hardened-only ML-DSA and SLH-DSA key derivation, mldsa()/slhdsa() descriptors and PSBT fields for BIP-360 outputs, and PR #2410 proposes binding an ML-DSA-44 key to an existing secp256k1 key so later spends need both signatures (no output type or activation defined). Both are open and unmerged; signing stays In research.",
+      "url": "https://github.com/bitcoin/bips/pull/2409"
+    },
+    {
+      "date": "2026-12-12",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "pq-orbit was submitted as EIP-8558 \"Post-Quantum Consensus Without Aggregation\" (EIPs PR #12904, opened 11 Dec 2026 UTC, open): blocks carry individual leanXMSS signatures from a balance-ranked core and a rotating orbit sample instead of STARK-aggregated attestations, as an interim design until aggregation is ready. Not scheduled for any fork.",
+      "url": "https://github.com/ethereum/EIPs/pull/12904"
+    },
+    {
+      "date": "2026-12-12",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "EIP-8394 \"Post-quantum-ready deposit contract\" was merged as a Draft EIP on 11 Dec 2026 UTC (EIPs PR #12235): a predeploy for new validator deposits carrying 36-byte leanXMSS public keys and a 1,894-byte proof of possession, alongside the unchanged EIP-6110 deposit contract.",
+      "url": "https://eips.ethereum.org/EIPS/eip-8394"
+    },
+    {
+      "date": "2026-12-12",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "EIP-8141's native LEANSPHINCS_VERIFIER now follows the ethereum/lean-sphincs specification (EIPs PR #12912, merged 11 Dec 2026 UTC): 36-byte public key carried in the proof, 5,646-byte signature. A separate draft PR (#12902, opened 10 Dec 2026 23:32 UTC, no number yet) proposes an ML-DSA-44 protocol verifier for EIP-8141.",
+      "url": "https://github.com/ethereum/EIPs/pull/12912"
+    },
+    {
+      "date": "2026-12-12",
+      "chain": "bnb",
+      "type": "implementation",
+      "summary": "BNB Chain published an ERC-4337 post-quantum wallet demo (blog, 11 Dec 2026; code in bnb-chain/erc4337-pqc-wallet-demo): a smart account authorises BNB transfers with ML-DSA-44 or SLH-DSA-SHA2-128s signatures verified by precompiles 0x71/0x72. It runs against a local BSC node with the PtolemyPQ precompiles active; bsc PR #3917 is still an unmerged draft, so nothing is live on mainnet and no status changes. Separately, BNB Chain's New L1 Devnet-3 (launching 14 Dec 2026, 02:00 UTC) adds opt-in post-quantum signing for existing accounts on that devnet.",
+      "url": "https://www.bnbchain.org/en/blog/bsc-post-quantum-wallet-demo-how-a-quantum-safe-transfer-works"
+    },
+    {
+      "date": "2026-12-12",
+      "chain": "zcash",
+      "type": "proposal",
+      "summary": "zips PR #1542 (opened 10 Dec 2026 UTC, open) drafts ZIP 48 Revision 1: post-quantum k-of-n threshold wallets built on ZIP 273 outputs with Bonsai (ZIP 274) keys and ZIP 333 derivation, so multisig holders such as the Key-Holder Organizations can move funds out of ECDSA.",
+      "url": "https://github.com/zcash/zips/pull/1542"
+    },
+    {
+      "date": "2026-12-12",
+      "chain": "solana",
+      "type": "implementation",
+      "summary": "Agave PR #17382 (opened 11 Dec 2026 UTC, open) implements the sol_keccak_p1600 syscall from SIMD-0579, which cuts the cost of on-chain hash-based verifiers; the SIMD header still says Status: Idea.",
+      "url": "https://github.com/anza-xyz/agave/pull/17382"
+    },
+    {
+      "date": "2026-12-12",
+      "chain": "dogecoin",
+      "type": "proposal",
+      "summary": "Added Dogecoin Core Discussion #4123 (opened 3 Dec 2026 by xanimo) as a primary source: an OP_CHECKSIGPQVERIFY consensus opcode that would let outputs require Falcon-512, SLH-DSA-SHA2-128s or ML-DSA-44 signatures, with two reference branches, posted for discussion and not as a merge request. No status change.",
+      "url": "https://github.com/dogecoin/dogecoin/discussions/4123"
+    },
+    {
       "date": "2026-12-11",
       "chain": "bitcoin",
       "type": "proposal",
