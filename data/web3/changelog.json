@@ -1,6 +1,62 @@
 {
   "entries": [
     {
+      "date": "2026-12-13",
+      "chain": "ethereum",
+      "type": "plan",
+      "summary": "The EF's post-quantum plan page (pq.ethereum.org, updated 11 Dec 2026) now sets an H1 2027 target for a post-quantum L1, replacing the December 2028 target first floated at Devcon: Hegotá (opt-in PQ accounts, frame transactions) on mainnet in Q1 2027, then Izar in Q1/Q2 2027 with PQ Gasper or PQ Orbit for consensus (not yet chosen). Hegotá's final scope is due at ACDE #251 on 17 Dec 2026.",
+      "url": "https://pq.ethereum.org/plan/"
+    },
+    {
+      "date": "2026-12-13",
+      "chain": "ethereum",
+      "type": "correction",
+      "summary": "Replaced the outdated statement that the EF targets core PQ infrastructure \"around 2029\" with the current H1 2027 target from the EF plan page.",
+      "url": "https://pq.ethereum.org/plan/"
+    },
+    {
+      "date": "2026-12-13",
+      "chain": "zcash",
+      "type": "implementation",
+      "summary": "NU8 activated on the public Zcash Testnet on 11 Dec 2026 (height 4,726,000 per ZIP 280), so Bonsai post-quantum transparent addresses and v7 transactions can now be tested there; NU8 also closes Sapling to new funds. Testnet only (Zebra 8.0.0-rc.1); the Mainnet activation height is not set.",
+      "url": "https://zfnd.org/nu8-update/"
+    },
+    {
+      "date": "2026-12-13",
+      "chain": "zcash",
+      "type": "proposal",
+      "summary": "zips PR #1559 (merged 12 Dec 2026 UTC into the nu8-fixes branch) sets the NU8 ZIP 317 fee rule for post-quantum inputs: one logical action per 800 PQ input bytes instead of 160, so a single-key Bonsai input counts as 10 actions rather than 50.",
+      "url": "https://github.com/zcash/zips/pull/1559"
+    },
+    {
+      "date": "2026-12-13",
+      "chain": "monero",
+      "type": "plan",
+      "summary": "At the 9 Dec 2026 MRL meeting a non-binding straw poll mostly agreed to prepare a cut-down FCMP++ hard fork on 384-bit elliptic curves (classical hardening, not PQ); earliest-activation estimates ranged from March 2027 to Q4 2027 and no date was set. [unconfirmed] The project account reportedly called March 2027 a tentative target on 11 Dec 2026.",
+      "url": "https://github.com/monero-project/meta/issues/1503"
+    },
+    {
+      "date": "2026-12-13",
+      "chain": "monero",
+      "type": "proposal",
+      "summary": "In MRL issue #170 (12 Dec 2026) tevador said he is writing a cut-down Jamtis addressing scheme that would use the isogeny-based MIKE key exchange (RigorousMIKE-I) for the 384-bit fork, with MIKE and Helios-383/Selene-383 audits needed before the fork. Discussion only; status stays In research.",
+      "url": "https://github.com/monero-project/research-lab/issues/170"
+    },
+    {
+      "date": "2026-12-13",
+      "chain": "bitcoin",
+      "type": "proposal",
+      "summary": "Hashcover (Delving Bitcoin, 11 Dec 2026 UTC, James O'Beirne and co-authors) proposes a minimal soft fork: P2MR (BIP-360) plus an opt-in SHRINCS signature opcode and nothing else, with a draft BIP and Bitcoin Core and rbitcoin branches; a follow-up post outlines optional later tiers (bigger curves, opt-in tripwires). Not in the bitcoin/bips repo; signing stays In research. Separately, bips PR #2416 (12 Dec 2026 UTC) drafts a classical-only Finney-512 curve output, which is not post-quantum.",
+      "url": "https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559"
+    },
+    {
+      "date": "2026-12-13",
+      "chain": "tron",
+      "type": "correction",
+      "summary": "The Nile testnet state is now backed by a primary source: Nile chain parameters show getAllowFnDsa512 = 1 (Nile proposal 20628, approved) and ML-DSA-44 not enabled, and mainnet exposes neither parameter. The founder's Q1 2027 target stays Unconfirmed.",
+      "url": "https://nile.trongrid.io/wallet/getchainparameters"
+    },
+    {
       "date": "2026-12-12",
       "chain": "bitcoin",
       "type": "proposal",
