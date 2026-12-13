@@ -1,6 +1,41 @@
 {
   "entries": [
     {
+      "date": "2026-12-14",
+      "chain": "zcash",
+      "type": "plan",
+      "summary": "zips PR #1569 (opened 13 Dec 2026 UTC, open and unmerged) proposes setting the NU8 Mainnet activation height in ZIP 280 to 3,685,000, expected around 03:15 UTC on 17 Dec 2026 (11:15 SGT). This would bring Bonsai post-quantum transparent addresses to Mainnet; the Zcash Foundation has not yet announced a Mainnet height or node release, so status stays Proposed.",
+      "url": "https://github.com/zcash/zips/pull/1569"
+    },
+    {
+      "date": "2026-12-14",
+      "chain": "zcash",
+      "type": "proposal",
+      "summary": "zips PR #1565 (merged 13 Dec 2026 UTC) settles ZIP 333's post-quantum key derivation constants and wallet parameters (settlement depth 100 blocks, external and internal windows 10 and 5) and removes the provisional Mainnet restriction; deployment still depends on ZIP 273 activating.",
+      "url": "https://github.com/zcash/zips/pull/1565"
+    },
+    {
+      "date": "2026-12-14",
+      "chain": "tempo",
+      "type": "implementation",
+      "summary": "Configurable Accounts are live on Tempo mainnet with the T14 network upgrade (Tempo blog, 8 Dec 2026): an address keeps its balances while signers are added, removed or rotated. Signer types are still WebAuthn, P-256 and secp256k1; SLH-DSA is due by January 2027. Recorded as a partial mitigation; key and signing rows stay Proposed.",
+      "url": "https://tempo.com/blog/configurable-accounts/"
+    },
+    {
+      "date": "2026-12-14",
+      "chain": "tron",
+      "type": "implementation",
+      "summary": "java-tron PR #7149 (merged 8 Dec 2026 UTC into the release_post_quantum branch) ports FN-DSA-512 and ML-DSA-44 from Nile for transactions, witness blocks, relay handshakes and TVM verification, disabled by default; mainnet proposals 1000 and 1001 could enable them once block version 41 reaches the 80% witness threshold. Open PR #7150 adds SLH-DSA as proposal 1002. No java-tron release includes them yet (latest GreatVoyage-v4.8.2.4).",
+      "url": "https://github.com/tronprotocol/java-tron/pull/7149"
+    },
+    {
+      "date": "2026-12-14",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "EIP-8483 (Post-Quantum Material Registration, Draft, scheduled for Hegotá) was amended on 13 Dec 2026 UTC to accept a leanXMSS proof of possession at any leaf index rather than only leaf 0, as decided on the last PQ-CL call (EIPs PR #12923), and to charge one constant registration fee for the contract's lifetime (EIPs PR #12906).",
+      "url": "https://github.com/ethereum/EIPs/pull/12923"
+    },
+    {
       "date": "2026-12-13",
       "chain": "ethereum",
       "type": "plan",
