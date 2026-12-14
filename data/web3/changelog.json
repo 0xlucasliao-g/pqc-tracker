@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "date": "2026-12-15",
+      "chain": "zcash",
+      "type": "plan",
+      "summary": "NU8 Mainnet activation is set: zips PR #1569 (merged 13 Dec 2026 23:41 UTC) fixes the ZIP 280 Mainnet height at 3,685,000, and the Zcash Foundation's engineering update (14 Dec 2026) expects that block around 03:22 UTC on 17 Dec 2026 (11:22 SGT). NU8 brings Bonsai post-quantum transparent addresses to Mainnet; every node and miner must upgrade to the NU8 Zebra release, which is not out yet (zebra PR #12860 open). Status stays Proposed until activation.",
+      "url": "https://forum.zcashcommunity.com/t/zf-engineering-update-december-1-14-2026/60153"
+    },
+    {
+      "date": "2026-12-15",
+      "chain": "zcash",
+      "type": "correction",
+      "summary": "The 14 Dec entry and rows described zips PR #1569 as open and unmerged; it was merged at 23:41 UTC on 13 Dec 2026. Rows now list it as merged.",
+      "url": "https://github.com/zcash/zips/pull/1569"
+    },
+    {
+      "date": "2026-12-15",
+      "chain": "bnb",
+      "type": "proposal",
+      "summary": "BEPs PR #743 (opened 14 Dec 2026 UTC, open) updates BEP-736 for a hard fork named Hooke: ML-DSA-65 at 0x71 (9,000 gas) replaces ML-DSA-44, and SLH-DSA-SHA2-128s moves to 0x72 (30,000 gas). bnb-chain/bsc PR #3927 (opened 14 Dec 2026 UTC, open, not a draft) implements it; Hooke has no activation time. The 2025 Falcon BEP draft (BEPs PR #575, never tracked here) was closed unmerged on 14 Dec 2026 in a repository clean-up.",
+      "url": "https://github.com/bnb-chain/BEPs/pull/743"
+    },
+    {
+      "date": "2026-12-15",
+      "chain": "solana",
+      "type": "implementation",
+      "summary": "Solana Foundation post-quantum update (14 Dec 2026): Squads has a working Falcon-512 signing implementation on mainnet (ML-DSA in devnet) and its CEO reported a 2-of-3 mainnet approval with ML-DSA-44 and Falcon-512 signers; Anza's fully PQ prototype cluster sustains 18k TPS; Blueshift STARKraft is live on Devnet; SIMD-0742 (Draft) would double the v1 transaction limit to 8,192 bytes. Recorded as an opt-in partial mitigation; target of 31 Mar 2027 unchanged.",
+      "url": "https://solana.com/news/post-quantum-update-december-14"
+    },
+    {
+      "date": "2026-12-15",
+      "chain": "xrpl",
+      "type": "implementation",
+      "summary": "The XRPL Foundation quantum-migration page (updated 13 Dec 2026 16:36 UTC) records a sixth AlphaNet key move: the publisher and six validators moved to SHRINCS keys on 11 Dec 2026 and AlphaNet runs on them now (code on a branch, no rippled PR), and an account paid with ML-DSA-65 on 13 Dec 2026. Test network only; no algorithm chosen for mainnet.",
+      "url": "https://pages.xrpl.foundation/quantum-migration/"
+    },
+    {
+      "date": "2026-12-15",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "EIP-8483 (validator PQ key registration, scheduled for Hegotá) was amended on 14 Dec 2026 UTC so 0x01 and 0x02 validators can register (EIPs #12861) and each request carries a consolidation target and sweep threshold for the migration fork (EIPs #12911). A new unnumbered draft, leanXMSS Signing Protection Interchange (EIPs PR #12926, open), extends EIP-3076 so validators can switch clients without reusing a leanXMSS leaf.",
+      "url": "https://github.com/ethereum/EIPs/pull/12911"
+    },
+    {
       "date": "2026-12-14",
       "chain": "zcash",
       "type": "plan",
