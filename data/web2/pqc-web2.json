@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "Web2 Post-Quantum Readiness Tracker",
-  "last_updated": "2026-12-13",
+  "last_updated": "2026-12-14",
   "schema_version": 1,
   "description": "Independent tracker of post-quantum cryptography research and deployment across major technology companies, mapped to the web2 cryptographic lifecycle.",
   "selection": "Companies chosen for the scale of the traffic, devices, keys or payments they secure, across nine segments. A company appears only in layers where public evidence exists or where an explicit gap is notable.",
@@ -556,7 +556,7 @@
     "www.googleapis.com",
     "cloud.google.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-14"
   },
   {
    "id": "azure",
@@ -679,7 +679,7 @@
    "probe_hosts": [
     "www.cloudflare.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-14"
   },
   {
    "id": "akamai",
@@ -1785,14 +1785,15 @@
     "slh-dsa",
     "mtc"
    ],
-   "notes": "GTS (3 Dec 2026) accelerated MTCs from the 2028 roadmap target to a Jan 2027 test endpoint, and will revoke P-256 ECDSA intermediates within 90 days. GTS accepts ML-DSA ACME account keys (RFC 9964) in staging now and in production from the week of 7 Dec 2026; issued certificates are unchanged. Domain 2 target: end of 2028.",
+   "notes": "GTS (3 Dec 2026) accelerated MTCs from the 2028 roadmap target to a Jan 2027 test endpoint, and will revoke P-256 ECDSA intermediates within 90 days. Before 12 Dec 2026 GTS cut the default and maximum lifetime of ECDSA certificates from its P-256 intermediates from 90 to 60 days (RSA unchanged), as an interim step away from P-256. GTS accepts ML-DSA ACME account keys (RFC 9964) in staging now and in production from the week of 7 Dec 2026; issued certificates are unchanged. Domain 2 target: end of 2028.",
    "sources": [
     "https://developers.google.com/public-key-infrastructure/updates/december2026-issuing-ca-defaults",
+    "https://developers.google.com/public-key-infrastructure/updates/december2026-ecdsa-certificate-lifetime",
     "https://developers.google.com/public-key-infrastructure/updates/december2026-mldsa-account-keys",
     "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap"
    ],
    "id": "gcp-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-14"
   },
   {
    "company": "gcp",
@@ -1970,7 +1971,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "azure-kex-2",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-14"
   },
   {
    "company": "oracle",
@@ -2061,7 +2062,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "oracle-kex-2",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-14"
   },
   {
    "company": "ibm",
@@ -2192,13 +2193,14 @@
    "pq_algorithms": [
     "ml-kem"
    ],
-   "notes": "",
+   "notes": "Since 11 Dec 2026 the Rules field cf.tls_client_key_exchange_group reports the group a client negotiated with Cloudflare (X25519MLKEM768, X25519 or P-256), so a WAF custom rule can require hybrid PQ key exchange on specific paths such as /login without changing the hostname's TLS settings.",
    "sources": [
     "https://blog.cloudflare.com/project-quantum-leap",
-    "https://blog.cloudflare.com/pq-2025/"
+    "https://blog.cloudflare.com/pq-2025/",
+    "https://developers.cloudflare.com/changelog/post/2026-12-11-tls-client-key-exchange-group/"
    ],
    "id": "cloudflare-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-14"
   },
   {
    "company": "cloudflare",
@@ -2214,14 +2216,14 @@
    "pq_algorithms": [
     "ml-kem"
    ],
-   "notes": "Cloudflare (11 Dec 2026): more than 30% of Cloudflare-to-origin traffic is PQ-encrypted; a 'post-quantum hybrid compliance mode' forces PQ to PQ-ready origins; a rule to refuse clients that cannot negotiate TLS 1.3 with PQ key agreement is due before the end of December 2026, and the negotiated key-exchange group in Rulesets and Workers during the week of 13 Dec 2026.",
+   "notes": "Cloudflare (11 Dec 2026): more than 30% of Cloudflare-to-origin traffic is PQ-encrypted; a 'post-quantum hybrid compliance mode' forces PQ to PQ-ready origins; a rule to refuse clients that cannot negotiate TLS 1.3 with PQ key agreement is due before the end of December 2026 (the negotiated key-exchange group field shipped in Rulesets on 11 Dec 2026; Workers support not yet announced).",
    "sources": [
     "https://blog.cloudflare.com/project-quantum-leap",
     "https://blog.cloudflare.com/pq-2025/",
     "https://blog.cloudflare.com/pq-your-domain/"
    ],
    "id": "cloudflare-kex-2",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-14"
   },
   {
    "company": "cloudflare",
@@ -2889,7 +2891,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "letsencrypt-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-14"
   },
   {
    "company": "digicert",
@@ -2981,7 +2983,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "okta-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-14"
   },
   {
    "company": "okta",
@@ -3099,7 +3101,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "visa-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-14"
   },
   {
    "company": "visa",
@@ -3165,7 +3167,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "mastercard-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-14"
   },
   {
    "company": "mastercard",
@@ -3209,7 +3211,7 @@
     "https://www.finextra.com/newsarticle/44060/hsbc-and-paypal-tackle-quantum-safe-cryptography-in-payments"
    ],
    "id": "paypal-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-14"
   },
   {
    "company": "paypal",
@@ -3253,7 +3255,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "stripe-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-14"
   },
   {
    "company": "swift",
@@ -3274,7 +3276,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "swift-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-14"
   },
   {
    "company": "swift",
@@ -3546,6 +3548,14 @@
    "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
   },
   {
+   "date": "2026-12-02",
+   "body": "UK NCSC",
+   "title": "NCSC advises urgent action on PQC migration",
+   "text": "NCSC CEO Richard Horne said the NSA advisory reinforces the NCSC's migration timelines: organisations with high-value data, critical systems or complex dependencies should complete the highest-priority actions by 1 Jan 2031, adopt the NCSC's recommended PQC profiles for TLS now and understand their cloud provider's PQC plans.",
+   "kind": "statement",
+   "url": "https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography"
+  },
+  {
    "date": "2026-12-03",
    "body": "NIST",
    "title": "Statement on recent research",
@@ -3602,6 +3612,14 @@
    "url": "https://www.enisa.europa.eu/news/impact-of-ai-on-post-quantum-cryptography"
   },
   {
+   "date": "2026-12-08",
+   "body": "CCA (India)",
+   "title": "Office order strengthening CA and DSC key parameters",
+   "text": "India's Controller of Certifying Authorities ordered licensed CAs to move CA signing, end-user DSC and internal CA keys from RSA-2048 to RSA-4096 and from P-256 to P-384 (classical, not PQ), submit revised CSRs by 18 Dec 2026, protect external interfaces with TLS 1.3, report compliance by 30 Dec 2026 and, citing the planned move to PQC signatures, cap fresh end-user DSCs at one year with immediate effect.",
+   "kind": "statement",
+   "url": "https://cca.gov.in/sites/files/pdf/news/CCA_%20Key_Strength.pdf"
+  },
+  {
    "date": "2026-12-09",
    "body": "MSIT / KISA (South Korea)",
    "title": "PQC pilot results and draft private-sector transition guide",
@@ -3634,6 +3652,14 @@
    "text": "New National Security System acquisitions must be CNSA 2.0 compliant from 1 Jan 2027.",
    "kind": "deadline",
    "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF"
+  },
+  {
+   "date": "2027-01-01",
+   "body": "CCA (India)",
+   "title": "No fresh RSA-2048 or P-256 DSCs in India",
+   "text": "Licensed Certifying Authorities must stop issuing fresh Digital Signature Certificates with RSA-2048 or ECC P-256 keys; only RSA-4096 and P-384 are allowed.",
+   "kind": "deadline",
+   "url": "https://cca.gov.in/sites/files/pdf/news/CCA_%20Key_Strength.pdf"
   },
   {
    "date": "2027-02-23",
