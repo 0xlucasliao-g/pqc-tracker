@@ -1,6 +1,42 @@
 {
   "entries": [
     {
+      "date": "2026-12-16",
+      "chain": "zcash",
+      "type": "implementation",
+      "summary": "Zebra 8.0.0 released on 15 Dec 2026 11:01 UTC (19:01 SGT): it activates NU8, with post-quantum (Bonsai) transparent payments, on Mainnet at block 3,685,000, expected around 03:22 UTC on 17 Dec 2026 (11:22 SGT); zebra PR #12860 merged the Mainnet activation. Status stays Proposed until the block is reached.",
+      "url": "https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0"
+    },
+    {
+      "date": "2026-12-16",
+      "chain": "bitcoin",
+      "type": "proposal",
+      "summary": "A BIP editor assigned number 363 to the SHRINCS hash-based signature scheme (bips PR #2407) on 15 Dec 2026 UTC; the PR is still open and covers the signature scheme only, so bitcoin signing stays In research.",
+      "url": "https://github.com/bitcoin/bips/pull/2407"
+    },
+    {
+      "date": "2026-12-16",
+      "chain": "bitcoin",
+      "type": "proposal",
+      "summary": "bips PR #2409 (unnumbered draft \"BIP PQDESC\": ML-DSA / SLH-DSA key derivation, descriptors and PSBT fields) was closed without merge by a BIP editor on 15 Dec 2026 UTC.",
+      "url": "https://github.com/bitcoin/bips/pull/2409"
+    },
+    {
+      "date": "2026-12-16",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "EIP-8558 \"Post-Quantum Orbit Consensus\" (PQ Orbit, leanXMSS without STARK aggregation) merged into the EIPs repo as a Draft on 15 Dec 2026 UTC (EIPs PR #12904); the choice between PQ Orbit and PQ Gasper for Izar is still open.",
+      "url": "https://eips.ethereum.org/EIPS/eip-8558"
+    },
+    {
+      "date": "2026-12-16",
+      "chain": "ethereum",
+      "type": "context",
+      "summary": "[unconfirmed] Vitalik Buterin argued on Ethereum Magicians (14 Dec 2026) that Ethereum should adopt a 160-bit long-term security target, in line with the latest leanSPHINCS/leanXMSS parameters; forum proposal, not a core-dev decision (reported by The Block).",
+      "url": "https://www.theblock.co/news/web3/2026-12-15-vitalik-buterin-proposes-160-bit-security-ethereum-455403",
+      "unconfirmed": true
+    },
+    {
       "date": "2026-12-15",
       "chain": "zcash",
       "type": "plan",
