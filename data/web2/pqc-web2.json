@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "Web2 Post-Quantum Readiness Tracker",
-  "last_updated": "2026-12-14",
+  "last_updated": "2026-12-15",
   "schema_version": 1,
   "description": "Independent tracker of post-quantum cryptography research and deployment across major technology companies, mapped to the web2 cryptographic lifecycle.",
   "selection": "Companies chosen for the scale of the traffic, devices, keys or payments they secure, across nine segments. A company appears only in layers where public evidence exists or where an explicit gap is notable.",
@@ -1167,7 +1167,7 @@
    "id": "intel",
    "name": "Intel",
    "segment": "chips",
-   "summary": "Quantum-resistant microcode authentication shipped since 2023 (Core Ultra, Xeon 6); deploying CNSA 2.0 algorithms for CPU/SoC firmware; full PQC across all new platforms by 2030. PQ TDX/SGX attestation arrives first with Diamond Rapids.",
+   "summary": "Quantum-resistant microcode authentication shipped since 2023 (Core Ultra, Xeon 6); deploying CNSA 2.0 algorithms for CPU/SoC firmware; full PQC across all new platforms by 2030. PQ TDX/SGX attestation arrives first with Diamond Rapids. Intel said on 14 Dec 2026 that Core Ultra Series 4 will add PQC protection to critical Intel and OEM boot firmware, and that Ethernet to Atom product lines should complete the transition in one to two years.",
    "roadmap": "Full PQC compliance on all new platforms by 2030",
    "headline": [
     {
@@ -1179,7 +1179,7 @@
    "probe_hosts": [
     "www.intel.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-15"
   },
   {
    "id": "nxp",
@@ -1971,7 +1971,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "azure-kex-2",
-   "last_checked": "2026-12-14"
+   "last_checked": "2026-12-15"
   },
   {
    "company": "oracle",
@@ -2062,7 +2062,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "oracle-kex-2",
-   "last_checked": "2026-12-14"
+   "last_checked": "2026-12-15"
   },
   {
    "company": "ibm",
@@ -2891,7 +2891,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "letsencrypt-kex",
-   "last_checked": "2026-12-14"
+   "last_checked": "2026-12-15"
   },
   {
    "company": "digicert",
@@ -2983,7 +2983,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "okta-kex",
-   "last_checked": "2026-12-14"
+   "last_checked": "2026-12-15"
   },
   {
    "company": "okta",
@@ -3101,7 +3101,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "visa-kex",
-   "last_checked": "2026-12-14"
+   "last_checked": "2026-12-15"
   },
   {
    "company": "visa",
@@ -3167,7 +3167,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "mastercard-kex",
-   "last_checked": "2026-12-14"
+   "last_checked": "2026-12-15"
   },
   {
    "company": "mastercard",
@@ -3211,7 +3211,7 @@
     "https://www.finextra.com/newsarticle/44060/hsbc-and-paypal-tackle-quantum-safe-cryptography-in-payments"
    ],
    "id": "paypal-kex",
-   "last_checked": "2026-12-14"
+   "last_checked": "2026-12-15"
   },
   {
    "company": "paypal",
@@ -3255,7 +3255,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "stripe-kex",
-   "last_checked": "2026-12-14"
+   "last_checked": "2026-12-15"
   },
   {
    "company": "swift",
@@ -3276,7 +3276,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "swift-kex",
-   "last_checked": "2026-12-14"
+   "last_checked": "2026-12-15"
   },
   {
    "company": "swift",
@@ -3315,12 +3315,13 @@
     "lms-xmss",
     "ml-dsa"
    ],
-   "notes": "",
+   "notes": "In a 14 Dec 2026 opinion piece, Intel CTO Pushkar Ranade wrote that Xeon 6 platforms use PQC to sign essential Intel firmware and encrypt memory, with PQC capabilities expanding in Diamond Rapids; Core Ultra Series 3 hardens trust anchors such as microcode and Intel Security Engines; the upcoming Core Ultra Series 4 will add PQC protection to critical Intel and OEM boot firmware; and other product lines, from Intel Ethernet to Atom, are expected to complete the transition over the next one to two years. No algorithm is named in that piece.",
    "sources": [
-    "https://www.intel.com/content/www/us/en/security/post-quantum-cryptography-readiness.html"
+    "https://www.intel.com/content/www/us/en/security/post-quantum-cryptography-readiness.html",
+    "https://www.intel.com/content/www/us/en/newsroom/opinion/recent-cryptography-developments.html"
    ],
    "id": "intel-rot",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-15"
   },
   {
    "company": "intel",
@@ -3646,6 +3647,14 @@
    "url": "https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/Hz2eddjL68c"
   },
   {
+   "date": "2026-12-11",
+   "body": "New York PSC (US)",
+   "title": "Order directing critical utilities to act on developments in cryptography",
+   "text": "The New York Public Service Commission (order issued and effective 11 Dec 2026, US time) directed eleven critical gas and electric utilities to review and act on the NSA's 2 Dec 2026 advisory, develop a triaged plan to adopt PQC as approved by NIST IR 8547 targeting the most critical systems no later than 15 Mar 2027 (with compensating controls where adoption is impracticable), report manual-operation contingency plans within 60 calendar days and report on defence-in-depth feasibility within 180 days.",
+   "kind": "statement",
+   "url": "https://dps.ny.gov/order-directing-appropriate-actions-response-developments-cryptography"
+  },
+  {
    "date": "2027-01-01",
    "body": "CNSSP 15 / NSA",
    "title": "CNSA 2.0 for new NSS acquisitions",
@@ -3679,6 +3688,14 @@
    "extra_sources": [
     "https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/Hz2eddjL68c"
    ]
+  },
+  {
+   "date": "2027-03-15",
+   "body": "New York PSC (US)",
+   "title": "PQC for the most critical systems of New York critical utilities",
+   "text": "Target date in the NY PSC order of 11 Dec 2026 for the eleven named critical utilities to adopt PQC (per NIST IR 8547) for their most critical systems, on a triaged basis; deadlines may be extended by the Secretary.",
+   "kind": "deadline",
+   "url": "https://dps.ny.gov/order-directing-appropriate-actions-response-developments-cryptography"
   },
   {
    "date": "2030-12-31",
