@@ -7,11 +7,12 @@
   <meta name="description" content="Independent tracker of post-quantum cryptography readiness across major blockchains: algorithms per lifecycle stage, Shor/Grover exposure, proposals and status.">
   <meta name="color-scheme" content="dark light">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='4' fill='%23F0B90B'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5' fill='none' stroke='%23F0B90B' stroke-width='1.6'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5' transform='rotate(60 16 16)' fill='none' stroke='%23F0B90B' stroke-width='1.6'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5' transform='rotate(120 16 16)' fill='none' stroke='%23F0B90B' stroke-width='1.6'/%3E%3C/svg%3E">
-  <script>try{var t=localStorage.getItem("pqc-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <script>try{var t=localStorage.getItem("pqc-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/bsctrace.css">
 </head>
 <body>
   <a class="skip" href="#overview">Skip to content</a>
@@ -46,6 +47,14 @@
         <a href="#methodology">Method</a>
       </nav></div></div>
   </header>
+
+  <aside class="ai-disclaimer" role="note" aria-label="Disclaimer">
+    <div class="wrap">
+      <span class="ai-disclaimer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M12 3 1.8 20.5h20.4L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9.5v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.1" fill="currentColor"/></svg></span>
+      <p><strong class="ai-disclaimer-title">Disclaimer:</strong> <strong>This content is AI-generated, and its accuracy is not guaranteed.</strong> Statuses and summaries are compiled automatically from public sources and may contain errors or be out of date. Always check the linked primary sources before relying on any information here.</p>
+    </div>
+  </aside>
+
 
   <main id="top">
     <div class="wrap latest-wrap" id="latest-update" hidden></div>

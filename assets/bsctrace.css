@@ -1,0 +1,165 @@
+/* BSCTrace theme for the Post-Quantum Readiness Tracker.
+   Modelled on the live https://bsctrace.com (inspected 16 Dec 2026, light and dark modes):
+   - Font: Inter for body and headings, 14px base, weight 500 for nav and table cells.
+   - Light: page #FFFFFF, text #1E2026, secondary text #76808F, cards #FFFFFF with 1px #E6E8EA borders,
+     radius 4px and a soft 0 0 24px rgba(0,0,0,.04) shadow; table heads #F5F5F5; row rules #F1F1F1.
+   - Dark: page about #15171C, cards #14151A, text #E6E8EA, borders #2E323A, table heads #1E2026, row rules #1A1E25.
+   - Accent and links: BSCTrace gold #BE7F21 (active nav item, links). Success #23AC0C.
+   - Header: two rows (brand row, then a nav row), flat, with thin hairlines; pill outline buttons (radius 24-32px).
+   - Hero: centred title (32px/700) with a grey subtitle over a soft warm glow in the top-left corner.
+   The status colour ramp (red -> orange -> yellow -> lime -> green) is kept unchanged so statuses stay distinguishable. */
+
+html[data-theme="light"]{
+  --bg:#FFFFFF;--bg2:#FFFFFF;--panel:#FFFFFF;--panel-solid:#FFFFFF;--panel2:#F5F5F5;
+  --ink:#1E2026;--muted:#76808F;--line:#E6E8EA;--line2:#E6E8EA;--row-line:#F1F1F1;--hairline:#F1F1F1;
+  --thead:#F5F5F5;--thead-ink:#1E2026;
+  --link:#BE7F21;--accent:#BE7F21;--accent2:#BE7F21;
+  --brand-btn:#BE7F21;--brand-btn-hover:#DF9527;--on-brand:#FFFFFF;
+  --glow:0 0 24px 0 rgba(0,0,0,.04);--shadow:0 4px 20px 0 rgba(37,47,40,.06);
+  --card-shadow:0 0 24px 0 rgba(0,0,0,.04);
+  --shor:#CA300E;--grover:#BE7F21;--ok:#23AC0C;
+  --warn:#BE7F21;--unconf:#76808F;
+  --r:4px;--r-sm:4px;
+  --disclaimer-bg:#FFF8E6;--disclaimer-line:#F0B90B;--disclaimer-ink:#1E2026;
+}
+html[data-theme="dark"]{
+  --bg:#15171C;--bg2:#15171C;--panel:#14151A;--panel-solid:#14151A;--panel2:#1E2026;
+  --ink:#E6E8EA;--muted:#929AA5;--line:#2E323A;--line2:#2E323A;--row-line:#1A1E25;--hairline:#1A1E25;
+  --thead:#1E2026;--thead-ink:#E6E8EA;
+  --link:#DF9527;--accent:#DF9527;--accent2:#DF9527;
+  --brand-btn:#BE7F21;--brand-btn-hover:#DF9527;--on-brand:#FFFFFF;
+  --glow:0 0 24px 0 rgba(0,0,0,.25);--shadow:0 4px 20px 0 rgba(0,0,0,.45);
+  --card-shadow:0 0 24px 0 rgba(0,0,0,.25);
+  --shor:#EE3911;--grover:#DF9527;--ok:#29CA0E;
+  --warn:#F0B90B;--unconf:#929AA5;
+  --r:4px;--r-sm:4px;
+  --disclaimer-bg:#2A2412;--disclaimer-line:#F0B90B;--disclaimer-ink:#F5F1E6;
+}
+
+/* base type: Inter, 14px, like BSCTrace */
+body{font-size:14px;line-height:1.5;background:var(--bg)}
+code,.mono,.badge,.sym,.tag,.latest-kicker,.latest-date,.changelog .date,.lcard-kicker,.meter .cap{font-family:var(--font)}
+a{text-decoration:none;font-weight:500}
+a:hover{text-decoration:underline;text-decoration-color:currentColor}
+.wrap{max-width:1270px;padding:0 24px}
+
+/* background: flat page with BSCTrace's soft warm glow at the top-left */
+.bg-grid{display:none}
+.bg-glow{background:
+  radial-gradient(520px 380px at 30% 6%,rgba(255,114,19,.10),transparent 70%),
+  radial-gradient(420px 320px at 38% 14%,rgba(255,36,47,.06),transparent 70%),
+  var(--bg)}
+html[data-theme="dark"] .bg-glow{background:
+  radial-gradient(560px 400px at 30% 8%,rgba(255,80,40,.10),transparent 70%),
+  radial-gradient(420px 320px at 40% 16%,rgba(255,36,47,.07),transparent 70%),
+  var(--bg)}
+
+/* header: two flat rows with hairlines, like BSCTrace's brand row + nav row */
+.topbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--panel-solid);border-bottom:0}
+.topbar.scrolled{box-shadow:0 1px 0 var(--line)}
+.topbar-inner{height:56px;gap:24px;border-bottom:1px solid var(--hairline)}
+.brand{font-size:18px;font-weight:700;letter-spacing:0}
+.brand svg{color:#F0B90B}
+.sitetabs{gap:28px;padding:0;border:0;background:none;border-radius:0}
+.sitetabs a{color:var(--ink);font-size:14px;font-weight:500;padding:6px 0;border-radius:0}
+.sitetabs a:hover{color:var(--accent)}
+.sitetabs a[aria-current=page]{color:var(--accent);background:none}
+.theme-toggle{width:32px;height:32px;background:transparent;border:1px solid var(--line);border-radius:50%}
+.theme-toggle:hover{border-color:var(--accent);transform:none}
+.subnav{border-top:0;border-bottom:1px solid var(--hairline)}
+.subnav .nav{gap:28px;padding:0;height:48px;align-items:center}
+.nav a{color:var(--ink);font-size:14px;font-weight:500;padding:6px 0;border-radius:0}
+.nav a:hover{color:var(--accent);background:none}
+.nav a.active{color:var(--accent);background:none;box-shadow:none}
+
+/* AI-generated content disclaimer: directly under the header on every page */
+.ai-disclaimer{background:var(--disclaimer-bg);border-bottom:1px solid var(--disclaimer-line);border-top:3px solid var(--disclaimer-line);color:var(--disclaimer-ink)}
+.ai-disclaimer .wrap{display:flex;gap:12px;align-items:flex-start;padding-top:12px;padding-bottom:12px}
+.ai-disclaimer .ai-disclaimer-icon{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#F0B90B;color:#1E2026;margin-top:1px}
+.ai-disclaimer p{margin:0;font-size:14px;line-height:1.5}
+.ai-disclaimer strong{font-weight:700}
+.ai-disclaimer .ai-disclaimer-title{font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-right:6px}
+
+/* hero: centred, BSCTrace heading sizes */
+.hero{padding:40px 0 16px}
+@media (min-width:981px){.hero-inner{grid-template-columns:1.3fr .7fr}}
+h1{font-size:32px;line-height:1.22;letter-spacing:0;font-weight:700}
+.landing-hero h1{font-size:32px;line-height:1.22;letter-spacing:0}
+.grad,html[data-theme="light"] .grad{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit}
+.thesis{font-size:14px;font-weight:500;color:var(--muted);margin:8px 0 20px}
+.landing-hero .wrap{text-align:center;display:flex;flex-direction:column;align-items:center}
+.landing-hero .thesis{max-width:70ch}
+.landing-hero .hero-actions{justify-content:center}
+.badges{margin-bottom:12px}
+.badge{font-size:12px;font-weight:500;border-radius:16px;background:var(--panel-solid);border-color:var(--line);padding:4px 12px}
+
+/* buttons: BSCTrace pill outline buttons; primary is gold */
+.btn{border-radius:24px;font-size:14px;font-weight:500;padding:8px 18px;background:var(--panel-solid);border-color:var(--line)}
+.btn:hover{transform:none;border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--brand-btn);border-color:var(--brand-btn);color:var(--on-brand);box-shadow:none}
+.btn.primary:hover{background:var(--brand-btn-hover);border-color:var(--brand-btn-hover);color:var(--on-brand)}
+
+/* cards: white/dark panels, 1px border, 4px radius, soft shadow, no glass */
+.glass,.stat,.ccard,section.panel,.latest,.hero-meter{background:var(--panel-solid);border:1px solid var(--line);border-radius:4px;box-shadow:var(--card-shadow);backdrop-filter:none;-webkit-backdrop-filter:none}
+section.panel{padding:0 0 20px;margin:24px 0;overflow:hidden}
+section.panel > .sec-head{padding:16px;margin:0 0 16px;border-bottom:1px solid var(--line)}
+section.panel > :not(.sec-head){margin-left:16px;margin-right:16px}
+section.panel > .table-scroll{margin-left:0;margin-right:0}
+.sec-head{gap:12px}
+.sec-icon{width:32px;height:32px;border-radius:4px;color:var(--accent);background:rgba(190,127,33,.10);border:1px solid rgba(190,127,33,.25)}
+h2{font-size:16px;font-weight:700;letter-spacing:0}
+h3{letter-spacing:0}
+.sub{font-size:13px;font-weight:500}
+.stat{padding:16px;border-radius:4px}
+.stat:hover{transform:none;border-color:var(--line);box-shadow:var(--card-shadow)}
+.stat::before{display:none}
+.stat .num{font-size:20px;font-weight:700;letter-spacing:0}
+.stat .lbl{font-size:12px;font-weight:600}
+.stats{gap:0;border:1px solid var(--line);border-radius:4px;background:var(--panel-solid);box-shadow:var(--card-shadow);overflow:hidden}
+.stats .stat{border:0;border-right:1px solid var(--line);border-radius:0;box-shadow:none}
+.stats .stat:last-child{border-right:0}
+.ccard{border-radius:4px}
+.ccard:hover{transform:none;border-color:var(--accent);box-shadow:var(--card-shadow)}
+.ccard .go{color:var(--link)}
+.context div,.timeline li,.chain-head .box,.duo-card,.filters{border-radius:4px;background:var(--panel2)}
+.context div{border-left-color:var(--accent)}
+
+/* landing cards */
+.lcard,.llatest{border-radius:4px;background:var(--panel-solid);box-shadow:var(--card-shadow)}
+.lcard{border-top:1px solid var(--line)}
+.lcard:hover{transform:none;border-color:var(--accent);box-shadow:var(--card-shadow)}
+.lcard-kicker{font-size:12px;letter-spacing:.08em}
+.llatest{border-left:1px solid var(--line)}
+.lstats div{border-radius:4px;background:var(--panel2)}
+.lstats dd{font-weight:700}
+.latest{border-left:1px solid var(--line)}
+
+/* tables: BSCTrace table heads (grey band, 14px/600) and hairline row rules */
+.data th,.data td,.algo-table th,.algo-table td{border-bottom:1px solid var(--row-line);padding:12px 16px;font-size:14px}
+.data thead th,.algo-table th{background:var(--thead);color:var(--thead-ink);font-size:14px;font-weight:600;text-transform:none;letter-spacing:0}
+.data tbody tr:hover{background:var(--panel2)}
+.data .src a,.algo-table .src a{font-family:var(--font);font-size:13px;color:var(--link)}
+select,input[type=search]{border-radius:4px;border-color:var(--line);background:var(--panel-solid);box-shadow:0 4px 20px 0 rgba(37,47,40,.03)}
+.filters{background:var(--panel2)}
+.chain-tabs button,.seg-chips button{border-radius:16px;background:var(--panel-solid)}
+.chain-tabs button[aria-selected=true],.seg-chips button[aria-pressed=true]{color:#FFFFFF;background:var(--brand-btn);border-color:var(--brand-btn)}
+.tip{border-radius:4px;background:var(--panel-solid)}
+.site-footer{border-top:1px solid var(--line);font-size:13px}
+.notice{border-radius:4px}
+
+/* heatmap: keep the status ramp; square off the cells to match BSCTrace's 4px corners */
+.heatmap{border-spacing:4px}
+.heatmap td,.heatmap td button{border-radius:4px}
+.heatmap thead th{font-size:12px;font-weight:600}
+.pill{border-radius:12px}
+
+@media (max-width:720px){
+  .wrap{padding:0 14px}
+  h1,.landing-hero h1{font-size:26px}
+  .sitetabs{gap:16px}
+  .subnav .nav{gap:18px}
+  section.panel{border-radius:4px;padding:0 0 14px}
+  .stats .stat{border-right:0;border-bottom:1px solid var(--line)}
+  .ai-disclaimer p{font-size:13px}
+  table.stack tr{border-radius:4px}
+}
