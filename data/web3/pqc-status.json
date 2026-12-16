@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Post-Quantum Readiness Tracker",
-    "last_updated": "2026-12-09",
+    "last_updated": "2026-12-16",
     "schema_version": 1,
     "description": "Cryptographic inventory of major blockchains across the transaction lifecycle, with quantum exposure and post-quantum migration status.",
     "chain_selection": {
@@ -34,6 +34,16 @@
     },
     "context": [
       {
+        "date": "2026-12-09",
+        "text": "Blockchain Association joint letter signed by 83 organisations (including Coinbase, PayPal, Payward, Block, Ripple and Uniswap Labs) commits to supporting open PQ research, building on NIST's PQC standards as applicable, and publicly communicating PQ roadmaps; no deadlines.",
+        "url": "https://theblockchainassociation.org/posts/digital-asset-organizations-commit-to-post-quantum-security-in-joint-industry-letter"
+      },
+      {
+        "date": "2026-12-08",
+        "text": "Google Quantum AI preprint (Khattar, Zalcman, Ekerå, Babbush, Gidney): splitting Shor's algorithm across 13 quantumly or 37 classically networked, pre-primed machines could cut secp256k1 key recovery to about 21 seconds on a fast-clock superconducting architecture, raising estimated on-spend attack success in Bitcoin from ~61% to ~96% and bringing on-spend attacks into reach for Ethereum. Resource estimate only; no such machine exists.",
+        "url": "https://arxiv.org/abs/2612.13694"
+      },
+      {
         "date": "2026-12-07",
         "text": "Browsers move away from P-256: Google and Microsoft plan Chrome and Edge warnings for certificate chains with ECDSA P-256 CA keys by March 2027, Microsoft plans to drop trust in P-256 roots in Windows in Feb 2027, and Mozilla says at least one widely deployed asymmetric cryptosystem may now be within reach of well-resourced state actors (reported by SecurityWeek).",
         "url": "https://www.securityweek.com/openai-anthropic-confirm-cryptographic-flaws-as-browsers-move-away-from-p-256/"
@@ -52,21 +62,6 @@
         "date": "2026-12-03",
         "text": "NIST statement: after assessing the Anthropic research it remains confident in its PQC standards, urges organisations to aggressively accelerate PQC migration, and will soon publish a revised, more aggressive deprecation timeline for quantum-vulnerable algorithms (no new dates yet).",
         "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security"
-      },
-      {
-        "date": "2026-12-02",
-        "text": "NSA, CISA and ONCD joint statement: AI companies disclosed discoveries affecting some cryptography in use; not an immediate, widespread threat, but agencies urge an accelerated PQC transition.",
-        "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities"
-      },
-      {
-        "date": "2026-11-30",
-        "text": "CIRG assessment of Anthropic's quantum quasi-polynomial attack on some module-lattice problems: no practical impact on ML-KEM/ML-DSA today, but lower long-term confidence in structured lattices; unstructured lattices and hash-based schemes unaffected.",
-        "url": "https://cirg.org/statements/1/"
-      },
-      {
-        "date": "2024-08-13",
-        "text": "NIST published FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA). FN-DSA (FIPS 206) and HQC drafts were still pending as of Dec 2026.",
-        "url": "https://csrc.nist.gov/pubs/fips/204/final"
       }
     ]
   },
@@ -586,7 +581,7 @@
       "mcap_bn": 1049.9,
       "inclusion": "Top 10 by market cap",
       "consensus": "Nakamoto proof-of-work (SHA-256d)",
-      "summary": "No PQ signature is live or specified. BIP-360 (P2MR, Draft) removes Taproot's key-path spend to stop long-exposure attacks but adds no PQ signature; BIP-361 (Draft) sketches a phased sunset of legacy signatures. On 3 Dec 2026 nine developers made PQ signatures their top priority, with proposals (scheme, Script integration, new output type) targeted by end of January 2027. An unnumbered draft adding OP_CHECKSIGPQ (ML-DSA / SLH-DSA) to P2MR is open as bips PR #2395 (not merged). On 8 Dec 2026 (SGT) a group of ten developers led by AntoineP published a high-level design on Delving Bitcoin: a P2MR-like Merkle tree of scripts with SHRINCS hash-based signatures (optionally hybrid with P-521) and a separate P-521 leaf that a \"Tripwire\" can later disable; BIP drafts with code are still to come.",
+      "summary": "No PQ signature is live or specified. BIP-360 (P2MR, Draft) removes Taproot's key-path spend to stop long-exposure attacks but adds no PQ signature; BIP-361 (Draft) sketches a phased sunset of legacy signatures. On 3 Dec 2026 nine developers made PQ signatures their top priority, with proposals (scheme, Script integration, new output type) targeted by end of January 2027. An unnumbered draft adding OP_CHECKSIGPQ (ML-DSA / SLH-DSA) to P2MR (bips PR #2395) was closed without merge on 9 Dec 2026, while an ML-DSA-65 P2MR draft (PR #2398) remains open; BIP-360 itself was amended on 9 Dec to restore depth-zero Script execution (PR #2388). On 8 Dec 2026 (SGT) a group of ten developers led by AntoineP published a high-level design on Delving Bitcoin: a P2MR-like Merkle tree of scripts with SHRINCS hash-based signatures (optionally hybrid with P-521) and a separate P-521 leaf that a \"Tripwire\" can later disable; BIP drafts with code are still to come. On 10 Dec 2026 (UTC) the SHRINCS hash-based signature scheme was submitted as a full BIP draft with reference code (bips PR #2407), which a BIP editor numbered BIP 363 on 15 Dec 2026 (UTC); the PR is still open and the BIP covers the signature scheme only, not Script integration or an output type. On 11 Dec 2026 (UTC) James O'Beirne and co-authors proposed Hashcover on Delving Bitcoin: only P2MR (BIP-360) plus a SHRINCS signature opcode, with a draft BIP and Bitcoin Core and rbitcoin branches, as a smaller alternative to the Tripwire design. A separate draft (bips PR #2416, 12 Dec 2026 UTC) proposes a classical-only 512-bit curve output (Finney-512, SegWit v3); it is not post-quantum.",
       "headline_proposals": [
         {
           "label": "BIP-360 Pay-to-Merkle-Root (P2MR)",
@@ -602,9 +597,14 @@
           "label": "Joint developer statement on PQ signature prioritisation (3 Dec 2026)",
           "url": "https://news.bitcoin.com/technology/9-bitcoin-developers-make-joint-statement-prioritizing-quantum-defense/",
           "status": "Statement"
+        },
+        {
+          "label": "BIP 363 SHRINCS hash-based signature scheme (number assigned 15 Dec 2026; bips PR #2407 open)",
+          "url": "https://github.com/bitcoin/bips/pull/2407",
+          "status": "Numbered draft (open PR)"
         }
       ],
-      "last_checked": "2026-12-09"
+      "last_checked": "2026-12-16"
     },
     {
       "id": "ethereum",
@@ -614,7 +614,7 @@
       "mcap_bn": 194.8,
       "inclusion": "Top 10 by market cap",
       "consensus": "Gasper (LMD-GHOST + Casper FFG) proof-of-stake",
-      "summary": "Most developed roadmap. The EF Post-Quantum team (formed Jan 2026) targets core PQ infrastructure around 2029: PQ key registry (I*, EIP-8483), PQ signature precompiles (J*, EIP-8051/8052/8355), PQ attestations with leanVM STARK aggregation (L*, EIP-8530 replaces BLS with XMSS, created 3 Dec 2026), then PQ aggregation and PQ blobs (M*). EIP-8141 (Frame Transaction, Draft) now specifies a native leanSPHINCS verifier for PQ transaction authentication (merged 5 Dec 2026), and EIP-8800 (SLH-DSA precompiles) was opened as a PR. All EIPs are Draft; multi-client PQ devnets are running, [unconfirmed] with three parallel leanXMSS devnets reportedly targeted for 8 Dec 2026 (secondary report of an X post). On 8 Dec 2026 the EF declared \"war mode\" (PQAI #2): it favours shipping Hegotá on mainnet in Q1 2027 for execution-layer PQ security, is exploring paths to a PQ consensus layer in Q1 2027 (proposal expected on All Core Devs), and expects leanSPHINCS and leanXMSS parameters to be frozen within days.",
+      "summary": "Most developed roadmap. The EF's post-quantum plan (pq.ethereum.org, updated 11 Dec 2026) now targets a post-quantum L1 in H1 2027, replacing the December 2028 target first put forward at Devcon: Hegotá (opt-in PQ accounts, frame transactions) on mainnet in Q1 2027, then Izar in Q1/Q2 2027 with a PQ consensus layer via PQ Gasper (leanVM-aggregated XMSS attestations, EIP-8530) or PQ Orbit (no leanVM); the choice between them is still open, and Hegotá's final scope is due at ACDE #251 on 17 Dec 2026. Strawmap milestones: PQ key registry (I*, EIP-8483), PQ signature precompiles (J*, EIP-8051/8052/8355), PQ attestations with leanVM STARK aggregation (L*, EIP-8530 replaces BLS with XMSS, created 3 Dec 2026), then PQ aggregation and PQ blobs (M*). EIP-8141 (Frame Transaction, Draft) now specifies a native leanSPHINCS verifier for PQ transaction authentication (merged 5 Dec 2026), and EIP-8800 (SLH-DSA precompiles) was opened as a PR. All EIPs are Draft; multi-client PQ devnets are running, [unconfirmed] with three parallel leanXMSS devnets reportedly targeted for 8 Dec 2026 (secondary report of an X post). On 8 Dec 2026 the EF declared \"war mode\" (PQAI #2): it favours shipping Hegotá on mainnet in Q1 2027 for execution-layer PQ security, is exploring paths to a PQ consensus layer in Q1 2027 (proposal expected on All Core Devs), and expects leanSPHINCS and leanXMSS parameters to be frozen within days. On 10 Dec 2026 ACDC #193 declined FOCIL for Hegotá and scheduled validator PQ key registration (EIP-8483) and EIP-8365 (as recorded on pq.ethereum.org; the Hegotá meta EIP-8081 is not yet updated). EIP-8483 now specifies 144-bit single-tree leanXMSS keys, and EIP-8051 was revised to cover only ML-DSA-65 and ML-DSA-87. Ethlabs proposed pq-orbit, a minimal Gasper change aiming at a PQ consensus layer by Q1 2027 without waiting for leanVM aggregation; it was merged as Draft EIP-8558 on 15 Dec 2026 but not adopted.",
       "headline_proposals": [
         {
           "label": "EIP-8530 Post-Quantum Consensus Signatures (XMSS + STARK)",
@@ -632,7 +632,7 @@
           "status": "Draft"
         },
         {
-          "label": "EIP-8051 ML-DSA precompile",
+          "label": "EIP-8051 ML-DSA-65/87 precompiles",
           "url": "https://eips.ethereum.org/EIPS/eip-8051",
           "status": "Draft"
         },
@@ -647,12 +647,12 @@
           "status": "Draft"
         },
         {
-          "label": "pq.ethereum.org roadmap",
-          "url": "https://pq.ethereum.org/",
+          "label": "pq.ethereum.org plan: PQ L1 target H1 2027 (Hegotá Q1 2027, Izar Q1/Q2 2027)",
+          "url": "https://pq.ethereum.org/plan/",
           "status": "Roadmap"
         }
       ],
-      "last_checked": "2026-12-09"
+      "last_checked": "2026-12-16"
     },
     {
       "id": "bnb",
@@ -662,7 +662,7 @@
       "mcap_bn": 67.5,
       "inclusion": "Top 10 by market cap",
       "consensus": "Parlia (PoSA) with BLS fast finality (BEP-126)",
-      "summary": "BEP-713 (Draft, Information) inventories 11 quantum-vulnerable components in 4 phases: Phase 0 PQ verification precompiles (BEP-736: ML-DSA-44 and SLH-DSA-SHA2-128s; merged into the BEPs repository on 3 Dec 2026 but its header still reads Status: Draft; the implementation, bnb-chain/bsc PR #3917, is an open draft PR), Phase 1 transport (BEP-708 hybrid RLPx key exchange, Draft PR, no hard fork), Phase 2 accounts and validator keys, Phase 3 pairing family (research-gated). BEP-707 is the family-level umbrella.",
+      "summary": "BEP-713 (Draft, Information) inventories 11 quantum-vulnerable components in 4 phases: Phase 0 PQ verification precompiles (BEP-736: merged into the BEPs repository on 3 Dec 2026 with ML-DSA-44 and SLH-DSA-SHA2-128s, header still Status: Draft; an open update, BEPs PR #743 of 14 Dec 2026, switches it to ML-DSA-65 at 0x71 and SLH-DSA-SHA2-128s at 0x72 for a hard fork named Hooke, implemented in the open bsc PR #3927; Hooke has no activation time), Phase 1 transport (BEP-708 hybrid RLPx key exchange, Draft PR, no hard fork), Phase 2 accounts and validator keys, Phase 3 pairing family (research-gated). BEP-707 is the family-level umbrella.",
       "headline_proposals": [
         {
           "label": "BEP-713 PQC Migration Roadmap for BSC",
@@ -685,7 +685,7 @@
           "status": "Draft (PR)"
         }
       ],
-      "last_checked": "2026-12-09"
+      "last_checked": "2026-12-16"
     },
     {
       "id": "xrpl",
@@ -695,7 +695,7 @@
       "mcap_bn": 54.2,
       "inclusion": "Top 10 by market cap",
       "consensus": "XRP Ledger Consensus Protocol (UNL validators)",
-      "summary": "A draft standard (XRPL-Standards Discussion #295, no XLS number yet) adds ML-DSA-44 as a 'dilithium' key type across every signing surface behind a 'Quantum' amendment (default No). A draft rippled PR (#8815) opened 3 Dec 2026. [unconfirmed] A third-party tracker reports the XRPL Foundation's AlphaNet test network running with the amendment enabled; not on mainnet. [unconfirmed] On 4 Dec 2026 Ripple's CEO reportedly called XRPL quantum safety a 2027 priority and said PQ signatures already run on a community testnet (secondary report); rippled PR #8815 was marked ready for review on 4 Dec 2026 but converted back to draft on 5 Dec 2026 (UTC) and is still an open, unmerged draft.",
+      "summary": "A draft standard (XRPL-Standards Discussion #295, no XLS number yet) adds ML-DSA-44 as a 'dilithium' key type across every signing surface behind a 'Quantum' amendment (default No). A draft rippled PR (#8815) opened 3 Dec 2026. The XRPL Foundation's AlphaNet test network migrated all validator and publisher keys to ML-DSA-44 (3 Dec 2026), UOV (5 Dec), Falcon-512 (7 Dec) and SHRINCS (11 Dec; still running) without a chain reset, and made test payments; not on mainnet, and no algorithm has been chosen. [unconfirmed] On 4 Dec 2026 Ripple's CEO reportedly called XRPL quantum safety a 2027 priority and said PQ signatures already run on a community testnet (secondary report); rippled PR #8815 was marked ready for review on 4 Dec 2026 but converted back to draft on 5 Dec 2026 (UTC) and is still an open, unmerged draft.",
       "headline_proposals": [
         {
           "label": "Post-Quantum Signatures (ML-DSA-44) draft amendment",
@@ -708,7 +708,7 @@
           "status": "Open PR (unmerged)"
         }
       ],
-      "last_checked": "2026-12-09"
+      "last_checked": "2026-12-16"
     },
     {
       "id": "solana",
@@ -718,7 +718,7 @@
       "mcap_bn": 40.5,
       "inclusion": "Top 10 by market cap; also requested",
       "consensus": "Alpenglow (BLS12-381 votes) with Proof of History",
-      "summary": "Core developers target PQ asset security on mainnet by 31 Mar 2027 via a recovery-key native program (register backup keys under Falcon-512 / ML-DSA-44 / SLH-DSA), and Quantumglow (hash-based 'Ax' signatures replacing BLS12-381 in consensus) by end of 2027. A PQ prototype cluster has run since Oct 2026 (~18.5k TPS). Opt-in, app-level Winternitz (WOTS) vaults are live on mainnet. No SIMD number found yet for the recovery-key program or Quantumglow.",
+      "summary": "Core developers target PQ asset security on mainnet by 31 Mar 2027 via a recovery-key native program (register backup keys under Falcon-512 / ML-DSA-44 / SLH-DSA), and Quantumglow (hash-based 'Ax' signatures replacing BLS12-381 in consensus) by end of 2027. A PQ prototype cluster has run since Oct 2026 (~18.5k TPS). Opt-in, app-level Winternitz (WOTS) vaults are live on mainnet. No SIMD number found yet for the recovery-key program or Quantumglow; SIMD-0759 (Typed Transaction Signers, open PR since 8 Dec 2026) proposes ML-DSA-44 transaction signers. On 9 Dec 2026 the Solana Foundation formed a Post-Quantum Working Group with 60 initial members (including Anza, Firedancer, Coinbase, Mastercard, Stripe and Ledger) to coordinate the migration with core developers. The Foundation's 14 Dec 2026 update keeps the 31 Mar 2027 target, reports a Squads Falcon-512 signing implementation on mainnet (opt-in multisig, tested 2-of-3 with ML-DSA-44 and Falcon-512 signers) and cites SIMD-0742 (v1 transaction limit 4,096 to 8,192 bytes, Draft) as making room for PQ signatures.",
       "headline_proposals": [
         {
           "label": "Solana is going post-quantum (Mar 2027 target)",
@@ -741,7 +741,7 @@
           "status": "Live (opt-in)"
         }
       ],
-      "last_checked": "2026-12-09"
+      "last_checked": "2026-12-16"
     },
     {
       "id": "tron",
@@ -751,7 +751,7 @@
       "mcap_bn": 26.8,
       "inclusion": "Top 10 by market cap; also requested",
       "consensus": "Delegated proof-of-stake (27 Super Representatives)",
-      "summary": "TIP-899 (Draft) adds Falcon-512 (FN-DSA-512) and ML-DSA-44 to transactions, SR block production, relay handshakes and the TVM (five precompiles), each gated by its own governance proposal and off by default. Tested on Nile testnet; not enabled on mainnet. [unconfirmed] On 5 Dec 2026 Justin Sun reportedly set Q1 2027 for a complete TRON PQ solution, with no mainnet activation date; mainnet nodes (java-tron 4.8.2.4) showed no PQ parameters that day (OnchainBeat).",
+      "summary": "TIP-899 (Draft) adds Falcon-512 (FN-DSA-512) and ML-DSA-44 to transactions, SR block production, relay handshakes and the TVM (five precompiles), each gated by its own governance proposal and off by default. Tested on Nile testnet; not enabled on mainnet. The java-tron release_post_quantum branch merged both schemes (off by default, mainnet proposals 1000/1001 after block version 41; PR #7149, 8 Dec 2026) and an open PR adds SLH-DSA as proposal 1002 (#7150); no release ships them yet. [unconfirmed] On 5 Dec 2026 Justin Sun reportedly set Q1 2027 for a complete TRON PQ solution, with no mainnet activation date; mainnet nodes (java-tron 4.8.2.4) showed no PQ parameters that day (OnchainBeat).",
       "headline_proposals": [
         {
           "label": "TIP-899 Post-Quantum Signature Support",
@@ -759,7 +759,7 @@
           "status": "Draft"
         }
       ],
-      "last_checked": "2026-12-09"
+      "last_checked": "2026-12-16"
     },
     {
       "id": "zcash",
@@ -769,8 +769,18 @@
       "mcap_bn": 15.6,
       "inclusion": "Top 10 by market cap",
       "consensus": "Proof-of-work (Equihash)",
-      "summary": "Not quantum-safe. Ironwood (ZIP 2005, live since NU6.3 on 28 Jul 2026) makes new shielded notes recoverable by a future, not-yet-deployed recovery protocol: a partial mitigation, not PQ security. Shielded Labs' Epoch researches a PQ shielded pool (STARK vs lattice SNARK decision by end Jan 2027). Bonsai, an SLH-DSA-style hash-based signature for transparent addresses, is now specified in a draft ZIP (zips PR #1520, 7 Dec 2026, unmerged), with key derivation in draft ZIP 333 (PR #1521). ZIP 2007 is reserved; draft text (Quantum Recoverability for Transparent Funds) was proposed in zips PR #1508 on 4 Dec 2026, and draft Xiphos / full PQ privacy ZIPs are in PR #1499; neither is merged. A draft 'Post-Quantum Transparent Protocol' ZIP targeting NU8 was opened in zips PR #1518 (6 Dec 2026, unmerged), and ZIP issues now track a PQ transparent signature scheme and an NU10 PQ shielded pool.",
+      "summary": "Not quantum-safe. Ironwood (ZIP 2005, live since NU6.3 on 28 Jul 2026) makes new shielded notes recoverable by a future, not-yet-deployed recovery protocol: a partial mitigation, not PQ security. Shielded Labs' Epoch researches a PQ shielded pool (STARK vs lattice SNARK decision by end Jan 2027). For transparent addresses, ZIP 273 (Post-Quantum Transparent Protocol, targeting NU8), ZIP 274 (Bonsai, an SLH-DSA-style hash-based signature) and ZIP 333 (key derivation) were merged into the ZIPs repo as drafts on 9 Dec 2026, and ZIP editors agreed to add ML-DSA and an ML-DSA hybrid in the next network upgrade (zips issue #1525). NU8 activated on the public Testnet on 11 Dec 2026 (height 4,726,000, per ZIP 280), so Bonsai post-quantum transparent addresses can now be tested there; NU8 also closes Sapling to new funds. NU8 Mainnet activation is set for block 3,685,000 in ZIP 280 (zips PR #1569, merged 13 Dec 2026), which the Zcash Foundation expects around 03:22 UTC on 17 Dec 2026 (11:22 SGT); Zebra 8.0.0, the node release that activates NU8 on Mainnet at that height, was released on 15 Dec 2026 (UTC). Status stays Proposed until the block is reached. ZIP 333 dropped its provisional Mainnet restriction (zips PR #1565, merged 13 Dec 2026). ZIP 2007 is reserved; draft text (Quantum Recoverability for Transparent Funds) was proposed in zips PR #1508 on 4 Dec 2026, and draft Xiphos / full PQ privacy ZIPs are in PR #1499; neither is merged. ZIP issues also track a PQ transparent signature scheme and an NU10 PQ shielded pool.",
       "headline_proposals": [
+        {
+          "label": "NU8 Mainnet activation at block 3,685,000 (ZIP 280), expected ~03:22 UTC 17 Dec 2026",
+          "url": "https://forum.zcashcommunity.com/t/zf-engineering-update-december-1-14-2026/60153",
+          "status": "Scheduled"
+        },
+        {
+          "label": "Zebra 8.0.0 (15 Dec 2026): activates NU8 on Mainnet at block 3,685,000",
+          "url": "https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0",
+          "status": "Released (activation pending)"
+        },
         {
           "label": "ZIP 2005 Quantum Recoverability (Ironwood)",
           "url": "https://zips.z.cash/zip-2005",
@@ -787,7 +797,7 @@
           "status": "Draft text (PR)"
         }
       ],
-      "last_checked": "2026-12-09"
+      "last_checked": "2026-12-16"
     },
     {
       "id": "hyperliquid",
@@ -805,7 +815,7 @@
           "status": "Announced"
         }
       ],
-      "last_checked": "2026-12-09"
+      "last_checked": "2026-12-16"
     },
     {
       "id": "dogecoin",
@@ -823,7 +833,7 @@
           "status": "Draft"
         }
       ],
-      "last_checked": "2026-12-09"
+      "last_checked": "2026-12-16"
     },
     {
       "id": "monero",
@@ -833,7 +843,7 @@
       "mcap_bn": 6.6,
       "inclusion": "Top 10 by market cap",
       "consensus": "Proof-of-work (RandomX)",
-      "summary": "Not quantum-safe; no PQ signature spec yet. FCMP++ with Carrot addressing (in stressnet testing, no fork date) adds address-conditional forward secrecy but stays on Curve25519-family discrete logs. The Monero Research Lab is researching PQ encryption (Jamtis-PQ, CSIDH). MRL issue #167 (5 Dec 2026) proposes accelerating research toward a fully post-quantum Monero via a PQ turnstile; no scheme chosen. MRL issue #170 (7 Dec 2026) proposes moving FCMP++ to 384-bit elliptic curves as a stopgap over worries about 256-bit curves; this is classical hardening, not PQ. MRL issue #172 (8 Dec 2026) proposes the lattice-based Raccoon scheme as Monero's PQ spend-authorization signature; research discussion only.",
+      "summary": "Not quantum-safe; no PQ signature spec yet. FCMP++ with Carrot addressing (in stressnet testing, no fork height set) adds address-conditional forward secrecy but stays on Curve25519-family discrete logs. The Monero Research Lab is researching PQ encryption (Jamtis-PQ, CSIDH). MRL issue #167 (5 Dec 2026) proposes accelerating research toward a fully post-quantum Monero via a PQ turnstile; no scheme chosen. MRL issue #170 (7 Dec 2026) proposes moving FCMP++ to 384-bit elliptic curves as a stopgap over worries about 256-bit curves; this is classical hardening, not PQ. MRL issue #172 (8 Dec 2026) proposes the lattice-based Raccoon scheme as Monero's PQ spend-authorization signature; research discussion only. At the 9 Dec 2026 MRL meeting a non-binding straw poll broadly agreed to prioritise a cut-down FCMP++ hard fork on 384-bit curves; earliest-activation estimates ranged from March 2027 to Q4 2027, and no date was set. On 12 Dec 2026 tevador said he is writing a cut-down Jamtis addressing scheme that would use the isogeny-based MIKE key exchange (RigorousMIKE-I prime) for the 384-bit fork, with audits needed before the fork; discussion only.",
       "headline_proposals": [
         {
           "label": "Carrot addressing spec (FCMP++)",
@@ -846,7 +856,7 @@
           "status": "Research"
         }
       ],
-      "last_checked": "2026-12-09"
+      "last_checked": "2026-12-16"
     },
     {
       "id": "polygon",
@@ -869,7 +879,7 @@
           "status": "Open PR / devnet"
         }
       ],
-      "last_checked": "2026-12-09"
+      "last_checked": "2026-12-16"
     },
     {
       "id": "tempo",
@@ -879,7 +889,7 @@
       "mcap_bn": null,
       "inclusion": "Requested (Stripe/Paradigm payments chain; no CoinGecko rank)",
       "consensus": "Simplex BFT (Commonware) with BLS12-381 threshold certificates",
-      "summary": "Tempo committed (Dec 2026 blog) to be PQ-secure by end of Q1 2027: Configurable Accounts (key rotation without changing address) on 8 Dec 2026, SLH-DSA signer support in January 2027, PQ symmetric encryption for Zone deposits in January, and PQ consensus with Commonware by end of Q1 2027.",
+      "summary": "Tempo committed (Dec 2026 blog) to be PQ-secure by end of Q1 2027: Configurable Accounts (key rotation without changing address, live on mainnet since the T14 upgrade on 8 Dec 2026), SLH-DSA signer support in January 2027, PQ symmetric encryption for Zone deposits in January, and PQ consensus with Commonware by end of Q1 2027. On 7 Dec 2026 Tempo formed a Post-Quantum Readiness Group (28 founding members including Stripe, Coinbase, Chainlink, Fireblocks, Uniswap and Commonware) to agree on PQ standards and migrate wallets, custodians, ramps and bridges on Tempo by Q1 2027 or as soon as safely possible.",
       "headline_proposals": [
         {
           "label": "Tempo is going post-quantum in Q1 2027",
@@ -887,7 +897,7 @@
           "status": "Official plan"
         }
       ],
-      "last_checked": "2026-12-09"
+      "last_checked": "2026-12-16"
     }
   ],
   "rows": [
@@ -913,14 +923,19 @@
           "status": "Draft"
         },
         {
-          "label": "bitcoin/bips PR #2388: restore depth-zero Script execution in BIP-360 (open, unmerged)",
+          "label": "bitcoin/bips PR #2388: restores depth-zero Script execution in BIP-360 (merged 9 Dec 2026 UTC; BIP-360 still Draft)",
           "url": "https://github.com/bitcoin/bips/pull/2388",
-          "status": "Open PR"
+          "status": "Merged PR"
         },
         {
           "label": "Delving Bitcoin design: new P2MR-like output type with SHRINCS and P-521 leaves (design post, no BIP yet)",
           "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338",
           "status": "Design post"
+        },
+        {
+          "label": "bitcoin/bips PR #2409: unnumbered draft \"BIP PQDESC\" (ML-DSA / SLH-DSA key derivation, descriptors and PSBT fields for BIP-360 outputs; opened 11 Dec 2026 UTC, closed without merge by a BIP editor on 15 Dec 2026 03:31 UTC)",
+          "url": "https://github.com/bitcoin/bips/pull/2409",
+          "status": "Closed (not merged)"
         }
       ],
       "confirmed_solution": "None",
@@ -930,9 +945,10 @@
         "https://bips.dev/360/",
         "https://bips.dev/361/",
         "https://github.com/bitcoin/bips/pull/2388",
-        "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338"
+        "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338",
+        "https://github.com/bitcoin/bips/pull/2409"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "bitcoin",
       "id": "bitcoin-keygen-0"
     },
@@ -957,9 +973,9 @@
           "status": "Draft"
         },
         {
-          "label": "bitcoin/bips PR #2395: unnumbered draft extending BIP-360 with PQ leaf version 0xC2 and algorithm-agile OP_CHECKSIGPQ (ML-DSA, SLH-DSA); open, unmerged, no BIP number",
+          "label": "bitcoin/bips PR #2395: unnumbered draft extending BIP-360 with PQ leaf version 0xC2 and algorithm-agile OP_CHECKSIGPQ (ML-DSA, SLH-DSA); closed without merge on 9 Dec 2026 UTC",
           "url": "https://github.com/bitcoin/bips/pull/2395",
-          "status": "Open PR"
+          "status": "Closed (not merged)"
         },
         {
           "label": "bitcoin/bips PR #2398: unnumbered draft BIP \"P2MR ML-DSA-65 Transaction Authorization\" (pure FIPS 204 ML-DSA-65 in a P2MR leaf, requires BIP-360); open, unmerged, no BIP number",
@@ -970,11 +986,31 @@
           "label": "Delving Bitcoin design: P2MR-like output with SHRINCS (optionally hybrid with P-521) and a P-521 leaf with Tripwire (design post, no BIP yet)",
           "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338",
           "status": "Design post"
+        },
+        {
+          "label": "bitcoin/bips PR #2407: BIP 363 \"SHRINCS: a hash-based semi-stateful signature scheme\" (full specification and reference code, opened 10 Dec 2026 UTC by conduition; BIP editor assigned number 363 on 15 Dec 2026 03:34 UTC; PR still open, unmerged)",
+          "url": "https://github.com/bitcoin/bips/pull/2407",
+          "status": "Numbered draft (open PR)"
+        },
+        {
+          "label": "bitcoin/bips PR #2409: unnumbered draft \"BIP PQDESC\" (ML-DSA / SLH-DSA key derivation, descriptors and PSBT fields for BIP-360 outputs; opened 11 Dec 2026 UTC, closed without merge by a BIP editor on 15 Dec 2026 03:31 UTC)",
+          "url": "https://github.com/bitcoin/bips/pull/2409",
+          "status": "Closed (not merged)"
+        },
+        {
+          "label": "bitcoin/bips PR #2410: unnumbered draft \"Hybrid ML-DSA-44 Bind for Existing Keys\" (an existing secp256k1 key binds an ML-DSA-44 key, then spends need both signatures; defines no output type, witness encoding, sighash or activation; opened 11 Dec 2026 UTC, open)",
+          "url": "https://github.com/bitcoin/bips/pull/2410",
+          "status": "Open PR"
+        },
+        {
+          "label": "Hashcover: P2MR (BIP-360) plus an opt-in SHRINCS signature opcode and nothing else; draft BIP and implementations in the bitcoin-hashcover GitHub org (Delving Bitcoin, 11 Dec 2026 UTC; no bips PR)",
+          "url": "https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559",
+          "status": "Design post + draft BIP"
         }
       ],
       "confirmed_solution": "None",
       "partial_mitigations": [],
-      "notes": "No assigned PQ signature BIP exists yet. Unnumbered drafts have been submitted as bips PRs (#2381, ML-DSA-44 OP_CHECKSIGPQ, closed 3 Dec 2026 without merge; #2395, opened 6 Dec 2026 SGT, open); status stays In research until a draft is accepted/numbered or the developer group publishes its proposal. A further unnumbered draft, bips PR #2398 (ML-DSA-65 P2MR leaf authorization with a regtest Bitcoin Core prototype), was opened 6 Dec 2026 after a bitcoin-dev post on 3 Dec; open, unmerged. On 8 Dec 2026 (SGT) ten developers (AntoineP et al.) posted a high-level design on Delving Bitcoin naming SHRINCS plus P-521; it is a forum design, not a BIP, so status stays In research until BIP drafts appear.",
+      "notes": "The first numbered PQ signature BIP is BIP 363 (SHRINCS), assigned on 15 Dec 2026 UTC to the still-open bips PR #2407. Unnumbered drafts submitted as bips PRs: #2381 (ML-DSA-44 OP_CHECKSIGPQ, closed 3 Dec 2026 without merge), #2395 (OP_CHECKSIGPQ for P2MR, closed 9 Dec 2026 UTC without merge) and #2398 (P2MR ML-DSA-65, open). Status stays In research until a draft is accepted/numbered or the developer group publishes its proposal. On 10 Dec 2026 UTC a full SHRINCS specification was submitted as bips PR #2407; a BIP editor assigned it BIP 363 on 15 Dec 2026 UTC, but the PR is not merged and it specifies the signature scheme only, not the Script integration (opcode) or output type, so status stays In research. bips PR #2409 (PQDESC descriptors/PSBT) was closed without merge on 15 Dec 2026 UTC. Hashcover (11 Dec 2026 UTC) limits the first soft fork to P2MR plus SHRINCS verification; a follow-up post proposes optional later tiers with larger curves (bk383/bk511) and opt-in tripwires. Neither is in the bitcoin/bips repo, so status stays In research. bips PR #2416 (Finney-512 Schnorr, SegWit v3) is classical-only, not PQ.",
       "sources": [
         "https://news.bitcoin.com/technology/9-bitcoin-developers-make-joint-statement-prioritizing-quantum-defense/",
         "https://groups.google.com/g/bitcoindev",
@@ -982,9 +1018,15 @@
         "https://github.com/bitcoin/bips/pull/2395",
         "https://github.com/bitcoin/bips/pull/2398",
         "https://groups.google.com/g/bitcoindev/c/grlb67pHBzc",
-        "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338"
+        "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338",
+        "https://github.com/bitcoin/bips/pull/2407",
+        "https://github.com/bitcoin/bips/pull/2409",
+        "https://github.com/bitcoin/bips/pull/2410",
+        "https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559",
+        "https://delvingbitcoin.org/t/hashcover-and-beyond-a-three-tier-path-with-shrincs-bigger-curves-and-tripwires/3567",
+        "https://github.com/bitcoin/bips/pull/2416"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "bitcoin",
       "id": "bitcoin-signing-1"
     },
@@ -1003,7 +1045,7 @@
       "sources": [
         "https://arxiv.org/abs/quant-ph/9605043"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "bitcoin",
       "id": "bitcoin-txhash-2"
     },
@@ -1029,7 +1071,7 @@
       "sources": [
         "https://github.com/bitcoin/bips/blob/master/bip-0324.mediawiki"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "bitcoin",
       "id": "bitcoin-p2p-3"
     },
@@ -1056,7 +1098,7 @@
         "https://bips.dev/360/",
         "https://news.bitcoin.com/technology/9-bitcoin-developers-make-joint-statement-prioritizing-quantum-defense/"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "bitcoin",
       "id": "bitcoin-mempool-4"
     },
@@ -1075,7 +1117,7 @@
       "sources": [
         "https://arxiv.org/abs/quant-ph/9605043"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "bitcoin",
       "id": "bitcoin-proposal-5"
     },
@@ -1092,7 +1134,7 @@
       "sources": [
         "https://arxiv.org/abs/quant-ph/9605043"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "bitcoin",
       "id": "bitcoin-consensus-6"
     },
@@ -1111,7 +1153,7 @@
       "sources": [
         "https://arxiv.org/abs/quant-ph/9605043"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "bitcoin",
       "id": "bitcoin-finality-7"
     },
@@ -1130,7 +1172,7 @@
       "sources": [
         "https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "bitcoin",
       "id": "bitcoin-state-8"
     },
@@ -1149,7 +1191,7 @@
       "sources": [
         "https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "bitcoin",
       "id": "bitcoin-bridges-9"
     },
@@ -1169,7 +1211,7 @@
           "status": "Roadmap"
         },
         {
-          "label": "EIP-8051 ML-DSA precompile",
+          "label": "EIP-8051 ML-DSA precompile (revised 10 Dec 2026 UTC to ML-DSA-65 and ML-DSA-87 only, EIPs PR #12883)",
           "url": "https://eips.ethereum.org/EIPS/eip-8051",
           "status": "Draft"
         },
@@ -1192,6 +1234,16 @@
           "label": "EIP-8800 SLH-DSA verification precompiles (EIPs PR #12812, opened 5 Dec 2026, unmerged)",
           "url": "https://github.com/ethereum/EIPs/pull/12812",
           "status": "Draft (PR)"
+        },
+        {
+          "label": "EIP-8141 LEANSPHINCS_VERIFIER now follows the ethereum/lean-sphincs specification (36-byte public key carried in the proof, 5,646-byte signature; EIPs PR #12912 merged 11 Dec 2026 UTC; EIP-8141 still Draft)",
+          "url": "https://github.com/ethereum/EIPs/pull/12912",
+          "status": "Draft"
+        },
+        {
+          "label": "ML-DSA-44 Protocol Verifier: draft EIP for an EIP-8141 MLDSA44_VERIFIER (FIPS 204, pure, empty context; EIPs PR #12902 opened 10 Dec 2026 23:32 UTC as a draft PR; no EIP number, gas TBD)",
+          "url": "https://github.com/ethereum/EIPs/pull/12902",
+          "status": "Draft PR (open)"
         }
       ],
       "confirmed_solution": "None",
@@ -1204,9 +1256,12 @@
         "https://eips.ethereum.org/EIPS/eip-8355",
         "https://eips.ethereum.org/EIPS/eip-8141",
         "https://github.com/ethereum/EIPs/pull/12714",
-        "https://github.com/ethereum/EIPs/pull/12812"
+        "https://github.com/ethereum/EIPs/pull/12812",
+        "https://github.com/ethereum/EIPs/pull/12883",
+        "https://github.com/ethereum/EIPs/pull/12912",
+        "https://github.com/ethereum/EIPs/pull/12902"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "ethereum",
       "id": "ethereum-keygen-10"
     },
@@ -1238,20 +1293,33 @@
           "label": "EIP-8800 SLH-DSA verification precompiles (EIPs PR #12812, opened 5 Dec 2026, unmerged)",
           "url": "https://github.com/ethereum/EIPs/pull/12812",
           "status": "Draft (PR)"
+        },
+        {
+          "label": "EIP-8141 LEANSPHINCS_VERIFIER now follows the ethereum/lean-sphincs specification (36-byte public key carried in the proof, 5,646-byte signature; EIPs PR #12912 merged 11 Dec 2026 UTC; EIP-8141 still Draft)",
+          "url": "https://github.com/ethereum/EIPs/pull/12912",
+          "status": "Draft"
+        },
+        {
+          "label": "ML-DSA-44 Protocol Verifier: draft EIP for an EIP-8141 MLDSA44_VERIFIER (FIPS 204, pure, empty context; EIPs PR #12902 opened 10 Dec 2026 23:32 UTC as a draft PR; no EIP number, gas TBD)",
+          "url": "https://github.com/ethereum/EIPs/pull/12902",
+          "status": "Draft PR (open)"
         }
       ],
       "confirmed_solution": "None",
       "partial_mitigations": [],
-      "notes": "EF PQAI #2 (8 Dec 2026): EF favours Hegotá on mainnet in Q1 2027 for execution-layer PQ security; consensus-layer PQ paths for Q1 2027 being explored, proposal expected on ACD; leanSPHINCS/leanXMSS parameters to be frozen within days; hegota-devnet-0 running. Not yet scheduled by ACD.",
+      "notes": "EF PQAI #2 (8 Dec 2026): EF favours Hegotá on mainnet in Q1 2027 for execution-layer PQ security; consensus-layer PQ paths for Q1 2027 being explored, proposal expected on ACD; leanSPHINCS/leanXMSS parameters to be frozen within days; hegota-devnet-0 running. Not yet scheduled by ACD. [unconfirmed] On 14 Dec 2026 Vitalik Buterin argued on Ethereum Magicians that Ethereum should settle on a 160-bit long-term security target, noting the latest leanSPHINCS/leanXMSS parameters already move to 160 bits (40-byte hashes); a forum proposal, not an ACD decision (reported by The Block).",
       "sources": [
         "https://pq.ethereum.org/",
         "https://ethereum.org/roadmap/security/quantum-resistance/",
         "https://eips.ethereum.org/EIPS/eip-8141",
         "https://github.com/ethereum/EIPs/pull/12714",
         "https://github.com/ethereum/EIPs/pull/12812",
-        "https://blog.ethereum.org/2026/12/08/pqai-2"
+        "https://blog.ethereum.org/2026/12/08/pqai-2",
+        "https://github.com/ethereum/EIPs/pull/12912",
+        "https://github.com/ethereum/EIPs/pull/12902",
+        "https://www.theblock.co/news/web3/2026-12-15-vitalik-buterin-proposes-160-bit-security-ethereum-455403"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "ethereum",
       "id": "ethereum-signing-11"
     },
@@ -1270,7 +1338,7 @@
       "sources": [
         "https://arxiv.org/abs/quant-ph/9605043"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "ethereum",
       "id": "ethereum-txhash-12"
     },
@@ -1297,7 +1365,7 @@
       "sources": [
         "https://github.com/ethereum/devp2p/blob/master/transport/rlpx.md"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "ethereum",
       "id": "ethereum-p2p-13"
     },
@@ -1323,7 +1391,7 @@
       "sources": [
         "https://github.com/libp2p/specs/blob/master/noise/README.md"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "ethereum",
       "id": "ethereum-p2p-14"
     },
@@ -1345,6 +1413,11 @@
           "label": "EIP-8141 Frame Transaction: native LEANSPHINCS_VERIFIER (stateless hash-based, Keccak-256) proof frames, added 5 Dec 2026 via EIPs PR #12714",
           "url": "https://eips.ethereum.org/EIPS/eip-8141",
           "status": "Draft"
+        },
+        {
+          "label": "EIP-8141 LEANSPHINCS_VERIFIER now follows the ethereum/lean-sphincs specification (36-byte public key carried in the proof, 5,646-byte signature; EIPs PR #12912 merged 11 Dec 2026 UTC; EIP-8141 still Draft)",
+          "url": "https://github.com/ethereum/EIPs/pull/12912",
+          "status": "Draft"
         }
       ],
       "confirmed_solution": "None",
@@ -1353,9 +1426,10 @@
       "sources": [
         "https://pq.ethereum.org/",
         "https://eips.ethereum.org/EIPS/eip-8141",
-        "https://github.com/ethereum/EIPs/pull/12714"
+        "https://github.com/ethereum/EIPs/pull/12714",
+        "https://github.com/ethereum/EIPs/pull/12912"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "ethereum",
       "id": "ethereum-mempool-15"
     },
@@ -1374,19 +1448,37 @@
           "status": "Draft"
         },
         {
-          "label": "EIP-8483: pre-fork PQ key registration (leanXMSS proof of possession)",
+          "label": "EIP-8483: pre-fork PQ key registration (leanXMSS proof of possession) (scheduled for Hegotá at ACDC #193 on 10 Dec 2026, per pq.ethereum.org; updated to 144-bit single-tree leanXMSS, EIPs PR #12888; on 13 Dec 2026 UTC it was changed to accept a proof of possession at any leaf and to charge one constant registration fee, EIPs PRs #12923 and #12906; on 14 Dec 2026 UTC EIPs #12861 let 0x01 and 0x02 validators register and EIPs #12911 added a consolidation target and a sweep threshold field to each request)",
           "url": "https://eips.ethereum.org/EIPS/eip-8483",
           "status": "Draft"
+        },
+        {
+          "label": "EIP-8394 Post-quantum-ready deposit contract: predeploy for new validator deposits with 36-byte leanXMSS keys and a verified proof of possession (merged as a Draft EIP on 11 Dec 2026 UTC, EIPs PR #12235; requires EIP-8483)",
+          "url": "https://eips.ethereum.org/EIPS/eip-8394",
+          "status": "Draft"
+        },
+        {
+          "label": "leanXMSS Signing Protection Interchange: draft EIP extending the EIP-3076 slashing-protection format with used leanXMSS leaf ranges so validators can move clients without reusing a one-time leaf (EIPs PR #12926, opened 14 Dec 2026 UTC, open, unnumbered)",
+          "url": "https://github.com/ethereum/EIPs/pull/12926",
+          "status": "Draft PR (open)"
         }
       ],
       "confirmed_solution": "None",
       "partial_mitigations": [],
-      "notes": "",
+      "notes": "EIP-8483 (validator PQ key registration, scheduled for Hegotá) was amended twice on 14 Dec 2026 UTC: 0x01 and 0x02 validators can now register (EIPs #12861, aligned with consensus-specs #5975) and each request carries a 48-byte consolidation target and a 2-byte sweep threshold for the later migration fork (EIPs #12911), settling the choice the PQ-CL breakout had set for 15 Dec. A further draft change (EIPs #12927, open) would fix PQ data at 80 bytes for validators.",
       "sources": [
         "https://eips.ethereum.org/EIPS/eip-8530",
-        "https://eips.ethereum.org/EIPS/eip-8483"
+        "https://eips.ethereum.org/EIPS/eip-8483",
+        "https://pq.ethereum.org/updates/",
+        "https://github.com/ethereum/EIPs/pull/12888",
+        "https://eips.ethereum.org/EIPS/eip-8394",
+        "https://github.com/ethereum/EIPs/pull/12923",
+        "https://github.com/ethereum/EIPs/pull/12906",
+        "https://github.com/ethereum/EIPs/pull/12861",
+        "https://github.com/ethereum/EIPs/pull/12911",
+        "https://github.com/ethereum/EIPs/pull/12926"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "ethereum",
       "id": "ethereum-proposal-16"
     },
@@ -1408,20 +1500,40 @@
           "label": "Lean Consensus PQ devnets (leanSig, leanMultisig)",
           "url": "https://leanroadmap.org/",
           "status": "Devnet"
+        },
+        {
+          "label": "pq-orbit: minimal Gasper change for a PQ (leanXMSS) consensus layer by Q1 2027 without leanVM (Ethlabs proposal, 10 Dec 2026; not adopted)",
+          "url": "https://ethlabs.org/writings/pq-orbit.html",
+          "status": "Proposal (research post)"
+        },
+        {
+          "label": "EIP-8558 \"Post-Quantum Orbit Consensus\" (pq-orbit: individual leanXMSS signatures in blocks from the largest validators plus a rotating sample, no STARK aggregation); merged into the EIPs repo as a Draft on 15 Dec 2026 13:24 UTC (EIPs PR #12904)",
+          "url": "https://eips.ethereum.org/EIPS/eip-8558",
+          "status": "Draft"
+        },
+        {
+          "label": "Izar fork (Q1/Q2 2027 on pq.ethereum.org plan): first PQ consensus via PQ Gasper (EIP-8530, leanVM aggregation) or PQ Orbit (EIP-8558, Draft, no leanVM); path not chosen yet",
+          "url": "https://pq.ethereum.org/plan/",
+          "status": "Roadmap (fork timing set, design not chosen)"
         }
       ],
       "confirmed_solution": "None",
       "partial_mitigations": [],
-      "notes": "Weekly multi-client PQ interop devnets; leanVM aggregation in development. [unconfirmed] EF developer binji (X, 5 Dec 2026, reported by Block Beacon Chain) said three parallel leanXMSS devnets are targeted for 8 Dec 2026 (182 nodes, 65,536 validators, eight CL clients); devnets only. Vitalik Buterin (X, 6 Dec 2026, reported by The Block) said BLS12-381 is \"no longer comfortably safe\" and that researchers are refining even-more-accelerated plans for a bare-bones PQ consensus transition; no new spec or date published. EF PQAI #2 (8 Dec 2026): EF favours Hegotá on mainnet in Q1 2027 for execution-layer PQ security; consensus-layer PQ paths for Q1 2027 being explored, proposal expected on ACD; leanSPHINCS/leanXMSS parameters to be frozen within days; hegota-devnet-0 running. Not yet scheduled by ACD.",
+      "notes": "Weekly multi-client PQ interop devnets; leanVM aggregation in development. [unconfirmed] EF developer binji (X, 5 Dec 2026, reported by Block Beacon Chain) said three parallel leanXMSS devnets are targeted for 8 Dec 2026 (182 nodes, 65,536 validators, eight CL clients); devnets only. Vitalik Buterin (X, 6 Dec 2026, reported by The Block) said BLS12-381 is \"no longer comfortably safe\" and that researchers are refining even-more-accelerated plans for a bare-bones PQ consensus transition; no new spec or date published. EF PQAI #2 (8 Dec 2026): EF favours Hegotá on mainnet in Q1 2027 for execution-layer PQ security; consensus-layer PQ paths for Q1 2027 being explored, proposal expected on ACD; leanSPHINCS/leanXMSS parameters to be frozen within days; hegota-devnet-0 running. On 10 Dec 2026 Ethlabs proposed pq-orbit (cap the number of attesters per epoch so leanXMSS signatures can replace BLS without leanVM aggregation), targeting a PQ consensus layer in Q1 2027; ACD has not adopted it. ACDC #193 scheduled EIP-8483 PQ key registration for Hegotá; the consensus signature switch itself is not yet scheduled. The EF plan page (updated 11 Dec 2026) places the first PQ consensus fork, Izar, in Q1/Q2 2027 with an overall PQ L1 target of H1 2027; it says ACDC #193 left PQ Gasper and PQ Orbit both open. pq-devnet-4 replaced pq-devnet-3 on 12 Dec 2026 with the same 65,536 validators (pq.ethereum.org updates). EIP-8558 (PQ Orbit) was merged as a Draft EIP on 15 Dec 2026 UTC (EIPs PR #12904); merging does not choose it over PQ Gasper, and Izar's design is still open.",
       "sources": [
         "https://eips.ethereum.org/EIPS/eip-8530",
         "https://leanroadmap.org/",
         "https://ethereum.org/roadmap/security/quantum-resistance/",
         "https://blockbeaconchain.com/2026/12/05/ethereum-developers-target-december-8-for-three-post-quantum-devnets/",
         "https://www.theblock.co/news/defi/2026-12-06-vitalik-buterin-says-cryptography-behind-ethereums-validators-is-no-longer-comfortably-safe-450816",
-        "https://blog.ethereum.org/2026/12/08/pqai-2"
+        "https://blog.ethereum.org/2026/12/08/pqai-2",
+        "https://ethlabs.org/writings/pq-orbit.html",
+        "https://pq.ethereum.org/updates/",
+        "https://github.com/ethereum/EIPs/pull/12904",
+        "https://pq.ethereum.org/plan/",
+        "https://eips.ethereum.org/EIPS/eip-8558"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "ethereum",
       "id": "ethereum-consensus-17"
     },
@@ -1442,12 +1554,13 @@
       ],
       "confirmed_solution": "None",
       "partial_mitigations": [],
-      "notes": "",
+      "notes": "Planned to follow the consensus switch: the EF plan page (updated 11 Dec 2026) targets Izar (PQ Gasper or PQ Orbit, not chosen) in Q1/Q2 2027.",
       "sources": [
         "https://eips.ethereum.org/EIPS/eip-8530",
-        "https://pq.ethereum.org/"
+        "https://pq.ethereum.org/",
+        "https://pq.ethereum.org/plan/"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "ethereum",
       "id": "ethereum-finality-18"
     },
@@ -1467,7 +1580,7 @@
       "sources": [
         "https://github.com/ethereum/consensus-specs"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "ethereum",
       "id": "ethereum-state-19"
     },
@@ -1493,7 +1606,7 @@
         "https://eips.ethereum.org/EIPS/eip-4844",
         "https://pq.ethereum.org/"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "ethereum",
       "id": "ethereum-state-20"
     },
@@ -1522,7 +1635,7 @@
         "https://ethereum.org/roadmap/security/quantum-resistance/",
         "https://blog.ethereum.org/2026/12/06/bn254-security-warning"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "ethereum",
       "id": "ethereum-bridges-21"
     },
@@ -1542,9 +1655,19 @@
           "status": "Draft"
         },
         {
-          "label": "bnb-chain/bsc PR #3917: ML-DSA-44 (0x71) and SLH-DSA-SHA2-128s (0x72) precompiles (draft PR opened 7 Dec 2026, unmerged; BEP-736 text lists 0x101 and 0x102)",
+          "label": "bnb-chain/bsc PR #3917: ML-DSA-44 (0x71) and SLH-DSA-SHA2-128s (0x72) precompiles for a PtolemyPQ fork (draft PR opened 7 Dec 2026, unmerged; superseded in design by PR #3927 for Hooke)",
           "url": "https://github.com/bnb-chain/bsc/pull/3917",
           "status": "Open PR (draft)"
+        },
+        {
+          "label": "BEP-736 update for the Hooke hard fork: ML-DSA-65 at 0x71 (9,000 gas) and SLH-DSA-SHA2-128s at 0x72 (30,000 gas), replacing ML-DSA-44 at 0x101 (BEPs PR #743, opened 14 Dec 2026 UTC, open, unmerged; header still Status: Draft)",
+          "url": "https://github.com/bnb-chain/BEPs/pull/743",
+          "status": "Open PR"
+        },
+        {
+          "label": "bnb-chain/bsc PR #3927: ML-DSA-65 (0x71) and SLH-DSA-SHA2-128s (0x72) precompiles activated by a new Hooke fork (opened 14 Dec 2026 UTC, open, not a draft; no Hooke activation time set)",
+          "url": "https://github.com/bnb-chain/bsc/pull/3927",
+          "status": "Open PR"
         },
         {
           "label": "BEP-713 Phase 2 address-preserving key binding",
@@ -1553,14 +1676,23 @@
         }
       ],
       "confirmed_solution": "None",
-      "partial_mitigations": [],
-      "notes": "",
+      "partial_mitigations": [
+        {
+          "label": "BNB Chain ERC-4337 post-quantum wallet demo (ML-DSA-44 via 0x71 or SLH-DSA-SHA2-128s via 0x72, blog 11 Dec 2026); needs a local BSC node with the PtolemyPQ precompiles active, not mainnet",
+          "url": "https://www.bnbchain.org/en/blog/bsc-post-quantum-wallet-demo-how-a-quantum-safe-transfer-works",
+          "status": "Demo (local node)"
+        }
+      ],
+      "notes": "On 14 Dec 2026 (UTC) BEPs PR #743 proposed switching BEP-736 to ML-DSA-65 (NIST category 3) at 0x71 and keeping SLH-DSA-SHA2-128s at 0x72, activated by a hard fork named Hooke, and bsc PR #3927 implements it; both are open and Hooke has no activation time.",
       "sources": [
         "https://github.com/bnb-chain/BEPs/pull/713",
         "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md",
-        "https://github.com/bnb-chain/bsc/pull/3917"
+        "https://github.com/bnb-chain/bsc/pull/3917",
+        "https://www.bnbchain.org/en/blog/bsc-post-quantum-wallet-demo-how-a-quantum-safe-transfer-works",
+        "https://github.com/bnb-chain/BEPs/pull/743",
+        "https://github.com/bnb-chain/bsc/pull/3927"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "bnb",
       "id": "bnb-keygen-22"
     },
@@ -1579,9 +1711,19 @@
           "status": "Draft"
         },
         {
-          "label": "bnb-chain/bsc PR #3917: ML-DSA-44 (0x71) and SLH-DSA-SHA2-128s (0x72) precompiles (draft PR opened 7 Dec 2026, unmerged; BEP-736 text lists 0x101 and 0x102)",
+          "label": "bnb-chain/bsc PR #3917: ML-DSA-44 (0x71) and SLH-DSA-SHA2-128s (0x72) precompiles for a PtolemyPQ fork (draft PR opened 7 Dec 2026, unmerged; superseded in design by PR #3927 for Hooke)",
           "url": "https://github.com/bnb-chain/bsc/pull/3917",
           "status": "Open PR (draft)"
+        },
+        {
+          "label": "BEP-736 update for the Hooke hard fork: ML-DSA-65 at 0x71 (9,000 gas) and SLH-DSA-SHA2-128s at 0x72 (30,000 gas), replacing ML-DSA-44 at 0x101 (BEPs PR #743, opened 14 Dec 2026 UTC, open, unmerged; header still Status: Draft)",
+          "url": "https://github.com/bnb-chain/BEPs/pull/743",
+          "status": "Open PR"
+        },
+        {
+          "label": "bnb-chain/bsc PR #3927: ML-DSA-65 (0x71) and SLH-DSA-SHA2-128s (0x72) precompiles activated by a new Hooke fork (opened 14 Dec 2026 UTC, open, not a draft; no Hooke activation time set)",
+          "url": "https://github.com/bnb-chain/bsc/pull/3927",
+          "status": "Open PR"
         },
         {
           "label": "BEP-713 Phase 2 PQ transaction type",
@@ -1590,14 +1732,23 @@
         }
       ],
       "confirmed_solution": "None",
-      "partial_mitigations": [],
-      "notes": "",
+      "partial_mitigations": [
+        {
+          "label": "BNB Chain ERC-4337 post-quantum wallet demo (ML-DSA-44 via 0x71 or SLH-DSA-SHA2-128s via 0x72, blog 11 Dec 2026); needs a local BSC node with the PtolemyPQ precompiles active, not mainnet",
+          "url": "https://www.bnbchain.org/en/blog/bsc-post-quantum-wallet-demo-how-a-quantum-safe-transfer-works",
+          "status": "Demo (local node)"
+        }
+      ],
+      "notes": "On 14 Dec 2026 (UTC) BEPs PR #743 proposed switching BEP-736 to ML-DSA-65 (NIST category 3) at 0x71 and keeping SLH-DSA-SHA2-128s at 0x72, activated by a hard fork named Hooke, and bsc PR #3927 implements it; both are open and Hooke has no activation time.",
       "sources": [
         "https://github.com/bnb-chain/BEPs/pull/713",
         "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md",
-        "https://github.com/bnb-chain/bsc/pull/3917"
+        "https://github.com/bnb-chain/bsc/pull/3917",
+        "https://www.bnbchain.org/en/blog/bsc-post-quantum-wallet-demo-how-a-quantum-safe-transfer-works",
+        "https://github.com/bnb-chain/BEPs/pull/743",
+        "https://github.com/bnb-chain/bsc/pull/3927"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "bnb",
       "id": "bnb-signing-23"
     },
@@ -1616,7 +1767,7 @@
       "sources": [
         "https://github.com/bnb-chain/BEPs/pull/713"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "bnb",
       "id": "bnb-txhash-24"
     },
@@ -1642,7 +1793,7 @@
         "https://github.com/bnb-chain/BEPs/pull/708",
         "https://github.com/bnb-chain/BEPs/pull/713"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "bnb",
       "id": "bnb-p2p-25"
     },
@@ -1668,7 +1819,7 @@
       "sources": [
         "https://github.com/bnb-chain/BEPs/pull/713"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "bnb",
       "id": "bnb-p2p-26"
     },
@@ -1699,7 +1850,7 @@
         "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md",
         "https://github.com/bnb-chain/bsc/pull/3917"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "bnb",
       "id": "bnb-mempool-27"
     },
@@ -1724,7 +1875,7 @@
       "sources": [
         "https://github.com/bnb-chain/BEPs/pull/713"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "bnb",
       "id": "bnb-proposal-28"
     },
@@ -1750,7 +1901,7 @@
         "https://github.com/bnb-chain/BEPs/pull/713",
         "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP126.md"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "bnb",
       "id": "bnb-consensus-29"
     },
@@ -1776,7 +1927,7 @@
         "https://github.com/bnb-chain/BEPs/pull/713",
         "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP126.md"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "bnb",
       "id": "bnb-finality-30"
     },
@@ -1795,7 +1946,7 @@
       "sources": [
         "https://github.com/bnb-chain/BEPs/pull/713"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "bnb",
       "id": "bnb-state-31"
     },
@@ -1821,7 +1972,7 @@
         "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-336.md",
         "https://github.com/bnb-chain/BEPs/pull/713"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "bnb",
       "id": "bnb-state-32"
     },
@@ -1848,7 +1999,7 @@
       "sources": [
         "https://github.com/bnb-chain/BEPs/pull/713"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "bnb",
       "id": "bnb-bridges-33"
     },
@@ -1875,7 +2026,7 @@
       "sources": [
         "https://github.com/XRPLF/XRPL-Standards/discussions/295"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "xrpl",
       "id": "xrpl-keygen-34"
     },
@@ -1901,15 +2052,22 @@
         }
       ],
       "confirmed_solution": "None",
-      "partial_mitigations": [],
-      "notes": "[unconfirmed] AlphaNet test network reported running ML-DSA keys (not mainnet). [unconfirmed] Ripple CEO reportedly said on 4 Dec 2026 that PQ signatures are running on a community testnet and XRPL quantum safety is a 2027 priority.",
+      "partial_mitigations": [
+        {
+          "label": "AlphaNet (test network) drills: ML-DSA-44, UOV, Falcon-512 and SHRINCS validator and publisher keys, 3-11 Dec 2026; ML-DSA-65 account payment 13 Dec 2026; not mainnet",
+          "url": "https://pages.xrpl.foundation/quantum-migration/",
+          "status": "Testnet"
+        }
+      ],
+      "notes": "The XRPL Foundation's quantum-migration page documents six AlphaNet key moves on 3-11 Dec 2026 without a chain reset: ML-DSA-44 (3 Dec), back to secp256k1, UOV (5 Dec), back to secp256k1, then Falcon-512 (7 Dec, QuantumFalcon amendment, code on public branches with no PR yet), then SHRINCS (11 Dec, 14 publisher and validator keys; AlphaNet runs on SHRINCS keys now, code on branch xrplf/alphanet-shrincs, no rippled PR). An account paid with ML-DSA-65 on AlphaNet on 13 Dec 2026 (page updated 13 Dec 2026 16:36 UTC). Test network only; no algorithm chosen for mainnet. [unconfirmed] Ripple CEO reportedly said on 4 Dec 2026 that PQ signatures are running on a community testnet and XRPL quantum safety is a 2027 priority.",
       "sources": [
         "https://github.com/XRPLF/XRPL-Standards/discussions/295",
         "https://github.com/XRPLF/rippled/pull/8815",
         "https://cryptoquantum.info/chain/xrp",
-        "https://www.theblock.co/news/ecosystems/2026-12-04-ripple-ceo-says-firm-moving-faster-to-make-xrp-quantum-safe-as-crypto-scrambles-to-upgrade-security-450165"
+        "https://www.theblock.co/news/ecosystems/2026-12-04-ripple-ceo-says-firm-moving-faster-to-make-xrp-quantum-safe-as-crypto-scrambles-to-upgrade-security-450165",
+        "https://pages.xrpl.foundation/quantum-migration/"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "xrpl",
       "id": "xrpl-signing-35"
     },
@@ -1928,7 +2086,7 @@
       "sources": [
         "https://xrpl.org/docs/references/protocol/data-types/basic-data-types"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "xrpl",
       "id": "xrpl-txhash-36"
     },
@@ -1954,7 +2112,7 @@
       "sources": [
         "https://github.com/XRPLF/XRPL-Standards/discussions/295"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "xrpl",
       "id": "xrpl-p2p-37"
     },
@@ -1980,7 +2138,7 @@
       "sources": [
         "https://github.com/XRPLF/XRPL-Standards/discussions/295"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "xrpl",
       "id": "xrpl-mempool-38"
     },
@@ -2005,7 +2163,7 @@
       "sources": [
         "https://github.com/XRPLF/XRPL-Standards/discussions/295"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "xrpl",
       "id": "xrpl-proposal-39"
     },
@@ -2030,7 +2188,7 @@
       "sources": [
         "https://github.com/XRPLF/XRPL-Standards/discussions/295"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "xrpl",
       "id": "xrpl-consensus-40"
     },
@@ -2055,7 +2213,7 @@
       "sources": [
         "https://github.com/XRPLF/XRPL-Standards/discussions/295"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "xrpl",
       "id": "xrpl-finality-41"
     },
@@ -2074,7 +2232,7 @@
       "sources": [
         "https://xrpl.org/docs/references/protocol/data-types/basic-data-types"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "xrpl",
       "id": "xrpl-state-42"
     },
@@ -2105,14 +2263,20 @@
           "label": "Winternitz vault / Winterwallet (opt-in program on mainnet)",
           "url": "https://github.com/blueshift-gg/solana-winternitz-vault/",
           "status": "Live"
+        },
+        {
+          "label": "Squads multisig: Falcon-512 signing implementation on mainnet (Solana Foundation, 14 Dec 2026); 2-of-3 approval test with ML-DSA-44 and Falcon-512 signers on mainnet (Squads CEO, 14 Dec 2026); opt-in app level, no production rollout announced",
+          "url": "https://solana.com/news/post-quantum-update-december-14",
+          "status": "Mainnet test (opt-in app)"
         }
       ],
       "notes": "Every Solana account is permanently long-exposed because the address is the Ed25519 public key.",
       "sources": [
         "https://solana.com/news/solana-is-going-post-quantum",
-        "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+        "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era",
+        "https://solana.com/news/post-quantum-update-december-14"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "solana",
       "id": "solana-keygen-43"
     },
@@ -2134,6 +2298,16 @@
           "label": "Transaction v1 (4,096-byte limit) live to fit PQ signatures",
           "url": "https://solana.com/news/solana-is-going-post-quantum",
           "status": "Live"
+        },
+        {
+          "label": "SIMD-0759 Typed Transaction Signers: lets transactions carry non-Ed25519 signers, with ML-DSA-44 (FIPS 204) as the first type (PR opened 8 Dec 2026, open, unmerged)",
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/759",
+          "status": "Draft PR (open)"
+        },
+        {
+          "label": "SIMD-0742 Increase TxV1 Size Limit to 8192 Bytes (merged as Draft 30 Nov 2026); the Solana Foundation cites it as making room for larger PQ keys and signatures",
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0742-increase-txv1-size-limit.md",
+          "status": "Draft"
         }
       ],
       "confirmed_solution": "None",
@@ -2142,14 +2316,22 @@
           "label": "Winternitz vault (opt-in)",
           "url": "https://github.com/blueshift-gg/solana-winternitz-vault/",
           "status": "Live"
+        },
+        {
+          "label": "Squads multisig: Falcon-512 signing implementation on mainnet (Solana Foundation, 14 Dec 2026); 2-of-3 approval test with ML-DSA-44 and Falcon-512 signers on mainnet (Squads CEO, 14 Dec 2026); opt-in app level, no production rollout announced",
+          "url": "https://solana.com/news/post-quantum-update-december-14",
+          "status": "Mainnet test (opt-in app)"
         }
       ],
-      "notes": "",
+      "notes": "SIMD-0759 (opened 8 Dec 2026) proposes typed transaction signers with ML-DSA-44 so PQ wallets no longer depend on an Ed25519 fee payer; open, not accepted. Solana Foundation update (14 Dec 2026): Anza prototype cluster with every signature post-quantum sustains 18k TPS; Squads has a working Falcon-512 signing implementation on mainnet (ML-DSA in devnet); Blueshift STARKraft (STARK proof of wallet ownership) is live on Devnet; SIMD-0742 would double the v1 transaction limit to 8,192 bytes; the 31 Mar 2027 asset-security target is unchanged.",
       "sources": [
         "https://solana.com/news/solana-is-going-post-quantum",
-        "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+        "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era",
+        "https://github.com/solana-foundation/solana-improvement-documents/pull/759",
+        "https://solana.com/news/post-quantum-update-december-14",
+        "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0742-increase-txv1-size-limit.md"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "solana",
       "id": "solana-signing-44"
     },
@@ -2169,7 +2351,7 @@
       "sources": [
         "https://solana.com/news/solana-is-going-post-quantum"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "solana",
       "id": "solana-txhash-45"
     },
@@ -2195,7 +2377,7 @@
       "sources": [
         "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "solana",
       "id": "solana-p2p-46"
     },
@@ -2220,7 +2402,7 @@
       "sources": [
         "https://solana.com/news/solana-is-going-post-quantum"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "solana",
       "id": "solana-mempool-47"
     },
@@ -2245,7 +2427,7 @@
       "sources": [
         "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "solana",
       "id": "solana-proposal-48"
     },
@@ -2271,7 +2453,7 @@
         "https://solana.com/news/solana-is-going-post-quantum",
         "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "solana",
       "id": "solana-consensus-49"
     },
@@ -2296,7 +2478,7 @@
       "sources": [
         "https://solana.com/news/solana-is-going-post-quantum"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "solana",
       "id": "solana-finality-50"
     },
@@ -2316,7 +2498,7 @@
       "sources": [
         "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0215-accounts-lattice-hash.md"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "solana",
       "id": "solana-state-51"
     },
@@ -2335,6 +2517,11 @@
           "label": "SIMD-0579 Keccak-p1600 syscall to cut the cost of on-chain PQ verifiers",
           "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0579-keccak-p1600-syscall.md",
           "status": "Idea"
+        },
+        {
+          "label": "Agave PR #17382: sol_keccak_p1600 syscall implementing SIMD-0579 (opened 11 Dec 2026 UTC, open, unmerged; SIMD-0579 header still Status: Idea)",
+          "url": "https://github.com/anza-xyz/agave/pull/17382",
+          "status": "Open PR"
         }
       ],
       "confirmed_solution": "None",
@@ -2342,9 +2529,10 @@
       "notes": "Programs that verify signatures themselves (e.g. bridges) need their own upgrade path (Anza).",
       "sources": [
         "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0579-keccak-p1600-syscall.md",
-        "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+        "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era",
+        "https://github.com/anza-xyz/agave/pull/17382"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "solana",
       "id": "solana-bridges-52"
     },
@@ -2362,15 +2550,21 @@
           "label": "TIP-899: PQ addresses keep the same derivation rule",
           "url": "https://github.com/tronprotocol/tips/issues/899",
           "status": "Draft"
+        },
+        {
+          "label": "java-tron PR #7149: FN-DSA-512 and ML-DSA-44 ported from Nile into the release_post_quantum branch, off by default; mainnet proposals 1000 and 1001 can enable them once block version 41 reaches the 80% witness threshold (merged 8 Dec 2026 UTC; not in any java-tron release)",
+          "url": "https://github.com/tronprotocol/java-tron/pull/7149",
+          "status": "Merged (release branch)"
         }
       ],
       "confirmed_solution": "None",
       "partial_mitigations": [],
       "notes": "",
       "sources": [
-        "https://github.com/tronprotocol/tips/issues/899"
+        "https://github.com/tronprotocol/tips/issues/899",
+        "https://github.com/tronprotocol/java-tron/pull/7149"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "tron",
       "id": "tron-keygen-53"
     },
@@ -2392,17 +2586,36 @@
           "label": "Nile testnet trial",
           "url": "https://medium.com/tronnetwork/trying-tron-post-quantum-pq-signatures-on-the-testnet-cbf0d4770e1f",
           "status": "Testnet"
+        },
+        {
+          "label": "java-tron PR #7149: FN-DSA-512 and ML-DSA-44 ported from Nile into the release_post_quantum branch, off by default; mainnet proposals 1000 and 1001 can enable them once block version 41 reaches the 80% witness threshold (merged 8 Dec 2026 UTC; not in any java-tron release)",
+          "url": "https://github.com/tronprotocol/java-tron/pull/7149",
+          "status": "Merged (release branch)"
+        },
+        {
+          "label": "java-tron PR #7150: governance-gated SLH-DSA (proposal 1002, block version 42): SHA2-128s for transactions and TVM, SHA2-128f for witness blocks and relay handshakes (opened 9 Dec 2026 UTC; open, unmerged)",
+          "url": "https://github.com/tronprotocol/java-tron/pull/7150",
+          "status": "Open PR"
         }
       ],
       "confirmed_solution": "None",
-      "partial_mitigations": [],
-      "notes": "[unconfirmed] Founder targets a complete PQ solution in Q1 2027 (5 Dec 2026); on Nile only FN-DSA-512 is enabled, ML-DSA-44 off (OnchainBeat, 5 Dec 2026).",
+      "partial_mitigations": [
+        {
+          "label": "Nile testnet: FN-DSA-512 enabled by proposal 20628; ML-DSA-44 not enabled",
+          "url": "https://nile.trongrid.io/wallet/getchainparameters",
+          "status": "Testnet"
+        }
+      ],
+      "notes": "[unconfirmed] Founder targets a complete PQ solution in Q1 2027 (5 Dec 2026, OnchainBeat). Nile testnet chain parameters (checked 13 Dec 2026) show getAllowFnDsa512 = 1 (enabled by Nile proposal 20628, approved) and getAllowMlDsa44 unset; mainnet exposes neither parameter. The mainline client now carries the code: java-tron PR #7149 (merged 8 Dec 2026 UTC into release_post_quantum) adds both schemes disabled by default, and the latest release is still GreatVoyage-v4.8.2.4 (22 Oct 2026).",
       "sources": [
         "https://github.com/tronprotocol/tips/issues/899",
         "https://medium.com/tronnetwork/trying-tron-post-quantum-pq-signatures-on-the-testnet-cbf0d4770e1f",
-        "https://onchainbeat.com/news/2026/12/justin-sun-sets-q1-2027-for-tron-post-quantum-upgrade/"
+        "https://onchainbeat.com/news/2026/12/justin-sun-sets-q1-2027-for-tron-post-quantum-upgrade/",
+        "https://nile.trongrid.io/wallet/getchainparameters",
+        "https://github.com/tronprotocol/java-tron/pull/7149",
+        "https://github.com/tronprotocol/java-tron/pull/7150"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "tron",
       "id": "tron-signing-54"
     },
@@ -2421,7 +2634,7 @@
       "sources": [
         "https://developers.tron.network/docs/tron-protocol-transaction"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "tron",
       "id": "tron-txhash-55"
     },
@@ -2438,15 +2651,21 @@
           "label": "TIP-899 adds PQAuthSig to HelloMessage",
           "url": "https://github.com/tronprotocol/tips/issues/899",
           "status": "Draft"
+        },
+        {
+          "label": "java-tron PR #7149: FN-DSA-512 and ML-DSA-44 ported from Nile into the release_post_quantum branch, off by default; mainnet proposals 1000 and 1001 can enable them once block version 41 reaches the 80% witness threshold (merged 8 Dec 2026 UTC; not in any java-tron release)",
+          "url": "https://github.com/tronprotocol/java-tron/pull/7149",
+          "status": "Merged (release branch)"
         }
       ],
       "confirmed_solution": "None",
       "partial_mitigations": [],
       "notes": "",
       "sources": [
-        "https://github.com/tronprotocol/tips/issues/899"
+        "https://github.com/tronprotocol/tips/issues/899",
+        "https://github.com/tronprotocol/java-tron/pull/7149"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "tron",
       "id": "tron-p2p-56"
     },
@@ -2471,7 +2690,7 @@
       "sources": [
         "https://github.com/tronprotocol/tips/issues/899"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "tron",
       "id": "tron-mempool-57"
     },
@@ -2488,15 +2707,27 @@
           "label": "TIP-899 adds PQAuthSig to BlockHeader",
           "url": "https://github.com/tronprotocol/tips/issues/899",
           "status": "Draft"
+        },
+        {
+          "label": "java-tron PR #7149: FN-DSA-512 and ML-DSA-44 ported from Nile into the release_post_quantum branch, off by default; mainnet proposals 1000 and 1001 can enable them once block version 41 reaches the 80% witness threshold (merged 8 Dec 2026 UTC; not in any java-tron release)",
+          "url": "https://github.com/tronprotocol/java-tron/pull/7149",
+          "status": "Merged (release branch)"
+        },
+        {
+          "label": "java-tron PR #7150: governance-gated SLH-DSA (proposal 1002, block version 42): SHA2-128s for transactions and TVM, SHA2-128f for witness blocks and relay handshakes (opened 9 Dec 2026 UTC; open, unmerged)",
+          "url": "https://github.com/tronprotocol/java-tron/pull/7150",
+          "status": "Open PR"
         }
       ],
       "confirmed_solution": "None",
       "partial_mitigations": [],
       "notes": "",
       "sources": [
-        "https://github.com/tronprotocol/tips/issues/899"
+        "https://github.com/tronprotocol/tips/issues/899",
+        "https://github.com/tronprotocol/java-tron/pull/7149",
+        "https://github.com/tronprotocol/java-tron/pull/7150"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "tron",
       "id": "tron-proposal-58"
     },
@@ -2521,7 +2752,7 @@
       "sources": [
         "https://github.com/tronprotocol/tips/issues/899"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "tron",
       "id": "tron-consensus-59"
     },
@@ -2546,7 +2777,7 @@
       "sources": [
         "https://github.com/tronprotocol/tips/issues/899"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "tron",
       "id": "tron-finality-60"
     },
@@ -2565,7 +2796,7 @@
       "sources": [
         "https://developers.tron.network/docs/tron-protocol-transaction"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "tron",
       "id": "tron-state-61"
     },
@@ -2582,15 +2813,27 @@
           "label": "TIP-899: five new TVM PQ precompiles",
           "url": "https://github.com/tronprotocol/tips/issues/899",
           "status": "Draft"
+        },
+        {
+          "label": "java-tron PR #7149: FN-DSA-512 and ML-DSA-44 ported from Nile into the release_post_quantum branch, off by default; mainnet proposals 1000 and 1001 can enable them once block version 41 reaches the 80% witness threshold (merged 8 Dec 2026 UTC; not in any java-tron release)",
+          "url": "https://github.com/tronprotocol/java-tron/pull/7149",
+          "status": "Merged (release branch)"
+        },
+        {
+          "label": "java-tron PR #7150: governance-gated SLH-DSA (proposal 1002, block version 42): SHA2-128s for transactions and TVM, SHA2-128f for witness blocks and relay handshakes (opened 9 Dec 2026 UTC; open, unmerged)",
+          "url": "https://github.com/tronprotocol/java-tron/pull/7150",
+          "status": "Open PR"
         }
       ],
       "confirmed_solution": "None",
       "partial_mitigations": [],
       "notes": "",
       "sources": [
-        "https://github.com/tronprotocol/tips/issues/899"
+        "https://github.com/tronprotocol/tips/issues/899",
+        "https://github.com/tronprotocol/java-tron/pull/7149",
+        "https://github.com/tronprotocol/java-tron/pull/7150"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "tron",
       "id": "tron-bridges-62"
     },
@@ -2602,7 +2845,7 @@
         "ripemd160"
       ],
       "vulnerability": "shor",
-      "status": "In research",
+      "status": "Proposed",
       "proposals": [
         {
           "label": "ZIP 2007 Quantum Recoverability for Transparent Funds: draft text proposed in PR #1508 (4 Dec 2026), not yet merged",
@@ -2610,9 +2853,9 @@
           "status": "Draft text (PR)"
         },
         {
-          "label": "Bonsai: SLH-DSA-structured hash-based signature (BLAKE2, 160-bit hashes) specified in draft ZIP, zips PR #1520 (7 Dec 2026 SGT); open, unmerged, no ZIP number",
+          "label": "ZIP 274 Bonsai: SLH-DSA-structured hash-based signature (BLAKE2, 160-bit hashes); merged into the ZIPs repo as a draft on 9 Dec 2026 UTC (zips PR #1520)",
           "url": "https://github.com/zcash/zips/pull/1520",
-          "status": "Draft PR (open)"
+          "status": "Draft (merged)"
         },
         {
           "label": "Draft ZIPs for Xiphos and Full Post-Quantum Privacy (PR #1499, draft)",
@@ -2620,19 +2863,40 @@
           "status": "Draft PR"
         },
         {
-          "label": "Draft ZIP: Post-Quantum Transparent Protocol (zips PR #1518, 6 Dec 2026 SGT): PQ transparent outputs, scheme-neutral opcodes, UA receiver 0x04, NU8 deployment; signature scheme (Bonsai) in a separate unpublished draft; unmerged",
+          "label": "ZIP 273 Post-Quantum Transparent Protocol: PQ transparent outputs, scheme-neutral opcodes, UA receiver 0x04, NU8 deployment; merged as a draft on 9 Dec 2026 UTC (zips PR #1518)",
           "url": "https://github.com/zcash/zips/pull/1518",
-          "status": "Draft PR"
+          "status": "Draft (merged)"
         },
         {
-          "label": "ZIP 333 Post-Quantum Transparent Key and Address Derivation (Bonsai keys via a ZIP 32 subtree; zips PR #1521, draft, unmerged)",
+          "label": "ZIP 333 Post-Quantum Transparent Key and Address Derivation (Bonsai keys via a ZIP 32 subtree); merged as a draft on 9 Dec 2026 UTC (zips PR #1521); derivation constants and wallet parameters settled and the provisional Mainnet restriction removed in zips PR #1565 (merged 13 Dec 2026 UTC)",
           "url": "https://github.com/zcash/zips/pull/1521",
-          "status": "Draft PR"
+          "status": "Draft (merged)"
+        },
+        {
+          "label": "ZIP editors agree to add ML-DSA (FIPS 204) and an ML-DSA hybrid (probably with ECDSA P-384) for PQ transparent signatures in the next network upgrade (issue text: \"immediately (i.e. next NU)\"; ZIP 273 itself deploys in NU8) (zips issue #1525; not yet specified)",
+          "url": "https://github.com/zcash/zips/issues/1525",
+          "status": "Agreed (issue)"
+        },
+        {
+          "label": "ZIP 48 Revision 1: post-quantum k-of-n threshold wallets on ZIP 273 outputs with ZIP 274 Bonsai keys and ZIP 333 derivation (zips PR #1542 opened 10 Dec 2026 UTC, open, unmerged)",
+          "url": "https://github.com/zcash/zips/pull/1542",
+          "status": "Open PR"
+        },
+        {
+          "label": "ZIP 280: NU8 Mainnet activation height set to 3,685,000 (zips PR #1569, merged 13 Dec 2026 23:41 UTC); the Zcash Foundation expects that block around 03:22 UTC on 17 Dec 2026 (11:22 SGT). Zebra 8.0.0, released 15 Dec 2026 11:01 UTC (19:01 SGT), activates NU8 on Mainnet at that height (zebra PR #12860 merged 15 Dec 2026 01:29 UTC)",
+          "url": "https://github.com/zcash/zips/pull/1569",
+          "status": "Scheduled (merged)"
         }
       ],
       "confirmed_solution": "None",
-      "partial_mitigations": [],
-      "notes": "Kept In research: the PQ transparent protocol (PR #1518), the Bonsai signature scheme (PR #1520, now public as a draft ZIP) and ZIP 333 key derivation (PR #1521) are all unmerged drafts; status moves once they are accepted into the ZIPs repo. ZIP editors opened tracking issues for the PQ transparent signature scheme (#1509), PQ transparent consensus rules (#1510), PQ transparent UA receivers (#1515) and an NU10 PQ shielded pool (#1513) on 4-5 Dec 2026 SGT.",
+      "partial_mitigations": [
+        {
+          "label": "NU8 active on public Testnet since 11 Dec 2026 (Bonsai PQ transparent addresses testable; Zebra 8.0.0-rc.1 is Testnet-only); not on Mainnet",
+          "url": "https://zfnd.org/nu8-update/",
+          "status": "Testnet"
+        }
+      ],
+      "notes": "Moved to Proposed on 10 Dec 2026: ZIP 273 (PQ transparent protocol, NU8), ZIP 274 (Bonsai signature) and ZIP 333 (key derivation) were merged into the ZIPs repo as drafts on 9 Dec 2026 UTC. Not deployed; NU8 Testnet activation height set to 4,726,000 in ZIP 280 (zips PR #1545, merged 10 Dec 2026 UTC); Mainnet height later set by PR #1569 (PR #1546 closed unmerged). ZIP 2007 draft text (PR #1508) is still unmerged. NU8 activated on the public Testnet on 11 Dec 2026 (Zcash Foundation). zips PR #1569 (merged 13 Dec 2026 23:41 UTC) set the NU8 Mainnet activation height to 3,685,000 in ZIP 280, and the Zcash Foundation (engineering update, 14 Dec 2026) expects that block around 03:22 UTC on 17 Dec 2026 (11:22 SGT). The Zcash Foundation released Zebra 8.0.0 on 15 Dec 2026 11:01 UTC (19:01 SGT), which activates NU8 on Mainnet at block 3,685,000 (zebra PR #12860 merged 15 Dec 2026 01:29 UTC); its release notes say NU8 adds V7 transactions and post-quantum transparent payments, closes Sapling to new value, and that every Mainnet node must upgrade now. Status stays Proposed until NU8 actually activates on Mainnet.",
       "sources": [
         "https://zec.guide/is-zcash-quantum-safe",
         "https://zips.z.cash/zip-2007",
@@ -2642,9 +2906,19 @@
         "https://github.com/zcash/zips/issues/1509",
         "https://github.com/zcash/zips/issues/1513",
         "https://github.com/zcash/zips/pull/1520",
-        "https://github.com/zcash/zips/pull/1521"
+        "https://github.com/zcash/zips/pull/1521",
+        "https://github.com/zcash/zips/issues/1525",
+        "https://zips.z.cash/zip-0280",
+        "https://github.com/zcash/zips/pull/1545",
+        "https://github.com/zcash/zips/pull/1542",
+        "https://zfnd.org/nu8-update/",
+        "https://github.com/zcash/zips/pull/1565",
+        "https://github.com/zcash/zips/pull/1569",
+        "https://forum.zcashcommunity.com/t/zf-engineering-update-december-1-14-2026/60153",
+        "https://github.com/ZcashFoundation/zebra/pull/12860",
+        "https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "zcash",
       "id": "zcash-keygen-63"
     },
@@ -2672,13 +2946,14 @@
           "status": "Live"
         }
       ],
-      "notes": "",
+      "notes": "NU8 disables moving ZEC into the Sapling pool so that work can focus on a PQ shielded pool; Sapling users are encouraged to move to quantum-recoverable Ironwood (Zcash Foundation, 11 Dec 2026). NU8 is live on Testnet only.",
       "sources": [
         "https://zips.z.cash/zip-2005",
         "https://shieldedlabs.net/epoch-future-proof-cryptography-for-zcash/",
-        "https://zips.z.cash/zip-0258"
+        "https://zips.z.cash/zip-0258",
+        "https://zfnd.org/nu8-update/"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "zcash",
       "id": "zcash-keygen-64"
     },
@@ -2690,7 +2965,7 @@
         "redjubjub"
       ],
       "vulnerability": "shor",
-      "status": "In research",
+      "status": "Proposed",
       "proposals": [
         {
           "label": "Epoch",
@@ -2698,27 +2973,58 @@
           "status": "Research"
         },
         {
-          "label": "Bonsai (transparent only): draft ZIP in zips PR #1520 (open, unmerged)",
+          "label": "ZIP 274 Bonsai (transparent only): merged as a draft ZIP on 9 Dec 2026 UTC (zips PR #1520)",
           "url": "https://github.com/zcash/zips/pull/1520",
-          "status": "Draft PR (open)"
+          "status": "Draft (merged)"
         },
         {
-          "label": "Draft ZIP: Post-Quantum Transparent Protocol (zips PR #1518, unmerged)",
+          "label": "ZIP 273 Post-Quantum Transparent Protocol (NU8): merged as a draft on 9 Dec 2026 UTC (zips PR #1518); signs a 32-byte input digest under a fixed ZcashT context (PR #1529)",
           "url": "https://github.com/zcash/zips/pull/1518",
-          "status": "Draft PR"
+          "status": "Draft (merged)"
+        },
+        {
+          "label": "ML-DSA and ML-DSA hybrid transparent signatures agreed for the next network upgrade after ZIP 273 (issue text: \"immediately (i.e. next NU)\") (zips issue #1525; not yet specified)",
+          "url": "https://github.com/zcash/zips/issues/1525",
+          "status": "Agreed (issue)"
+        },
+        {
+          "label": "ZIP 317 fee rule for NU8: one logical action per 800 post-quantum input bytes (vs 160 legacy bytes), so a single-key Bonsai input costs 10 actions instead of 50 (zips PR #1559 merged into the nu8-fixes branch 12 Dec 2026 UTC)",
+          "url": "https://github.com/zcash/zips/pull/1559",
+          "status": "Merged (draft branch)"
+        },
+        {
+          "label": "ZIP 280: NU8 Mainnet activation height set to 3,685,000 (zips PR #1569, merged 13 Dec 2026 23:41 UTC); the Zcash Foundation expects that block around 03:22 UTC on 17 Dec 2026 (11:22 SGT). Zebra 8.0.0, released 15 Dec 2026 11:01 UTC (19:01 SGT), activates NU8 on Mainnet at that height (zebra PR #12860 merged 15 Dec 2026 01:29 UTC)",
+          "url": "https://github.com/zcash/zips/pull/1569",
+          "status": "Scheduled (merged)"
         }
       ],
       "confirmed_solution": "None",
-      "partial_mitigations": [],
-      "notes": "Transparent: the Bonsai signature scheme was published as a draft ZIP (zips PR #1520) on 7 Dec 2026 SGT, alongside ZIP 333 key derivation (PR #1521); all unmerged drafts, so the row stays In research. Shielded: Epoch research.",
+      "partial_mitigations": [
+        {
+          "label": "NU8 active on public Testnet since 11 Dec 2026 (Bonsai PQ transparent addresses testable; Zebra 8.0.0-rc.1 is Testnet-only); not on Mainnet",
+          "url": "https://zfnd.org/nu8-update/",
+          "status": "Testnet"
+        }
+      ],
+      "notes": "Transparent: moved to Proposed on 10 Dec 2026 after ZIP 273 and ZIP 274 (Bonsai) were merged into the ZIPs repo as drafts (9 Dec 2026 UTC); targeted for NU8, not deployed. Shielded spend-auth: still Epoch research, no spec. NU8 Testnet activation height set to 4,726,000 in ZIP 280 (zips PR #1545, merged 10 Dec 2026 UTC). NU8 activated on the public Testnet on 11 Dec 2026 (Zcash Foundation). zips PR #1569 (merged 13 Dec 2026 23:41 UTC) set the NU8 Mainnet activation height to 3,685,000 in ZIP 280, and the Zcash Foundation (engineering update, 14 Dec 2026) expects that block around 03:22 UTC on 17 Dec 2026 (11:22 SGT). The Zcash Foundation released Zebra 8.0.0 on 15 Dec 2026 11:01 UTC (19:01 SGT), which activates NU8 on Mainnet at block 3,685,000 (zebra PR #12860 merged 15 Dec 2026 01:29 UTC); its release notes say NU8 adds V7 transactions and post-quantum transparent payments, closes Sapling to new value, and that every Mainnet node must upgrade now. Status stays Proposed until NU8 actually activates on Mainnet.",
       "sources": [
         "https://zips.z.cash/zip-2005",
         "https://zec.guide/is-zcash-quantum-safe",
         "https://github.com/zcash/zips/pull/1518",
         "https://github.com/zcash/zips/pull/1520",
-        "https://github.com/zcash/zips/pull/1521"
+        "https://github.com/zcash/zips/pull/1521",
+        "https://github.com/zcash/zips/pull/1529",
+        "https://github.com/zcash/zips/issues/1525",
+        "https://zips.z.cash/zip-0280",
+        "https://github.com/zcash/zips/pull/1545",
+        "https://zfnd.org/nu8-update/",
+        "https://github.com/zcash/zips/pull/1559",
+        "https://github.com/zcash/zips/pull/1569",
+        "https://forum.zcashcommunity.com/t/zf-engineering-update-december-1-14-2026/60153",
+        "https://github.com/ZcashFoundation/zebra/pull/12860",
+        "https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "zcash",
       "id": "zcash-signing-65"
     },
@@ -2750,7 +3056,7 @@
         "https://shieldedlabs.net/epoch-future-proof-cryptography-for-zcash/",
         "https://zips.z.cash/zip-0209"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "zcash",
       "id": "zcash-signing-66"
     },
@@ -2769,7 +3075,7 @@
       "sources": [
         "https://zips.z.cash/zip-0244"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "zcash",
       "id": "zcash-txhash-67"
     },
@@ -2795,7 +3101,7 @@
         "https://zec.guide/is-zcash-quantum-safe",
         "https://zips.z.cash/zip-2005"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "zcash",
       "id": "zcash-mempool-68"
     },
@@ -2814,7 +3120,7 @@
       "sources": [
         "https://zips.z.cash/protocol/protocol.pdf"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "zcash",
       "id": "zcash-proposal-69"
     },
@@ -2831,7 +3137,7 @@
       "sources": [
         "https://zips.z.cash/protocol/protocol.pdf"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "zcash",
       "id": "zcash-consensus-70"
     },
@@ -2850,7 +3156,7 @@
       "sources": [
         "https://zips.z.cash/protocol/protocol.pdf"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "zcash",
       "id": "zcash-finality-71"
     },
@@ -2877,7 +3183,7 @@
         "https://zips.z.cash/protocol/protocol.pdf",
         "https://shieldedlabs.net/epoch-future-proof-cryptography-for-zcash/"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "zcash",
       "id": "zcash-state-72"
     },
@@ -2896,7 +3202,7 @@
       "sources": [
         "https://zips.z.cash/protocol/protocol.pdf"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "zcash",
       "id": "zcash-state-73"
     },
@@ -2930,7 +3236,7 @@
         "https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/overview",
         "https://www.coindesk.com/business/2026/12/04/hyperliquid-says-its-main-blockchain-is-well-positioned-to-move-to-post-quantum"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "hyperliquid",
       "id": "hyperliquid-keygen-74",
       "unconfirmed": true,
@@ -2958,7 +3264,7 @@
         "https://cryptoquantum.info/chain/hype",
         "https://www.coindesk.com/business/2026/12/04/hyperliquid-says-its-main-blockchain-is-well-positioned-to-move-to-post-quantum"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "hyperliquid",
       "id": "hyperliquid-signing-75",
       "unconfirmed": true,
@@ -2979,7 +3285,7 @@
       "sources": [
         "https://cryptoquantum.info/chain/hype"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "hyperliquid",
       "id": "hyperliquid-txhash-76",
       "unconfirmed": true,
@@ -3004,7 +3310,7 @@
       "sources": [
         "https://cryptoquantum.info/chain/hype"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "hyperliquid",
       "id": "hyperliquid-p2p-77",
       "unconfirmed": true,
@@ -3032,7 +3338,7 @@
         "https://cryptoquantum.info/chain/hype",
         "https://www.coindesk.com/business/2026/12/04/hyperliquid-says-its-main-blockchain-is-well-positioned-to-move-to-post-quantum"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "hyperliquid",
       "id": "hyperliquid-mempool-78",
       "unconfirmed": true,
@@ -3059,7 +3365,7 @@
         "https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/overview",
         "https://www.coindesk.com/business/2026/12/04/hyperliquid-says-its-main-blockchain-is-well-positioned-to-move-to-post-quantum"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "hyperliquid",
       "id": "hyperliquid-proposal-79",
       "unconfirmed": true,
@@ -3085,7 +3391,7 @@
         "https://cryptoquantum.info/chain/hype",
         "https://www.coindesk.com/business/2026/12/04/hyperliquid-says-its-main-blockchain-is-well-positioned-to-move-to-post-quantum"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "hyperliquid",
       "id": "hyperliquid-consensus-80",
       "unconfirmed": true,
@@ -3111,7 +3417,7 @@
         "https://cryptoquantum.info/chain/hype",
         "https://www.coindesk.com/business/2026/12/04/hyperliquid-says-its-main-blockchain-is-well-positioned-to-move-to-post-quantum"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "hyperliquid",
       "id": "hyperliquid-finality-81",
       "unconfirmed": true,
@@ -3138,7 +3444,7 @@
       "sources": [
         "https://cryptoquantum.info/chain/hype"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "hyperliquid",
       "id": "hyperliquid-bridges-82",
       "unconfirmed": true,
@@ -3173,7 +3479,7 @@
         "https://qdaycountdown.com/crypto/is-dogecoin-quantum-safe/",
         "https://raw.githubusercontent.com/dogecoinfoundation/libdogecoin/0.1.5-dev/doc/spec/bip-post-quantum-signature-commitments.mediawiki"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "dogecoin",
       "id": "dogecoin-keygen-83"
     },
@@ -3190,6 +3496,11 @@
           "label": "PQ Signature Commitments draft",
           "url": "https://raw.githubusercontent.com/dogecoinfoundation/libdogecoin/0.1.5-dev/doc/spec/bip-post-quantum-signature-commitments.mediawiki",
           "status": "Draft"
+        },
+        {
+          "label": "Dogecoin Core Discussion #4123: OP_CHECKSIGPQVERIFY consensus opcode requiring Falcon-512, SLH-DSA-SHA2-128s or ML-DSA-44 signatures, with two reference branches (opened 3 Dec 2026 by xanimo, explicitly \"for discussion, not as a merge request\"; regtest only)",
+          "url": "https://github.com/dogecoin/dogecoin/discussions/4123",
+          "status": "Discussion (reference code)"
         }
       ],
       "confirmed_solution": "None",
@@ -3197,9 +3508,10 @@
       "notes": "Phase 1 gives detectability, not enforcement.",
       "sources": [
         "https://qdaycountdown.com/crypto/is-dogecoin-quantum-safe/",
-        "https://raw.githubusercontent.com/dogecoinfoundation/libdogecoin/0.1.5-dev/doc/spec/bip-post-quantum-signature-commitments.mediawiki"
+        "https://raw.githubusercontent.com/dogecoinfoundation/libdogecoin/0.1.5-dev/doc/spec/bip-post-quantum-signature-commitments.mediawiki",
+        "https://github.com/dogecoin/dogecoin/discussions/4123"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "dogecoin",
       "id": "dogecoin-signing-84"
     },
@@ -3218,7 +3530,7 @@
       "sources": [
         "https://qdaycountdown.com/crypto/is-dogecoin-quantum-safe/"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "dogecoin",
       "id": "dogecoin-txhash-85",
       "unconfirmed": true,
@@ -3237,15 +3549,21 @@
           "label": "PQ Signature Commitments draft",
           "url": "https://raw.githubusercontent.com/dogecoinfoundation/libdogecoin/0.1.5-dev/doc/spec/bip-post-quantum-signature-commitments.mediawiki",
           "status": "Draft"
+        },
+        {
+          "label": "Dogecoin Core Discussion #4123: OP_CHECKSIGPQVERIFY (for discussion; not a merge request)",
+          "url": "https://github.com/dogecoin/dogecoin/discussions/4123",
+          "status": "Discussion (reference code)"
         }
       ],
       "confirmed_solution": "None",
       "partial_mitigations": [],
       "notes": "",
       "sources": [
-        "https://raw.githubusercontent.com/dogecoinfoundation/libdogecoin/0.1.5-dev/doc/spec/bip-post-quantum-signature-commitments.mediawiki"
+        "https://raw.githubusercontent.com/dogecoinfoundation/libdogecoin/0.1.5-dev/doc/spec/bip-post-quantum-signature-commitments.mediawiki",
+        "https://github.com/dogecoin/dogecoin/discussions/4123"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "dogecoin",
       "id": "dogecoin-mempool-86"
     },
@@ -3265,7 +3583,7 @@
         "https://github.com/dogecoin/dogecoin/blob/master/src/primitives/pureheader.cpp",
         "https://qdaycountdown.com/crypto/is-dogecoin-quantum-safe/"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "dogecoin",
       "id": "dogecoin-proposal-87"
     },
@@ -3282,7 +3600,7 @@
       "sources": [
         "https://qdaycountdown.com/crypto/is-dogecoin-quantum-safe/"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "dogecoin",
       "id": "dogecoin-consensus-88",
       "unconfirmed": true,
@@ -3304,7 +3622,7 @@
         "https://qdaycountdown.com/crypto/is-dogecoin-quantum-safe/",
         "https://github.com/dogecoin/dogecoin/blob/master/README.md"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "dogecoin",
       "id": "dogecoin-finality-89"
     },
@@ -3323,7 +3641,7 @@
       "sources": [
         "https://qdaycountdown.com/crypto/is-dogecoin-quantum-safe/"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "dogecoin",
       "id": "dogecoin-state-90",
       "unconfirmed": true,
@@ -3353,11 +3671,16 @@
           "label": "MRL issue #171: per-output 2 KiB random-looking blob so addresses can choose their PQ KEM (candidates Kopis / M-LWR and Kemeleon / ML-KEM encoding; hybrid with ECDH possible)",
           "url": "https://github.com/monero-project/research-lab/issues/171",
           "status": "Research"
+        },
+        {
+          "label": "MRL issue #170: cut-down Jamtis with the isogeny-based MIKE KEM (RigorousMIKE-I) proposed for the 384-bit FCMP++ fork (tevador, 12 Dec 2026; discussion only)",
+          "url": "https://github.com/monero-project/research-lab/issues/170",
+          "status": "Research"
         }
       ],
       "confirmed_solution": "None",
       "partial_mitigations": [],
-      "notes": "MRL issue #171 (kayabaNerve, opened 7 Dec 2026 SGT) proposes a KEM-agnostic output design for the first PQ protocol and argues against isogeny-based MIKE for now; discussion only, no spec. MRL issue #170 (kayabaNerve, 7 Dec 2026 SGT) proposes moving FCMP++ from Ed25519 to a 384-bit curve cycle (candidate found by tevador) because of concerns over 256-bit curves; classical hardening, not PQ, discussion only. MRL issue #169 links a third-party PQ migration proof of concept and analysis of seed-phrase quantum security.",
+      "notes": "MRL issue #171 (kayabaNerve, opened 7 Dec 2026 SGT) proposes a KEM-agnostic output design for the first PQ protocol and argues against isogeny-based MIKE for now; discussion only, no spec. MRL issue #170 (kayabaNerve, 7 Dec 2026 SGT) proposes moving FCMP++ from Ed25519 to a 384-bit curve cycle (candidate found by tevador) because of concerns over 256-bit curves; classical hardening, not PQ, discussion only. MRL issue #169 links a third-party PQ migration proof of concept and analysis of seed-phrase quantum security. On 12 Dec 2026 tevador (MRL issue #170) said he is working on a cut-down Jamtis that uses MIKE (RigorousMIKE-I) for the 384-bit fork, with audits of Helios-383/Selene-383 and MIKE to precede the fork; Carrot remains the audited fallback. Not decided.",
       "sources": [
         "https://docs.getmonero.org/cryptography/",
         "https://github.com/jeffro256/carrot/blob/master/carrot.md",
@@ -3367,7 +3690,7 @@
         "https://github.com/monero-project/research-lab/issues/170",
         "https://github.com/monero-project/research-lab/issues/169"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "monero",
       "id": "monero-keygen-91"
     },
@@ -3388,15 +3711,16 @@
       ],
       "confirmed_solution": "None",
       "partial_mitigations": [],
-      "notes": "FCMP++ improves privacy but is not post-quantum. MRL issue #167 (tevador, 5 Dec 2026) calls for accelerating research on a fully PQ protocol (PQ privacy and soundness) with migration via a PQ turnstile; no scheme or spec yet. MRL issue #170 (7 Dec 2026) proposes 384-bit curves for FCMP++ (classical hardening, not a PQ signature). MRL issue #172 (kayabaNerve, 8 Dec 2026) proposes Raccoon (former NIST candidate, MLWE/MSIS, abort-free signing, ~15-20 KB signatures at 192-bit security, rerandomizable keys per ePrint 2026/380) as the PQ spend-auth signature; discussion only, no spec.",
+      "notes": "FCMP++ improves privacy but is not post-quantum. MRL issue #167 (tevador, 5 Dec 2026) calls for accelerating research on a fully PQ protocol (PQ privacy and soundness) with migration via a PQ turnstile; no scheme or spec yet. MRL issue #170 (7 Dec 2026) proposes 384-bit curves for FCMP++ (classical hardening, not a PQ signature). MRL issue #172 (kayabaNerve, 8 Dec 2026) proposes Raccoon (former NIST candidate, MLWE/MSIS, abort-free signing, ~15-20 KB signatures at 192-bit security, rerandomizable keys per ePrint 2026/380) as the PQ spend-auth signature; discussion only, no spec. MRL meeting 9 Dec 2026 (17:00 UTC): a non-binding straw poll mostly agreed to prepare a cut-down FCMP++ hard fork on 384-bit curves (classical hardening, not PQ); earliest-activation estimates ran from March 2027 to Q4 2027, with no date set. [unconfirmed] The Monero project account reportedly said on 11 Dec 2026 that it is tentatively targeting March 2027 (secondary reports only).",
       "sources": [
         "https://docs.getmonero.org/cryptography/",
         "https://xmrdaily.com/monero-fcmp-plus-plus-hard-fork-status-november-2026/",
         "https://github.com/monero-project/research-lab/issues/167",
         "https://github.com/monero-project/research-lab/issues/170",
-        "https://github.com/monero-project/research-lab/issues/172"
+        "https://github.com/monero-project/research-lab/issues/172",
+        "https://github.com/monero-project/meta/issues/1503"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "monero",
       "id": "monero-signing-92"
     },
@@ -3421,7 +3745,7 @@
       "sources": [
         "https://www.getmonero.org/resources/moneropedia/ringCT.html"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "monero",
       "id": "monero-signing-93"
     },
@@ -3440,7 +3764,7 @@
       "sources": [
         "https://docs.getmonero.org/cryptography/"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "monero",
       "id": "monero-txhash-94"
     },
@@ -3462,18 +3786,24 @@
           "label": "MRL issue #171: per-output 2 KiB random-looking blob so addresses can choose their PQ KEM (candidates Kopis / M-LWR and Kemeleon / ML-KEM encoding; hybrid with ECDH possible)",
           "url": "https://github.com/monero-project/research-lab/issues/171",
           "status": "Research"
+        },
+        {
+          "label": "MRL issue #170: cut-down Jamtis with the isogeny-based MIKE KEM (RigorousMIKE-I) proposed for the 384-bit FCMP++ fork (tevador, 12 Dec 2026; discussion only)",
+          "url": "https://github.com/monero-project/research-lab/issues/170",
+          "status": "Research"
         }
       ],
       "confirmed_solution": "None",
       "partial_mitigations": [],
-      "notes": "Harvest-now-decrypt-later risk to transaction privacy. MRL issue #171 (kayabaNerve, opened 7 Dec 2026 SGT) proposes a KEM-agnostic output design for the first PQ protocol and argues against isogeny-based MIKE for now; discussion only, no spec.",
+      "notes": "Harvest-now-decrypt-later risk to transaction privacy. MRL issue #171 (kayabaNerve, opened 7 Dec 2026 SGT) proposes a KEM-agnostic output design for the first PQ protocol and argues against isogeny-based MIKE for now; discussion only, no spec. On 12 Dec 2026 tevador (MRL issue #170) said he is working on a cut-down Jamtis that uses MIKE (RigorousMIKE-I) for the 384-bit fork, with audits of Helios-383/Selene-383 and MIKE to precede the fork; Carrot remains the audited fallback. Not decided.",
       "sources": [
         "https://github.com/monero-project/research-lab/issues/151",
         "https://github.com/jeffro256/carrot/blob/master/carrot.md",
         "https://github.com/monero-project/research-lab/issues/167",
-        "https://github.com/monero-project/research-lab/issues/171"
+        "https://github.com/monero-project/research-lab/issues/171",
+        "https://github.com/monero-project/research-lab/issues/170"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "monero",
       "id": "monero-mempool-95"
     },
@@ -3492,7 +3822,7 @@
       "sources": [
         "https://github.com/tevador/RandomX"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "monero",
       "id": "monero-proposal-96"
     },
@@ -3509,7 +3839,7 @@
       "sources": [
         "https://github.com/tevador/RandomX"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "monero",
       "id": "monero-consensus-97"
     },
@@ -3528,7 +3858,7 @@
       "sources": [
         "https://github.com/tevador/RandomX"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "monero",
       "id": "monero-finality-98"
     },
@@ -3547,7 +3877,7 @@
       "sources": [
         "https://docs.getmonero.org/cryptography/"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "monero",
       "id": "monero-state-99"
     },
@@ -3574,7 +3904,7 @@
         "https://polygon.technology/blog/polygon-post-quantum-readiness",
         "https://github.com/0xPolygon/bor/pull/2516"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "polygon",
       "id": "polygon-keygen-100"
     },
@@ -3599,7 +3929,7 @@
       "sources": [
         "https://polygon.technology/blog/polygon-post-quantum-readiness"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "polygon",
       "id": "polygon-signing-101"
     },
@@ -3618,7 +3948,7 @@
       "sources": [
         "https://polygon.technology/blog/polygon-post-quantum-readiness"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "polygon",
       "id": "polygon-txhash-102"
     },
@@ -3646,7 +3976,7 @@
         "https://docs.cometbft.com/v0.38/spec/p2p/legacy-docs/peer",
         "https://polygon.technology/blog/polygon-post-quantum-readiness"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "polygon",
       "id": "polygon-p2p-103"
     },
@@ -3671,7 +4001,7 @@
       "sources": [
         "https://polygon.technology/blog/polygon-post-quantum-readiness"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "polygon",
       "id": "polygon-mempool-104"
     },
@@ -3697,7 +4027,7 @@
         "https://polygon.technology/blog/polygon-post-quantum-readiness",
         "https://docs.polygon.technology/pos/architecture/heimdall_v2/introduction/"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "polygon",
       "id": "polygon-proposal-105"
     },
@@ -3723,7 +4053,7 @@
         "https://polygon.technology/blog/polygon-post-quantum-readiness",
         "https://docs.polygon.technology/pos/architecture/heimdall_v2/introduction/"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "polygon",
       "id": "polygon-consensus-106"
     },
@@ -3748,7 +4078,7 @@
       "sources": [
         "https://polygon.technology/blog/polygon-post-quantum-readiness"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "polygon",
       "id": "polygon-finality-107"
     },
@@ -3767,7 +4097,7 @@
       "sources": [
         "https://polygon.technology/blog/polygon-post-quantum-readiness"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "polygon",
       "id": "polygon-state-108"
     },
@@ -3793,7 +4123,7 @@
       "sources": [
         "https://polygon.technology/blog/polygon-post-quantum-readiness"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "polygon",
       "id": "polygon-bridges-109"
     },
@@ -3808,19 +4138,26 @@
       "status": "Proposed",
       "proposals": [
         {
-          "label": "Configurable Accounts (scheduled 8 Dec 2026), then SLH-DSA signers (January 2027)",
+          "label": "SLH-DSA signers by January 2027, added to existing Configurable Accounts without changing address",
           "url": "https://tempo.com/blog/tempo-is-going-post-quantum/",
           "status": "Official plan"
         }
       ],
       "confirmed_solution": "None",
-      "partial_mitigations": [],
-      "notes": "",
+      "partial_mitigations": [
+        {
+          "label": "Configurable Accounts live on Tempo mainnet (T14 network upgrade, 8 Dec 2026): signers can be added, removed or rotated without changing the address; no PQ signature type yet",
+          "url": "https://tempo.com/blog/configurable-accounts/",
+          "status": "Live"
+        }
+      ],
+      "notes": "Configurable Accounts went live on Tempo mainnet with the T14 network upgrade (Tempo blog, 8 Dec 2026). Supported signer types are still WebAuthn, P-256 and secp256k1; Tempo says SLH-DSA ships as a signature type by January 2027, which accounts can then adopt with a configuration update rather than a migration.",
       "sources": [
         "https://tempo.com/developers/docs/accounts/authentication",
-        "https://tempo.com/blog/tempo-is-going-post-quantum/"
+        "https://tempo.com/blog/tempo-is-going-post-quantum/",
+        "https://tempo.com/blog/configurable-accounts/"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "tempo",
       "id": "tempo-keygen-110"
     },
@@ -3841,13 +4178,21 @@
         }
       ],
       "confirmed_solution": "None",
-      "partial_mitigations": [],
-      "notes": "",
+      "partial_mitigations": [
+        {
+          "label": "Configurable Accounts live on mainnet (8 Dec 2026), so accounts can later add an SLH-DSA signer and remove the ECC one without moving funds",
+          "url": "https://tempo.com/blog/configurable-accounts/",
+          "status": "Live"
+        }
+      ],
+      "notes": "Mainnet signature types are WebAuthn, P-256 and secp256k1 only; SLH-DSA is due by January 2027 (Tempo blog, 8 Dec 2026).",
       "sources": [
         "https://tempo.com/developers/docs/accounts/authentication",
-        "https://tempo.com/blog/tempo-is-going-post-quantum/"
+        "https://tempo.com/blog/tempo-is-going-post-quantum/",
+        "https://tempo.com/blog/post-quantum-readiness-group",
+        "https://tempo.com/blog/configurable-accounts/"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "tempo",
       "id": "tempo-signing-111"
     },
@@ -3873,7 +4218,7 @@
         "https://tempo.com/developers/docs/guide/node/consensus-and-dkg",
         "https://tempo.com/blog/tempo-is-going-post-quantum/"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "tempo",
       "id": "tempo-p2p-112"
     },
@@ -3898,9 +4243,10 @@
       "notes": "",
       "sources": [
         "https://tempo.com/developers/docs/guide/node/consensus-and-dkg",
-        "https://tempo.com/blog/tempo-is-going-post-quantum/"
+        "https://tempo.com/blog/tempo-is-going-post-quantum/",
+        "https://tempo.com/blog/post-quantum-readiness-group"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "tempo",
       "id": "tempo-consensus-113"
     },
@@ -3926,7 +4272,7 @@
         "https://tempo.com/developers/docs/guide/node/consensus-and-dkg",
         "https://tempo.com/blog/tempo-is-going-post-quantum/"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "tempo",
       "id": "tempo-finality-114"
     },
@@ -3951,7 +4297,7 @@
       "sources": [
         "https://tempo.com/blog/tempo-is-going-post-quantum/"
       ],
-      "last_checked": "2026-12-09",
+      "last_checked": "2026-12-16",
       "chain": "tempo",
       "id": "tempo-bridges-115"
     }
