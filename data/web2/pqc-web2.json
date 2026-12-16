@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "Web2 Post-Quantum Readiness Tracker",
-  "last_updated": "2026-12-15",
+  "last_updated": "2026-12-16",
   "schema_version": 1,
   "description": "Independent tracker of post-quantum cryptography research and deployment across major technology companies, mapped to the web2 cryptographic lifecycle.",
   "selection": "Companies chosen for the scale of the traffic, devices, keys or payments they secure, across nine segments. A company appears only in layers where public evidence exists or where an explicit gap is notable.",
@@ -679,7 +679,7 @@
    "probe_hosts": [
     "www.cloudflare.com"
    ],
-   "last_checked": "2026-12-14"
+   "last_checked": "2026-12-16"
   },
   {
    "id": "akamai",
@@ -781,7 +781,7 @@
    "probe_hosts": [
     "developer.android.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-16"
   },
   {
    "id": "samsung",
@@ -1841,7 +1841,7 @@
     "https://docs.cloud.google.com/kms/docs/release-notes"
    ],
    "id": "gcp-kms",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-16"
   },
   {
    "company": "gcp",
@@ -1971,7 +1971,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "azure-kex-2",
-   "last_checked": "2026-12-15"
+   "last_checked": "2026-12-16"
   },
   {
    "company": "oracle",
@@ -2062,7 +2062,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "oracle-kex-2",
-   "last_checked": "2026-12-15"
+   "last_checked": "2026-12-16"
   },
   {
    "company": "ibm",
@@ -2193,14 +2193,15 @@
    "pq_algorithms": [
     "ml-kem"
    ],
-   "notes": "Since 11 Dec 2026 the Rules field cf.tls_client_key_exchange_group reports the group a client negotiated with Cloudflare (X25519MLKEM768, X25519 or P-256), so a WAF custom rule can require hybrid PQ key exchange on specific paths such as /login without changing the hostname's TLS settings.",
+   "notes": "Since 11 Dec 2026 the Rules field cf.tls_client_key_exchange_group reports the group a client negotiated with Cloudflare (X25519MLKEM768, X25519 or P-256), so a WAF custom rule can require hybrid PQ key exchange on specific paths such as /login without changing the hostname's TLS settings. Since 15 Dec 2026 Workers can read the same value as request.cf.tlsClientKeyExchangeGroup (and Logpush records it as ClientTLSKeyExchangeGroup), so a Worker can change its response, for example show a notice or return 403, when a visitor's connection used a classical key exchange; Cloudflare notes a Worker cannot upgrade the connection itself.",
    "sources": [
     "https://blog.cloudflare.com/project-quantum-leap",
     "https://blog.cloudflare.com/pq-2025/",
-    "https://developers.cloudflare.com/changelog/post/2026-12-11-tls-client-key-exchange-group/"
+    "https://developers.cloudflare.com/changelog/post/2026-12-11-tls-client-key-exchange-group/",
+    "https://developers.cloudflare.com/changelog/post/2026-12-15-tls-client-key-exchange-group/"
    ],
    "id": "cloudflare-kex",
-   "last_checked": "2026-12-14"
+   "last_checked": "2026-12-16"
   },
   {
    "company": "cloudflare",
@@ -2379,7 +2380,7 @@
     "https://fastlystatus.com/incident/379026"
    ],
    "id": "fastly-kex-2",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-16"
   },
   {
    "company": "fastly",
@@ -2421,7 +2422,7 @@
     "https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/windows-tls-1-3-and-post-quantum-crypto-faq/4556389"
    ],
    "id": "windows-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-16"
   },
   {
    "company": "windows",
@@ -2513,7 +2514,7 @@
     "https://blog.google/security/post-quantum-security-on-android/"
    ],
    "id": "android-codesign",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-16"
   },
   {
    "company": "android",
@@ -2529,14 +2530,15 @@
    "pq_algorithms": [
     "ml-kem"
    ],
-   "notes": "The Android issue tracker report (Android 17 QPR2 Beta 1) on HttpsURLConnection not offering ML-KEM was closed on 26 Aug 2026 as Won't fix (Intended behavior). No public source confirms a release flag or flag gating, so that wording was removed. Google (10 Dec 2026) says Android is adding PQC TLS upgrades and Merkle Tree Certificates and is working to follow Chrome's P-256 CA timeline, with no release or date given.",
+   "notes": "The Android issue tracker report (Android 17 QPR2 Beta 1) on HttpsURLConnection not offering ML-KEM was closed on 26 Aug 2026 as Won't fix (Intended behavior). No public source confirms a release flag or flag gating, so that wording was removed. Google (10 Dec 2026) says Android is adding PQC TLS upgrades and Merkle Tree Certificates and is working to follow Chrome's P-256 CA timeline, with no release or date given. [unconfirmed] An Android Authority teardown (14 Dec 2026) of Android 18 Beta 1 firmware for the Pixel 9 Pro XL reports that Conscrypt now puts X25519MLKEM768 first in the default key-exchange list for app connections, apparently not limited to apps targeting Android 18, while Android 17 stable does not; Google has not announced this and the code may change before release.",
    "sources": [
     "https://issuetracker.google.com/issues/543499043",
     "https://github.com/google/conscrypt/releases",
-    "https://blog.google/security/post-quantum-security-on-android/"
+    "https://blog.google/security/post-quantum-security-on-android/",
+    "https://www.androidauthority.com/android-18-beta-1-quantum-resistant-encryption-apps-apk-teardown-3746149/"
    ],
    "id": "android-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-16"
   },
   {
    "company": "android",
@@ -2559,7 +2561,7 @@
     "https://blog.google/security/post-quantum-security-on-android/"
    ],
    "id": "android-kms",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-16"
   },
   {
    "company": "android",
@@ -2579,7 +2581,7 @@
     "https://blog.google/security/post-quantum-security-on-android/"
    ],
    "id": "android-rot",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-16"
   },
   {
    "company": "samsung",
@@ -2803,7 +2805,7 @@
     "https://wabetainfo.com/whatsapp-is-testing-post-quantum-encryption-on-android/"
    ],
    "id": "meta-e2ee",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-16"
   },
   {
    "company": "meta",
@@ -2891,7 +2893,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "letsencrypt-kex",
-   "last_checked": "2026-12-15"
+   "last_checked": "2026-12-16"
   },
   {
    "company": "digicert",
@@ -2915,7 +2917,7 @@
     "https://www.globenewswire.com/news-release/2026/12/07/3416464/0/en/digicert-responds-to-nsa-s-call-to-accelerate-post-quantum-migration.html"
    ],
    "id": "digicert-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-16"
   },
   {
    "company": "sectigo",
@@ -2983,7 +2985,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "okta-kex",
-   "last_checked": "2026-12-15"
+   "last_checked": "2026-12-16"
   },
   {
    "company": "okta",
@@ -3078,7 +3080,7 @@
     "https://utimaco.com/data-protection/gp-hsm/application-package/quantum-protect"
    ],
    "id": "utimaco-kms",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-16"
   },
   {
    "company": "visa",
@@ -3101,7 +3103,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "visa-kex",
-   "last_checked": "2026-12-15"
+   "last_checked": "2026-12-16"
   },
   {
    "company": "visa",
@@ -3167,7 +3169,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "mastercard-kex",
-   "last_checked": "2026-12-15"
+   "last_checked": "2026-12-16"
   },
   {
    "company": "mastercard",
@@ -3211,7 +3213,7 @@
     "https://www.finextra.com/newsarticle/44060/hsbc-and-paypal-tackle-quantum-safe-cryptography-in-payments"
    ],
    "id": "paypal-kex",
-   "last_checked": "2026-12-15"
+   "last_checked": "2026-12-16"
   },
   {
    "company": "paypal",
@@ -3255,7 +3257,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "stripe-kex",
-   "last_checked": "2026-12-15"
+   "last_checked": "2026-12-16"
   },
   {
    "company": "swift",
@@ -3276,7 +3278,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "swift-kex",
-   "last_checked": "2026-12-15"
+   "last_checked": "2026-12-16"
   },
   {
    "company": "swift",
@@ -3321,7 +3323,7 @@
     "https://www.intel.com/content/www/us/en/newsroom/opinion/recent-cryptography-developments.html"
    ],
    "id": "intel-rot",
-   "last_checked": "2026-12-15"
+   "last_checked": "2026-12-16"
   },
   {
    "company": "intel",
