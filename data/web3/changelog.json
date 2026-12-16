@@ -1,6 +1,62 @@
 {
   "entries": [
     {
+      "date": "2026-12-17",
+      "chain": "tempo",
+      "type": "status-change",
+      "summary": "Tempo validator networking, consensus and finality move from In research to Proposed: TIP-1199 (status In Review, tempo PR #9857, open since 9 Dec 2026 UTC) specifies replacing BLS12-381 threshold votes and DKG with individually signed PQ votes and moving validator handshakes to SAKE V2 with ML-KEM-768. A revision opened on 16 Dec 2026 21:10 UTC (PR #10008, open) switches from ML-DSA-65 to SLH-DSA-SHAKE-128s validator identities that authorise WOTS+C one-time voting keys. No fork is scheduled.",
+      "url": "https://github.com/tempoxyz/tempo/pull/9857"
+    },
+    {
+      "date": "2026-12-17",
+      "chain": "tempo",
+      "type": "proposal",
+      "summary": "Added TIP-1190 (tempo PR #9756, draft PR opened 3 Dec 2026 UTC, open) as the primary source for Tempo's SLH-DSA accounts: SLH-DSA-SHAKE-128s as key type 0x06 for 0x76 transactions, Configurable Accounts and AccountKeychain, with provisional verification gas of 400,000.",
+      "url": "https://github.com/tempoxyz/tempo/pull/9756"
+    },
+    {
+      "date": "2026-12-17",
+      "chain": "solana",
+      "type": "proposal",
+      "summary": "SIMD-0772 Post-Quantum Consensus Safety (header Status: Draft; PR #772 opened 16 Dec 2026 22:08 UTC, open) proposes an opt-in post-quantum finality signal for Alpenglow: validators register ML-DSA-44 keys on their vote accounts and broadcast ML-DSA-44 finalization votes, and a block counts as PQ-finalized when signers hold at least 60% of admitted stake in two consecutive epochs. It covers safety only and keeps BLS certificates; Solana consensus and finality stay Proposed.",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/772"
+    },
+    {
+      "date": "2026-12-17",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "The SLH-DSA precompile proposal (EIPs PR #12812) was merged as Draft EIP-8538 on 16 Dec 2026 17:54 UTC: three precompiles at 0x14-0x16 verify SLH-DSA-SHA2-128s, 192s and 256s signatures, with a concrete gas schedule.",
+      "url": "https://eips.ethereum.org/EIPS/eip-8538"
+    },
+    {
+      "date": "2026-12-17",
+      "chain": "ethereum",
+      "type": "correction",
+      "summary": "Rows and the chain summary called the SLH-DSA precompile proposal EIP-8800 and described PR #12812 as unmerged; it was renumbered to EIP-8538 and merged as a Draft on 16 Dec 2026 UTC.",
+      "url": "https://github.com/ethereum/EIPs/pull/12812"
+    },
+    {
+      "date": "2026-12-17",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "EIP-8559 leanXMSS Signing Protection Interchange (Interface, Draft) merged on 16 Dec 2026 17:58 UTC (EIPs PR #12926): it extends the EIP-3076 slashing-protection format with used leanXMSS leaves so validators and builders can switch clients without reusing a one-time leaf.",
+      "url": "https://eips.ethereum.org/EIPS/eip-8559"
+    },
+    {
+      "date": "2026-12-17",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "EIP-8483 (validator PQ key registration, Draft, scheduled for Hegotá) was amended on 16 Dec 2026 16:48 UTC (EIPs PR #12927): validators register 80 bytes of PQ data (a 40-byte key and 40 bytes of VRF data), builders 40 bytes, and consolidation requests carry no PQ material.",
+      "url": "https://github.com/ethereum/EIPs/pull/12927"
+    },
+    {
+      "date": "2026-12-17",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "A new unnumbered draft EIP (EIPs PR #12945, opened 16 Dec 2026 17:06 UTC, open) adds claim-only SLH-DSA-SHAKE-256s and SLH-DSA-SHAKE-256f protocol verifiers for EIP-8141 proof frames, so signatures from HSMs and cloud KMS can authorise frame transactions.",
+      "url": "https://github.com/ethereum/EIPs/pull/12945"
+    },
+    {
       "date": "2026-12-16",
       "chain": "zcash",
       "type": "implementation",
