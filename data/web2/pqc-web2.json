@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "Web2 Post-Quantum Readiness Tracker",
-  "last_updated": "2026-12-16",
+  "last_updated": "2026-12-17",
   "schema_version": 1,
   "description": "Independent tracker of post-quantum cryptography research and deployment across major technology companies, mapped to the web2 cryptographic lifecycle.",
   "selection": "Companies chosen for the scale of the traffic, devices, keys or payments they secure, across nine segments. A company appears only in layers where public evidence exists or where an explicit gap is notable.",
@@ -615,8 +615,8 @@
    "id": "ibm",
    "name": "IBM",
    "segment": "cloud",
-   "summary": "IBM z16/z17 and Crypto Express 8S support ML-KEM/ML-DSA and hybrid key exchange; IBM Cloud Key Protect offers hybrid (Kyber+ECDH) TLS on dedicated quantum-safe endpoints. IBM co-authored ML-KEM, ML-DSA and FN-DSA. On 7 Dec 2026 IBM launched a PQC migration event series and listed PQ protections across z17, LinuxONE 5, IBM Storage, Power11, Red Hat OpenShift, IBM SDK Java 8, HashiCorp Vault and IBM Quantum Safe.",
-   "roadmap": "No single dated company-wide target found",
+   "summary": "IBM z16/z17 and Crypto Express 8S support ML-KEM/ML-DSA and hybrid key exchange; IBM Cloud Key Protect offers hybrid (Kyber+ECDH) TLS on dedicated quantum-safe endpoints. IBM co-authored ML-KEM, ML-DSA and FN-DSA. On 7 Dec 2026 IBM launched a PQC migration event series and listed PQ protections across z17, LinuxONE 5, IBM Storage, Power11, Red Hat OpenShift, IBM SDK Java 8, HashiCorp Vault and IBM Quantum Safe. IBM's 1 Dec 2026 roadmap targets resilience against the most relevant quantum risks by 2029.",
+   "roadmap": "Resilience against the most relevant quantum risks by 2029 (IBM CISO, 1 Dec 2026), in three waves: PQC key exchange for TLS, IPsec and SSH from 2027; data at rest through 2028; PKI, signatures and trust services in 2028-2029. [unconfirmed] IBM told Dark Reading (15 Dec 2026) it will pull trust-root work forward and re-time the waves in line with NIST's forthcoming deprecation timeline; no revised dates published.",
    "headline": [
     {
      "label": "Key Protect quantum-safe TLS",
@@ -627,13 +627,18 @@
      "label": "Quantum-safe on IBM Z (Redbook)",
      "url": "https://redbooks.ibm.com/redpieces/pdfs/sg248525.pdf",
      "status": "Shipped"
+    },
+    {
+     "label": "IBM PQC roadmap (2029 target, three waves)",
+     "url": "https://newsroom.ibm.com/blog-ibm-advances-post-quantum-protections-for-clients",
+     "status": "Plan"
     }
    ],
    "probe_hosts": [
     "www.ibm.com",
     "cloud.ibm.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-17"
   },
   {
    "id": "alibaba",
@@ -2078,12 +2083,13 @@
    "pq_algorithms": [
     "ml-kem"
    ],
-   "notes": "Documented scheme is Kyber (pre-standard naming).",
+   "notes": "Documented scheme is Kyber (pre-standard naming). IBM's 1 Dec 2026 roadmap (Wave 1) brings PQC-based key exchange to TLS, IPsec, SSH and related protocols across its portfolio in 2027, starting with the highest-value data.",
    "sources": [
-    "https://cloud.ibm.com/docs/key-protect?topic=key-protect-quantum-safe-cryptography-tls-introduction"
+    "https://cloud.ibm.com/docs/key-protect?topic=key-protect-quantum-safe-cryptography-tls-introduction",
+    "https://newsroom.ibm.com/blog-ibm-advances-post-quantum-protections-for-clients"
    ],
    "id": "ibm-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-17"
   },
   {
    "company": "ibm",
@@ -2109,7 +2115,7 @@
     "https://newsroom.ibm.com/2026-12-07-ibm-accelerates-efforts-to-help-businesses-and-governments-transition-to-post-quantum-cryptography"
    ],
    "id": "ibm-kms",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-17"
   },
   {
    "company": "ibm",
@@ -2132,7 +2138,7 @@
     "https://www.ibm.com/products/cloud/quantum-safe"
    ],
    "id": "ibm-rot",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-17"
   },
   {
    "company": "alibaba",
