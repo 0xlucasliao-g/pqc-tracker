@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Post-Quantum Tools: gas, capacity and aggregation calculators | BNB Chain</title>
-  <meta name="description" content="Interactive post-quantum calculators for BSC: block gas and capacity from algorithm and block settings, signature and vote aggregation crossover, signature bytes, node costs and finality votes.">
+  <title>Post-Quantum Tools | BNB Chain</title>
+  <meta name="description" content="Three post-quantum calculators for BSC, each on its own page: block gas and capacity, transaction signature aggregation crossover and validator vote aggregation crossover.">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#14151A">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='4' fill='%23F0B90B'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5' fill='none' stroke='%23F0B90B' stroke-width='1.6'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5' transform='rotate(60 16 16)' fill='none' stroke='%23F0B90B' stroke-width='1.6'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5' transform='rotate(120 16 16)' fill='none' stroke='%23F0B90B' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%22-2%20-2%2025%2028%22%3E%3Cpath%20d=%22M4.00392%203.6761L10.3727%200L16.7415%203.6761L14.4%205.03415L10.3727%202.7161L6.34539%205.03415L4.00392%203.6761ZM16.7415%208.31219L14.4%206.95415L10.3727%209.2722L6.34539%206.95415L4.00392%208.31219V11.0283L8.03123%2013.3463V17.9824L10.3727%2019.3405L12.7142%2017.9824V13.3463L16.7415%2011.0283V8.31219ZM16.7415%2015.6644V12.9483L14.4%2014.3063V17.0224L16.7415%2015.6644ZM18.4039%2016.6244L14.3766%2018.9424V21.6585L20.7454%2017.9824V10.6302L18.4039%2011.9883V16.6244ZM16.0625%205.99415L18.4039%207.35219V10.0683L20.7454%208.71024V5.99415L18.4039%204.6361L16.0625%205.99415ZM8.03123%2019.9259V22.642L10.3727%2024L12.7142%2022.642V19.9259L10.3727%2021.2839L8.03123%2019.9259ZM4.00392%2015.6644L6.34539%2017.0224V14.3063L4.00392%2012.9483V15.6644ZM8.03123%205.99415L10.3727%207.35219L12.7142%205.99415L10.3727%204.6361L8.03123%205.99415ZM2.34146%207.35219L4.68293%205.99415L2.34146%204.6361L0%205.99415V8.71024L2.34146%2010.0683V7.35219ZM2.34146%2011.9883L0%2010.6302V17.9824L6.36877%2021.6585V18.9424L2.34146%2016.6244V11.9883Z%22%20fill=%22%23F0B90B%22%3E%3C/path%3E%3C/svg%3E">
   <script>try{var t=localStorage.getItem("pqc-theme");if(t!=="light"&&t!=="dark"){t="dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,8 +25,8 @@
   <header class="topbar" id="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="../" aria-label="BNB Chain Post-Quantum Tracker, home">
-        <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><circle cx="16" cy="16" r="3.4" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="16" cy="16" rx="13" ry="5"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(120 16 16)"/></g></svg>
-        <span class="brand-bnb">BNB Chain</span><span class="brand-sep">/</span><span>PQC Tracker</span>
+        <svg class="brand-logo" viewBox="0 0 137 24" width="137" height="24" role="img" aria-label="BNB Chain"><path d="M4.00392 3.6761L10.3727 0L16.7415 3.6761L14.4 5.03415L10.3727 2.7161L6.34539 5.03415L4.00392 3.6761ZM16.7415 8.31219L14.4 6.95415L10.3727 9.2722L6.34539 6.95415L4.00392 8.31219V11.0283L8.03123 13.3463V17.9824L10.3727 19.3405L12.7142 17.9824V13.3463L16.7415 11.0283V8.31219ZM16.7415 15.6644V12.9483L14.4 14.3063V17.0224L16.7415 15.6644ZM18.4039 16.6244L14.3766 18.9424V21.6585L20.7454 17.9824V10.6302L18.4039 11.9883V16.6244ZM16.0625 5.99415L18.4039 7.35219V10.0683L20.7454 8.71024V5.99415L18.4039 4.6361L16.0625 5.99415ZM8.03123 19.9259V22.642L10.3727 24L12.7142 22.642V19.9259L10.3727 21.2839L8.03123 19.9259ZM4.00392 15.6644L6.34539 17.0224V14.3063L4.00392 12.9483V15.6644ZM8.03123 5.99415L10.3727 7.35219L12.7142 5.99415L10.3727 4.6361L8.03123 5.99415ZM2.34146 7.35219L4.68293 5.99415L2.34146 4.6361L0 5.99415V8.71024L2.34146 10.0683V7.35219ZM2.34146 11.9883L0 10.6302V17.9824L6.36877 21.6585V18.9424L2.34146 16.6244V11.9883Z" fill="#F0B90B"/><path d="M39.205 15.0616V15.0234C39.205 13.2298 38.2509 12.333 36.7054 11.7415C37.6594 11.2073 38.4608 10.3677 38.4608 8.86029V8.82213C38.4608 6.72322 36.7817 5.36847 34.0531 5.36847H27.8518V18.7252H34.2058C37.2206 18.7252 39.205 17.504 39.205 15.0616ZM35.5414 9.3564C35.5414 10.3486 34.721 10.7684 33.4235 10.7684H30.714V7.9444H33.6143C34.8545 7.9444 35.5414 8.44051 35.5414 9.31823V9.3564ZM36.2856 14.6991C36.2856 15.6913 35.5033 16.1492 34.2058 16.1492H30.714V13.2108H34.1104C35.6178 13.2108 36.2856 13.7641 36.2856 14.6609V14.6991Z" fill="#F0B90B"/><path d="M53.6814 18.7252V5.36847H50.781V13.5924L44.5225 5.36847H41.813V18.7252H44.7133V10.2341L51.1817 18.7252H53.6814Z" fill="#F0B90B"/><path d="M68.4317 15.0616V15.0234C68.4317 13.2298 67.4776 12.333 65.9321 11.7415C66.8861 11.2073 67.6875 10.3677 67.6875 8.86029V8.82213C67.6875 6.72322 66.0084 5.36847 63.2798 5.36847H57.0785V18.7252H63.4325C66.4473 18.7252 68.4317 17.504 68.4317 15.0616ZM64.7682 9.3564C64.7682 10.3486 63.9477 10.7684 62.6502 10.7684H59.9407V7.9444H62.841C64.0812 7.9444 64.7682 8.44051 64.7682 9.31823V9.3564ZM65.5123 14.6991C65.5123 15.6913 64.73 16.1492 63.4325 16.1492H59.9407V13.2108H63.3371C64.8445 13.2108 65.5123 13.7641 65.5123 14.6609V14.6991Z" fill="#F0B90B"/><path d="M86.1413 16.3656L84.6339 14.8392C83.489 15.9077 82.4396 16.5755 80.7986 16.5755C78.2417 16.5755 76.3909 14.4385 76.3909 11.8053C76.3909 9.17211 78.2417 7.0732 80.7986 7.0732C82.3251 7.0732 83.4699 7.74104 84.5385 8.73325L86.0459 6.99688C84.7674 5.7757 83.2791 4.91705 80.8177 4.91705C76.7725 4.91705 73.9294 8.02725 73.9294 11.8435C73.9294 15.6978 76.8298 18.7317 80.7223 18.7317C83.2219 18.7317 84.7484 17.8158 86.1413 16.3656Z" fill="#F0B90B"/><path d="M97.5189 12.8738V18.5027H99.8659V5.14602H97.5189V10.6986H91.1459V5.14602H88.7989V18.5027H91.1459V12.8738H97.5189Z" fill="#F0B90B"/><path d="M110.394 5.05062H108.219L102.342 18.5027H104.746L106.12 15.278H112.436L113.791 18.5027H116.271L110.394 5.05062ZM111.577 13.1982H106.979L109.268 7.85553L111.577 13.1982Z" fill="#F0B90B"/><path d="M118.886 5.14602V18.5027H121.233V5.14602H118.886Z" fill="#F0B90B"/><path d="M134.33 14.3812L127.174 5.14602H124.999V18.5027H127.308V9.00038L134.673 18.5027H136.639V5.14602H134.33V14.3812Z" fill="#F0B90B"/></svg>
+        <span class="brand-sep" aria-hidden="true">/</span><span class="brand-name">PQC Tracker</span>
       </a>
       <nav class="sitetabs" aria-label="Tracker sections">
         <a href="../">BNBChain<span class="tab-long"> Roadmap</span></a>
@@ -40,15 +40,11 @@
         <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
       </button>
     </div>
-    <div class="subnav"><div class="wrap"><nav class="nav" id="nav" aria-label="Sections on this page">
-        <a href="#tool-index">All tools</a>
-        <a href="#capacity">Gas & capacity</a>
-        <a href="#tx-aggregation">Tx aggregation</a>
-        <a href="#vote-aggregation">Vote aggregation</a>
-        <a href="#signature-share">Signature share</a>
-        <a href="#node-cost">Node cost</a>
-        <a href="#finality-votes">Finality votes</a>
-        <a href="#demos">Demos</a>
+    <div class="subnav"><div class="wrap"><nav class="nav" id="nav" aria-label="Tools">
+        <a href="./" class="active" aria-current="page">All Tools</a>
+        <a href="./gas-capacity/">Gas & Capacity</a>
+        <a href="./tx-aggregation/">TX Aggregation</a>
+        <a href="./vote-aggregation/">Vote Aggregation</a>
       </nav></div></div>
   </header>
 
@@ -63,12 +59,11 @@
     <section class="hero landing-hero">
       <div class="wrap">
         <h1>Post-Quantum <span class="grad">Tools</span></h1>
-        <p class="thesis">Calculators and simulators for post-quantum signatures on BSC: block gas and capacity, signature and vote aggregation, signature bytes, node costs and finality, plus walk-throughs of how post-quantum wallet authorization works.</p>
+        <p class="thesis">Three calculators for post-quantum signatures on BSC, each on its own page: block gas and capacity, transaction signature aggregation and validator vote aggregation.</p>
         <div class="hero-actions">
-          <a class="btn primary" href="#capacity">Open the gas and capacity calculator
+          <a class="btn primary" href="gas-capacity/">Open the gas and capacity calculator
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <a class="btn" href="#tool-index">All tools</a>
         </div>
       </div>
     </section>
@@ -78,191 +73,11 @@
         <p><strong>Where these numbers come from.</strong> The tools, formulas, presets and notes are ported unchanged from the English translation of the <em>BSC and NewL1 Post-Quantum Technical Roadmap</em> research document. They are research estimates and load-test inputs, not live network parameters. For example, the Hooke hard fork fixes precompile gas at 9,000 for ML-DSA-65 (<code>0x71</code>) and 30,000 for SLH-DSA-SHA2-128s (<code>0x72</code>) per <a href="https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md" target="_blank" rel="noopener">BEP-736</a>; the calculator's per-transaction gas presets cover a whole payment, not only verification. Everything runs locally in your browser; nothing is uploaded or saved.</p>
       </aside>
 
-      <section class="panel" id="tool-index" aria-labelledby="ti-h">
-        <div class="sec-head"><div><h2 id="ti-h">All tools</h2><p class="sub">Calculators first, then interactive explainers.</p></div></div>
-        <div class="tool-grid">
-          <a class="tool-card featured" href="#capacity"><span class="rm-kicker">Tool 1</span><h3>Block gas and capacity calculator</h3><p>Pick a signature algorithm and payment path, set the block gas limit, block byte budget and load, and see how many post-quantum payments fit per block and what limits them.</p><span class="tool-tag">Gas · block bytes · TPS</span></a>
-          <a class="tool-card" href="#tx-aggregation"><span class="rm-kicker">Tool 2</span><h3>Transaction signature aggregation crossover</h3><p>Where a fixed-size aggregated proof starts saving bytes against per-transaction post-quantum signatures.</p><span class="tool-tag">Proof size vs batch size</span></a>
-          <a class="tool-card" href="#vote-aggregation"><span class="rm-kicker">Tool 3</span><h3>Validator vote aggregation crossover</h3><p>The same crossover for finality votes, from 1 to 21 validators.</p><span class="tool-tag">Proof size vs votes</span></a>
-          <a class="tool-card" href="#signature-share"><span class="rm-kicker">Tool 4</span><h3>PQ signature bytes per batch</h3><p>Slide the number of payments that use leanSPHINCS-36 signatures in a fixed 3,015-payment batch and watch the signature bytes grow.</p><span class="tool-tag">Share of PQ payments</span></a>
-          <a class="tool-card" href="#node-cost"><span class="rm-kicker">Tool 5</span><h3>Single-node resource cost estimator</h3><p>Turn monthly bandwidth, storage and compute usage into a monthly cost with your own unit prices.</p><span class="tool-tag">Bandwidth · storage · compute</span></a>
-          <a class="tool-card" href="#finality-votes"><span class="rm-kicker">Tool 6</span><h3>Finality vote threshold (21-member committee)</h3><p>How many valid votes a fast-finality certificate needs from BSC's 21-member committee.</p><span class="tool-tag">Quorum slider</span></a>
-          <a class="tool-card" href="#digest-checks"><span class="rm-kicker">Tool 7</span><h3>Transaction digest and account identity checks</h3><p>What happens to authorization when the amount changes after signing or the wrong key signs.</p><span class="tool-tag">Interactive demo</span></a>
-          <a class="tool-card" href="#frame-migration"><span class="rm-kicker">Tool 8</span><h3>Same-address migration with Frame transactions</h3><p>Step through PROOF, VERIFY and SENDER frames before, during and after moving an account to a post-quantum key.</p><span class="tool-tag">Interactive demo</span></a>
-          <a class="tool-card" href="#verifier-paths"><span class="rm-kicker">Tool 9</span><h3>Three signature algorithms, one authorization flow</h3><p>How leanSPHINCS-36, ML-DSA-65 (0x71) and SLH-DSA-SHA2-128s (0x72) plug into the same wallet authorization flow.</p><span class="tool-tag">Interactive demo</span></a>
-        </div>
-      </section>
-
-      <section class="panel tool tool-featured" id="capacity" aria-labelledby="capacity-h">
-        <div class="sec-head"><div>
-          <p class="rm-kicker">Tool 1 · Gas · block bytes · TPS</p>
-          <h2 id="capacity-h">Block gas and capacity calculator</h2>
-          <p class="sub">Pick a signature algorithm and payment path, set the block gas limit, block byte budget and load, and see how many post-quantum payments fit per block and what limits them.</p>
-        </div><a class="tool-top" href="#tool-index">All tools ↑</a></div>
-        <div class="tool-context">
-<p>The default load test target is <b>5,000 TPS of ordinary transfers plus 1,700 TPS of Frame leanSPHINCS-36 payments</b>. Estimated at 450 ms/slot, 350M gas and 5 MB, each block must hold 2,250 ordinary transactions and 765 PQ transactions. In total they consume 341,603,057 gas, and encoding plus reserves add up to 4,869,887 B. Both budgets have less than 3% headroom left.</p>
-<p>350M is a load-test input; actual block validation follows the gasLimit of the target chain. 5 MB is calculated as 5,000,000 B and includes the sidecar budget. This estimates an upper resource bound for simple payments; sustained throughput still needs to be measured by stepping up load across multiple regions.</p>
-        </div>
-        <div class="tool-body">
-<figure class="viz mix" id="calculator"><div class="line"><h4>Mixed load of ordinary and PQ transactions</h4><span class="cap">Fig. 11</span></div>
-<form id="mixture" onsubmit="return false"><div class="controlrow"><label for="suite">Payment path</label><select id="suite"><option value="0">Frame · ML-DSA-65</option><option value="1" selected>Frame · leanSPHINCS-36</option><option value="2">Frame · SLH-DSA-SHA2-128s</option><option value="3">Dedicated · ML-DSA-65</option><option value="4">Dedicated · SLH-DSA-SHA2-128s</option></select></div>
-<div class="inputs"><label>Whole-block gas limit<span><input id="blockGas" aria-label="Whole-block gas limit" type="number" min="1" max="5000" step="0.001" value="350" required><small>million</small></span></label><label>Whole-block transfer budget<span><input id="blockSize" aria-label="Whole-block transfer budget" type="number" min="0.15" max="100" step="0.001" value="5" required><small>MB</small></span></label><label>Ordinary transactions<span><input id="background" aria-label="Ordinary transactions" type="number" min="0" max="1000000" step="1" value="5000" required><small>TPS</small></span></label><label>Additional PQ transactions<span><input id="pqDemand" aria-label="Additional PQ transactions" type="number" min="0" max="1000000" step="1" value="1700" required><small>TPS</small></span></label></div>
-<details><summary>Adjust per-transaction gas, block bytes and system reserves</summary>
-<div class="inputs"><label>Ordinary transaction gas<span><input id="eg" aria-label="Ordinary transaction gas" type="number" min="1" max="100000000" step="1" value="21000" required><small>gas</small></span></label><label>Ordinary transaction size<span><input id="eb" aria-label="Ordinary transaction size" type="number" min="1" max="100000000" step="1" value="110" required><small>B</small></span></label><label>PQ transaction gas<span><input id="pg" aria-label="PQ transaction gas" type="number" min="1" max="100000000" step="1" value="384672" required><small>gas</small></span></label><label>PQ transaction size<span><input id="pb" aria-label="PQ transaction size" type="number" min="1" max="100000000" step="1" value="5871" required><small>B</small></span></label><label>System reserve<span><input id="rg" aria-label="System reserve" type="number" min="0" max="100000000" step="1" value="78977" required><small>gas</small></span></label><label>Block wrapping reserve<span><input id="rb" aria-label="Block wrapping reserve" type="number" min="0" max="100000000" step="1" value="131072" required><small>B</small></span></label></div>
-<p class="small">Switching the signature type restores that type's estimated values. Changing them to real business averages allows sensitivity analysis; verification work and witness size alone are still calculated from the selected signature.</p></details>
-<details><summary>Optional rate-limit experiments · all off by default</summary>
-<div class="policy"><label><input type="checkbox" id="useW"> Per-block PQ public key and signature limit</label><select id="quota" aria-label="Witness byte quota"><option  value="32">32 KiB</option><option  value="64">64 KiB</option><option selected value="128">128 KiB</option><option  value="256">256 KiB</option><option  value="512">512 KiB</option><option  value="1024">1024 KiB</option></select></div>
-<div class="policy"><label><input type="checkbox" id="useU"> Per-block signature verification work limit of 1,000,000 units</label></div>
-<div class="policy"><label><input type="checkbox" id="useG"> Limit PQ transactions to 16M gas per block</label></div>
-<p>16M is a fixed soft quota from an earlier experiment that allocated one fifth of 80M to PQ, intended to test how well ordinary traffic is protected. It has no mainnet pricing basis and does not change with the gas limit above.</p>
-<p>Take the historical scenario of 80M gas, 3,000 ordinary TPS and Frame ML-65 as an example: 512 KiB and 1,024 KiB can hold 99 and 199 witnesses respectively. If the 16M soft quota is also enabled, each block can hold at most 44 transactions. Raising the witness quota further does not change this, and the 44 transactions still determine the limit. With only the witness limit enabled, the difference between 99 and 144 transactions can be compared.</p></details>
-<div class="simactions"><button type="button" id="reset" class="soft">Reset to defaults</button><button type="button" id="fullpq" class="soft">PQ payments only</button><button type="button" id="stress" class="soft">Reproduce 80M rate-limit comparison</button></div></form>
-<div id="simResult" class="verdict" aria-live="polite"></div><div id="simBars" class="simbars"></div><p id="math" class="small"></p><figcaption>One block per 450 ms; ordinary and PQ demand are each rounded up. Subtract reserves and ordinary transaction consumption from the whole-block budget, then divide the remaining gas and bytes each by the per-transaction PQ cost, and take the smaller integer. Optional limits can only lower the upper bound further. In-block partitions, real contract state access, the transaction pool and finality constraints are not covered.</figcaption></figure>
-        </div>
-      </section>
-
-      <section class="panel tool" id="tx-aggregation" aria-labelledby="tx-aggregation-h">
-        <div class="sec-head"><div>
-          <p class="rm-kicker">Tool 2 · Proof size vs batch size</p>
-          <h2 id="tx-aggregation-h">Transaction signature aggregation crossover</h2>
-          <p class="sub">Where a fixed-size aggregated proof starts saving bytes against per-transaction post-quantum signatures.</p>
-        </div><a class="tool-top" href="#tool-index">All tools ↑</a></div>
-        <div class="tool-context">
-<p>For the same algorithm and circuit, transmitting n signatures one by one takes n × S bytes. If the proof size is fixed at P, the additional fixed overhead is C, and the new claim per transaction is d, aggregation starts saving bytes when <b>n × (S − d) &gt; P + C</b>. The figure below compares net signature bytes on the same basis. If public keys and messages must be transmitted in both schemes, their bytes cancel out.</p>
-<p>Under the default load, the net size of 765 leanSPHINCS signatures is 4,319,190 B. This column is used to compare the load of per-transaction verification. The current aggregation trial draft accepts at most 256 claims per block and does not yet support combining 765 transactions directly into one proof. Whether aggregation reduces the full block overhead also depends on the proof, the public claims and the transaction encoding. leanXMSS relies on strict signature state management and is used only to compare byte sizes. The current wallet path does not support this algorithm.</p>
-        </div>
-        <div class="tool-body">
-<figure class="viz white" id="txProof"><div class="line"><h4>Byte crossover between total transaction signatures and a fixed-size proof</h4><span class="cap">Fig. 12</span></div>
-<div class="choices proofswitch" id="txAlgo" aria-label="Byte crossover between total transaction signatures and a fixed-size proof"><button data-v="0" aria-pressed="true" style="--series:#007b6d">leanSPHINCS-36</button><button data-v="1" aria-pressed="false" style="--series:#3657b3">ML-DSA-65</button><button data-v="2" aria-pressed="false" style="--series:#aa4933">SLH-DSA-SHA2-128s</button><button data-v="3" aria-pressed="false" style="--series:#8156a6">leanXMSS-40</button></div>
-<div class="proofcontrols"><label for="txBytes">Aggregated proof size (B)</label><input id="txBytes" aria-label="Transaction proof bytes" type="number" min="1" step="1" max="100000000" placeholder="No measured value; try one"><button type="button" id="txClear" class="soft">Restore reference value</button></div>
-<div class="proofplot" id="txPlot"></div>
-<div class="proofout" aria-live="polite" id="txCalc"></div>
-<figcaption>Solid lines show the net signatures of each algorithm without aggregation; the selected curve is drawn thicker. The dashed line corresponds only to the fixed proof assumption for the selected algorithm. The horizontal axis is the transaction batch size, compared by default with the local 23-transaction trial. Manual input is for estimation only, and proof values are not carried over from other algorithms when switching algorithms.</figcaption></figure>
-        </div>
-      </section>
-
-      <section class="panel tool" id="vote-aggregation" aria-labelledby="vote-aggregation-h">
-        <div class="sec-head"><div>
-          <p class="rm-kicker">Tool 3 · Proof size vs votes</p>
-          <h2 id="vote-aggregation-h">Validator vote aggregation crossover</h2>
-          <p class="sub">The same crossover for finality votes, from 1 to 21 validators.</p>
-        </div><a class="tool-top" href="#tool-index">All tools ↑</a></div>
-        <div class="tool-context">
-<p>The first round of testing uses stateless ML-DSA-65 as the baseline and compares leanXMSS-40 on the same topology. The latter takes 2,264 B per vote, and the bandwidth saved must be weighed against signer rollback protection, backup recovery and the risk of having to stop signing when the active and standby nodes lose contact. StakeHub management permissions are controlled by a separate PQ management key. A transaction submitter can sponsor fees, but cannot gain validator management permissions by virtue of paying.</p>
-<p>For the same voting role, the shorter the signatures, the smaller the aggregated proof must be to bring a benefit. For example, 21 leanXMSS-40 votes take up only 47,544 B. The proving service must also wait for enough valid votes to arrive and complete generation and propagation before block production. Comparing signature unit costs or public key lengths alone cannot determine the time needed for a whole round.</p>
-        </div>
-        <div class="tool-body">
-<figure class="viz white" id="voteProof"><div class="line"><h4>Byte crossover between number of votes and a fixed-size proof</h4><span class="cap">Fig. 15</span></div>
-<div class="choices proofswitch" id="voteAlgo" aria-label="Byte crossover between number of votes and a fixed-size proof"><button data-v="0" aria-pressed="false" style="--series:#007b6d">leanSPHINCS-36</button><button data-v="1" aria-pressed="false" style="--series:#3657b3">ML-DSA-65</button><button data-v="2" aria-pressed="false" style="--series:#aa4933">SLH-DSA-SHA2-128s</button><button data-v="3" aria-pressed="false" style="--series:#8156a6">leanXMSS-40</button><button data-v="4" aria-pressed="true" style="--series:#5f6177">ML-DSA-44 · historical</button></div>
-<div class="proofcontrols"><label for="voteBytes">Aggregated proof size (B)</label><input id="voteBytes" aria-label="Vote proof bytes" type="number" min="1" step="1" max="100000000" placeholder="No measured value; try one"><button type="button" id="voteClear" class="soft">Restore reference value</button></div>
-<div class="proofplot" id="votePlot"></div>
-<div class="proofout" aria-live="polite" id="voteCalc"></div>
-<figcaption>Solid lines show the net signatures of each algorithm without aggregation; the selected curve is drawn thicker. The dashed line corresponds only to the fixed proof assumption for the selected algorithm. Calculated for 21 votes; the current quorum is 14 votes. Manual input is for estimation only, and proof values are not carried over from other algorithms when switching algorithms.</figcaption></figure>
-        </div>
-      </section>
-
-      <section class="panel tool" id="signature-share" aria-labelledby="signature-share-h">
-        <div class="sec-head"><div>
-          <p class="rm-kicker">Tool 4 · Share of PQ payments</p>
-          <h2 id="signature-share-h">PQ signature bytes per batch</h2>
-          <p class="sub">Slide the number of payments that use leanSPHINCS-36 signatures in a fixed 3,015-payment batch and watch the signature bytes grow.</p>
-        </div><a class="tool-top" href="#tool-index">All tools ↑</a></div>
-        <div class="tool-context">
-<p>BSC has to let users keep their existing addresses, assets and contract positions while revoking old key permissions. NewL1 can bind a PQ public key directly when a wallet is created, so first payments, key rotation, recovery and wallet upgrades all follow the same authorization policy. If assets can be claimed from external addresses or transferred in through bridges, it must also be checked whether a traditional key alone can change control of a new account.</p>
-<p>Taking the transaction totals from Chapter 7, replace ordinary payments one by one with leanSPHINCS-36 payments. Each replacement adds one 5,646 B PQ signature. After all are replaced, the PQ signatures alone in a single batch reach 17.02 MB. This explains why NewL1 chooses to wait for transaction aggregation.</p>
-        </div>
-        <div class="tool-body">
-<figure class="viz" id="shareDemo">
-<div class="line"><h4>PQ signature bytes with a fixed 3,015 payments</h4><span class="cap">Fig. 18</span></div>
-<div class="batchmix"><label for="shareCount">Number of payments using PQ signatures</label><output id="shareCaption" for="shareCount">3,015 tx · 100%</output></div>
-<input type="range" id="shareCount" min="0" max="3015" value="3015" step="1" aria-describedby="shareNote">
-<div class="share-preset"><button type="button" class="soft" data-count="765">BSC mixed load</button><button type="button" class="soft" data-count="3015">All use PQ</button></div>
-<div class="scale-row"><span>Baseline · 765 tx</span><div class="meter"><i style="width:25.373%"></i></div><b>4,319,190 B</b></div>
-<div class="scale-row focus"><span id="shareLabel">Estimate · 3,015 tx</span><div class="meter"><i id="shareBar" style="width:100%"></i></div><b id="shareBytes">17,022,690 B</b></div>
-<figcaption id="shareNote">Compares only unaggregated PQ signatures, excluding ordinary signatures, public keys, transaction fields and wrapping. The 3,015 transactions come from BSC's calculation inputs. NewL1's block budget, block interval and throughput targets must be determined independently.</figcaption>
-</figure>
-        </div>
-      </section>
-
-      <section class="panel tool" id="node-cost" aria-labelledby="node-cost-h">
-        <div class="sec-head"><div>
-          <p class="rm-kicker">Tool 5 · Bandwidth · storage · compute</p>
-          <h2 id="node-cost-h">Single-node resource cost estimator</h2>
-          <p class="sub">Turn monthly bandwidth, storage and compute usage into a monthly cost with your own unit prices.</p>
-        </div><a class="tool-top" href="#tool-index">All tools ↑</a></div>
-        <div class="tool-context">
-<p>The table below estimates usage from the default scenario's budget of 4,869,887 B per block, with continuous block production at 450 ms. Transfer, retention and compute are each measured separately. Costs depend on the node role, the billing model and hardware measurements.</p>
-<p class="small">If 150 ms of serial verification time is allocated to 765 PQ signatures per block, the average budget is about 196 µs per signature. On the local machine, the P50 for serially verifying 23 leanSPHINCS signatures is 5.29 ms. Linear extrapolation by count gives about 176 ms; batch size, parallelism and cache hit rate need to be verified separately on the target hardware.</p>
-        </div>
-        <div class="tool-body">
-<details id="pricePanel" open><summary>Estimate single-node costs from actual unit prices</summary>
-<p>Enter contract unit prices in a single currency. Outbound traffic is counted in actually billed TB, storage in average TB held per month, and compute in measured or purchased core-hours. Each item is calculated independently. For flat-rate monthly bandwidth, calculate overage traffic or the actual fixed monthly fee separately.</p>
-<div class="rategrid"><b>Resource</b><b>Monthly usage</b><b>Unit price</b><b>Monthly cost</b><span>Bandwidth<small>TB</small></span><input id="trafficQty" aria-label="Monthly bandwidth usage" type="number" step="any" min="0" placeholder="Usage"><input id="trafficRate" aria-label="Bandwidth unit price" type="number" step="any" min="0" placeholder="Unit price"><output aria-live="polite" id="trafficSum">—</output><span>Storage<small>TB·month</small></span><input id="diskQty" aria-label="Monthly storage usage" type="number" step="any" min="0" placeholder="Usage"><input id="diskRate" aria-label="Storage unit price" type="number" step="any" min="0" placeholder="Unit price"><output aria-live="polite" id="diskSum">—</output><span>Compute<small>core-hours</small></span><input id="cpuQty" aria-label="Monthly compute usage" type="number" step="any" min="0" placeholder="Usage"><input id="cpuRate" aria-label="Compute unit price" type="number" step="any" min="0" placeholder="Unit price"><output aria-live="polite" id="cpuSum">—</output></div>
-<div class="line"><strong>Total of the three items</strong><output id="costTotal" aria-live="polite">Awaiting input</output></div>
-<p class="small">The usage baseline in the table is not the same as a single node's bill. Taking 28.05 TB added per month as an example, with uniform writes, an initially empty disk and full retention, the average added usage in the first month is about 14.03 TB. Inputs are calculated locally and are not uploaded or saved.</p></details>
-        </div>
-      </section>
-
-      <div class="tool-divider" id="demos"><p class="rm-kicker">Explainers</p><h2>Interactive explainers</h2><p class="sub">How finality votes, transaction digests, Frame migration and verifier contracts behave, step by step.</p></div>
-      <section class="panel tool" id="finality-votes" aria-labelledby="finality-votes-h">
-        <div class="sec-head"><div>
-          <p class="rm-kicker">Tool 6 · Quorum slider</p>
-          <h2 id="finality-votes-h">Finality vote threshold (21-member committee)</h2>
-          <p class="sub">How many valid votes a fast-finality certificate needs from BSC's 21-member committee.</p>
-        </div><a class="tool-top" href="#tool-index">All tools ↑</a></div>
-        <div class="tool-context">
-<p>BSC elects 45 active validators each day based on stake. Each epoch, 18 and 3 validators are selected from two groups respectively to form a 21-member committee. Committee members take turns in order. The block producer seals the block header with ECDSA, and other nodes check the producer's eligibility, the seal and the transaction execution results. Fermi targets a 450 ms block interval.</p>
-<p>Fast finality uses separate BLS keys. Validators sign a message containing a source block and a target block, and the block producer aggregates the valid votes for the same message into a certificate. Nodes confirm validity based on the voting power snapshot, block relationships and vote counts. Taking consecutive blocks as an example, block H+1 carries a certificate attesting to H, and H becomes justified. If H+2 carries a consecutive certificate from H to H+1, H becomes finalized. The local vote pool can report finality early when the conditions are met.</p>
-        </div>
-        <div class="tool-body">
-<figure class="viz dark"><div class="line"><h4>Finality vote threshold of the 21-member committee</h4><span class="cap">Fig. 04</span></div><div class="cols votes"><div id="committee" aria-hidden="true"></div><div><div><output id="voted">14</output><span class="muted"> / 21 votes</span></div><label for="votes" class="small">Number of valid votes from different members received in the same round</label><input id="votes" type="range" min="0" max="21" value="14" step="1"><div id="voteNotice" class="voteinfo" aria-live="polite"></div></div></div><figcaption>The quorum is ⌈2N / 3⌉, so 21 members need 14 votes. The figure assumes identical vote contents, unique members and successful signature verification. Reaching the vote count threshold is only a necessary condition for a certificate to be valid; full finality also depends on block relationships.</figcaption></figure>
-        </div>
-      </section>
-
-      <section class="panel tool" id="digest-checks" aria-labelledby="digest-checks-h">
-        <div class="sec-head"><div>
-          <p class="rm-kicker">Tool 7 · Interactive demo</p>
-          <h2 id="digest-checks-h">Transaction digest and account identity checks</h2>
-          <p class="sub">What happens to authorization when the amount changes after signing or the wrong key signs.</p>
-        </div><a class="tool-top" href="#tool-index">All tools ↑</a></div>
-        <div class="tool-context">
-<p>An ordinary ECDSA transaction can recover the public key from the digest and signature, and then derive the sender address. The PQ signatures compared in this document require the public key to be provided explicitly or looked up, and nodes use it to verify that the signature matches the message.</p>
-<p>The address of a native externally owned account (EOA) is taken from the last 20 bytes of the Keccak-256 hash of the public key. A smart wallet can write trusted keys, signature thresholds and recovery conditions into the account policy, so that updating keys no longer requires changing the receiving address.</p>
-        </div>
-        <div class="tool-body">
-<figure class="viz "><div class="line"><h4>Independent checks of the transaction digest and account identity</h4><span class="cap">Fig. 01</span></div><div class="choices" id="msgButtons"><button aria-pressed="true" data-v="0">Baseline transaction</button><button aria-pressed="false" data-v="1">Amount changed after signing</button><button aria-pressed="false" data-v="2">Signed by an unauthorized key</button></div><div style="margin-top:17px"><div class="flow"><div class=""><span>01  MESSAGE</span><b><span id="msg" style="font:inherit;color:inherit;margin:0">A → B · 1 BNB</span></b><small>Includes the chain ID and transaction sequence number</small></div><div class="sign"><span>02  SIGNATURE</span><b><b id="sig">A signs for 1 BNB</b></b><small>The signature is bound to the transaction digest</small></div><div class="hot"><span>03  VERIFY</span><b><b id="verify">Signature verified</b></b><small>Checks account A's authorization conditions</small></div></div></div><div class="verdict" id="proofNote" aria-live="polite">The digest matches the authorized party. Before execution, balance, fee and transaction sequence number checks must still pass.</div><figcaption>The intended paying account A is fixed, and the signed content and the signer are varied in turn. The figure only illustrates the authorization decision and does not perform actual signing.</figcaption></figure>
-        </div>
-      </section>
-
-      <section class="panel tool" id="frame-migration" aria-labelledby="frame-migration-h">
-        <div class="sec-head"><div>
-          <p class="rm-kicker">Tool 8 · Interactive demo</p>
-          <h2 id="frame-migration-h">Same-address migration with Frame transactions</h2>
-          <p class="sub">Step through PROOF, VERIFY and SENDER frames before, during and after moving an account to a post-quantum key.</p>
-        </div><a class="tool-top" href="#tool-index">All tools ↑</a></div>
-        <div class="tool-context">
-<p><b>An ordinary Frame payment does not automatically rewrite account code.</b> After choosing the same-address migration in the figure below and submitting it successfully, A's original code becomes a 23-byte delegation marker, while the wallet implementation remains at W. The address, balance, tokens and on-chain positions continue to belong to A. Applications that check code length, rely on old signatures or restrict contract calls must be revalidated.</p>
-<p>A Frame transaction consists of ordered frames. PROOF verifies that a signature is valid for a message, VERIFY has the account check the signer, the scope of the operation and the payment conditions, and SENDER executes the approved actions. This lets wallets gradually support new signatures, multisig, spending limits and recovery policies. The same transaction can also combine several executions or designate a separate fee payer. The exact capabilities depend on the wallet implementation.</p>
-        </div>
-        <div class="tool-body">
-<figure class="viz "><div class="line"><h4>Signature and authorization flow before and after same-address migration</h4><span class="cap">Fig. 06</span></div><div class="choices" id="frameButtons"><button data-v="0" aria-pressed="false">① Ordinary transfer</button><button data-v="1" aria-pressed="true">② One-time handover</button><button data-v="2" aria-pressed="false">③ Payment with the new key</button></div><div id="frameShow" aria-live="polite"></div><figcaption>Based on examples 1a and 1c of the devnet version of EIP-8141, starting from address A, which has no code and is not yet delegated, with the user paying the fees. This figure shows the behavior of the Ethereum proposal.</figcaption></figure>
-        </div>
-      </section>
-
-      <section class="panel tool" id="verifier-paths" aria-labelledby="verifier-paths-h">
-        <div class="sec-head"><div>
-          <p class="rm-kicker">Tool 9 · Interactive demo</p>
-          <h2 id="verifier-paths-h">Three signature algorithms, one authorization flow</h2>
-          <p class="sub">How leanSPHINCS-36, ML-DSA-65 (0x71) and SLH-DSA-SHA2-128s (0x72) plug into the same wallet authorization flow.</p>
-        </div><a class="tool-top" href="#tool-index">All tools ↑</a></div>
-        <div class="tool-context">
-<p><b>The main track first completes two protocol upgrades.</b> BSC clients need to implement the contract verification environment for Frames and activate the stateless signature verification precompiles according to the chosen version of BEP-736. Wallet code cannot substitute for these two protocol supports. Once both are in place, it is enough to deploy ordinary verifier contracts against the standard interfaces and upgrade wallets and SDKs; no separate BEP linking the two is needed.</p>
-<p>The protocol verifier built into 8141 supports secp256k1 and leanSPHINCS. For BSC's ML-DSA-65 and SLH-DSA-SHA2-128s, the wallet points PROOF at a fixed verifier contract. The verifier assembles the input from the signature claim and calls the corresponding stateless precompile with STATICCALL. In VERIFY, the wallet then reads the current public key commitment from its own storage and checks the verifier, the claim, the transaction digest, the authorization content and the fees.</p>
-        </div>
-        <div class="tool-body">
-<figure class="viz "><div class="line"><h4>Three signature algorithms use the same account authorization flow</h4><span class="cap">Fig. 09</span></div><div class="choices" id="adapterButtons"><button data-v="0" aria-pressed="false">leanSPHINCS</button><button data-v="1" aria-pressed="true">ML-DSA-65</button><button data-v="2" aria-pressed="false">SLH-DSA</button></div><div id="adapter" aria-live="polite" style="margin-top:16px"></div><figcaption>8141 forbids setting an activated precompile directly as the PROOF target. The verifier contract runs in a pure execution environment and cannot read the registry. 0x71 and 0x72 come from the Hooke revision proposal; the interfaces enabled by the target fork are authoritative.</figcaption></figure>
-        </div>
-      </section>
+      <div class="tool-grid tool-grid-hub">
+          <a class="tool-card" href="gas-capacity/"><span class="rm-kicker">Tool 1 · Gas · block bytes · TPS</span><h3>Block Gas & Capacity Calculator</h3><p>Pick a signature algorithm and payment path, set the block gas limit, block byte budget and load, and see how many post-quantum payments fit per block and what limits them.</p><span class="lcard-go">Open tool →</span></a>
+          <a class="tool-card" href="tx-aggregation/"><span class="rm-kicker">Tool 2 · Proof size vs batch size</span><h3>TX Signature Aggregation Crossover</h3><p>Where a fixed-size aggregated proof starts saving bytes against per-transaction post-quantum signatures.</p><span class="lcard-go">Open tool →</span></a>
+          <a class="tool-card" href="vote-aggregation/"><span class="rm-kicker">Tool 3 · Proof size vs votes</span><h3>Validator Vote Aggregation Crossover</h3><p>The same crossover for finality votes, from 1 to 21 validators.</p><span class="lcard-go">Open tool →</span></a>
+      </div>
     </div>
   </main>
 

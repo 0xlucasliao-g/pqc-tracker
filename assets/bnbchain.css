@@ -187,3 +187,10 @@ select,input[type=search]{border-radius:8px;border-color:var(--line);background:
   table.stack tr{border-radius:12px}
 }
 @media (max-width:480px){.sitetabs .tab-long{display:none}.sitetabs{gap:2px}.sitetabs a{padding:7px 12px}}
+
+/* Official BNB Chain logo (mark + "BNB CHAIN" wordmark), the exact SVG from the bnbchain.org navbar: 136x24 on desktop, 91x16 below 768px */
+.brand{gap:12px}
+.brand .brand-logo{display:block;width:136px;height:24px;flex:none}
+.brand .brand-sep{color:#5C5F6A;font-weight:400;font-size:18px}
+.brand .brand-name{color:#FFFFFF;font-size:16px;font-weight:600;letter-spacing:.01em}
+@media (max-width:767px){.brand{gap:8px}.brand .brand-logo{width:91px;height:16px}.brand .brand-name{font-size:14px}.brand .brand-sep{font-size:15px}}
