@@ -1,6 +1,7 @@
-/* Tools section: interactive calculators and simulators ported verbatim from the
-   "BSC and NewL1 Post-Quantum Technical Roadmap" (English translation). Formulas, presets, parameters, units
-   and notes are unchanged; only the page chrome (reading rail, menu, BEP map filters) was left out. */
+/* Tools section: the three calculators ported verbatim from the
+   "BSC and NewL1 Post-Quantum Technical Roadmap" (English translation): block gas and capacity,
+   TX signature aggregation crossover and validator vote aggregation crossover, each on its own page.
+   Formulas, presets, parameters, units and notes are unchanged. Each tool starts only if its elements are on the page. */
 (function () {
 "use strict";
 const $=id=>document.getElementById(id),q=s=>Array.from(document.querySelectorAll(s)),fmt=x=>x.toLocaleString("en-US",{maximumFractionDigits:1});
@@ -10,33 +11,7 @@ function group(id,update){
   buttons.forEach(b=>b.addEventListener("click",()=>select(b)));
   select(buttons.find(b=>b.getAttribute("aria-pressed")==="true"));
 }
-group("msgButtons",v=>{
- const [msg,sig,valid,why]=[
- ["A → B · 1 BNB","A signs the original digest","Authorized party matches","The digest matches the authorized party. Before execution, balance, fee and transaction sequence number checks must still pass."],
- ["A → B · 10 BNB","Original transaction signature kept","A's authorization fails","Changing the amount changes the transaction digest. Checked against the new digest, the original signature cannot prove that account A authorized this payment."],
- ["A → B · 1 BNB","C signs the original digest","Signer is C","The signature can be verified with C's public key. An ordinary ECDSA transaction would recover C as the sender. If the Frame designates A as the payer, A's authorization policy must still be satisfied."]
- ][Number(v)];
- $('msg').textContent=msg;$('sig').textContent=sig;$('verify').textContent=valid;$('proofNote').textContent=why;$('proofNote').classList.toggle('no',v!=='0');
-});
-function vote(){
- let n=+$('votes').value;$('voted').textContent=n;
- $('committee').innerHTML=Array.from({length:21},(_,i)=>'<span class="dot '+(i<n?'ok':'')+'">'+(i<n?'✓':i+1)+'</span>').join('');
- $('voteNotice').textContent=n<14?'Quorum not reached; still short by '+(14-n)+' votes.':'The vote threshold has been reached. The certificate must still pass checks of the member snapshot, source block and target block.';
-}
-$('votes').addEventListener('input',vote);vote();
-const oldProof=['PROOF','Verifies the old ECDSA key\'s signature over the whole transaction.'],newProof=['PROOF','Verifies the signature of the holder of the new leanSPHINCS key.'];
-group("frameButtons",v=>{
- const [steps,out]=[
- [[oldProof,['VERIFY','The default rules for A, which has no code, check the old key and approve execution and payment.'],['SENDER','Pays B as A.']],'The default EOA still requires an ECDSA claim. Replacing the signature verifier alone cannot change the account\'s authorization rules.'],
- [[oldProof,newProof,['VERIFY','Approves this handover and its fees under A\'s original permissions.'],['SENDER','A changes the delegation to be controlled by wallet code.'],['SENDER','A runs the new wallet, checks the new key\'s claim and stores the public key hash.']],'Writing the delegation and initializing the wallet must both succeed. If initialization reverts, the delegation is reverted as well.'],
- [[newProof,['VERIFY','The wallet code checks A\'s registered new key, the message and the fees.'],['SENDER','Pays B from the original address A, without the old key signing again.']],'After the handover is complete, the old key must not independently send transactions, reset the delegation or regain permissions through the wallet.']
- ][+v];
- $('frameShow').innerHTML='<ol class="frameSteps">'+steps.map(([k,s],i)=>'<li class="'+(k==='VERIFY'?'check':k==='SENDER'?'exec':'')+(v==='1'&&i>2?' batch':'')+'"><code>'+k+'</code><span>'+s+'</span></li>').join('')+'</ol><div class="verdict">'+out+'</div>';
-});
-group("adapterButtons",v=>{
- const [name,addr]=[['leanSPHINCS-36','Protocol built-in verifier'],['ML-DSA-65','Verifier contract → 0x71'],['SLH-DSA-SHA2-128s','Verifier contract → 0x72']][+v];
- $('adapter').innerHTML='<div class="flow"><div class="sign"><span>PROOF</span><b>'+addr+'</b><small>'+name+' verifies the signature over the transaction digest</small></div><div class="hot"><span>VERIFY</span><b>Wallet approves payment</b><small>Checks the authorized key, verifier and transaction content</small></div><div><span>SENDER</span><b>A pays B</b><small>Uses A\'s balance and identity</small></div></div><div class="verdict">'+(v==='0'?'The protocol verifier is only for direct calls from PROOF.':'The verifier contract handles format conversion and reverts on errors. The wallet handles registration and authorization.')+'</div>';
-});
+if ($('mixture')) {
 // Activated wallet and dedicated transfer fixtures. Numbers include the RLP block wrapper.
 const profiles=[[5450,357728,5261,20000],[5871,384672,5682,21300],[8077,525856,7888,42000],[5359,124384,5261,9000],[7984,187416,7888,30000]];
 function simulate(){
@@ -72,6 +47,7 @@ $('mixture').addEventListener('change',simulate);
 $('reset').onclick=()=>{HTMLFormElement.prototype.reset.call($('mixture'));preset();simulate()};
 $('fullpq').onclick=()=>{$('background').value=0;simulate()};
 $('stress').onclick=()=>{HTMLFormElement.prototype.reset.call($('mixture'));$('suite').value='0';$('blockGas').value=80;$('background').value=3000;$('pqDemand').value=300;preset();$('useW').checked=$('useG').checked=$('useU').checked=true;$('quota').value=512;$('useW').closest('details').open=true;simulate()};simulate();
+}
 // The proof baselines refer to individual builds, not to a common proof format.
 const signatures=[["leanSPHINCS-36",5646,"#007b6d"],["ML-DSA-65",3309,"#3657b3"],["SLH-DSA-SHA2-128s",7856,"#aa4933"],["leanXMSS-40",2264,"#8156a6"],["ML-DSA-44",2420,"#5f6177"]];
 function proofComparison(prefix,baselineKey,baselineBytes,batch,unit) {
@@ -107,38 +83,6 @@ function proofComparison(prefix,baselineKey,baselineBytes,batch,unit) {
  group(prefix+'Algo',v=>{selected=+v;reset()});
  field.addEventListener('input',render);$(prefix+'Clear').onclick=reset;
 }
-proofComparison('tx',0,174144,23,' transactions');
-proofComparison('vote',4,299231,21,' votes');
-function updateShare(){
-  const slider=$('shareCount'), count=slider.valueAsNumber, proportion=count/Number(slider.max)*100;
-  const percent=count===0||count===Number(slider.max)?String(proportion):proportion.toFixed(2);
-  $('shareCaption').textContent=fmt(count)+' tx · '+percent+'%';
-  $('shareLabel').textContent='Estimate · '+fmt(count)+' transactions';
-  $('shareBar').style.width=proportion+'%';
-  $('shareBytes').textContent=fmt(count*signatures[0][1])+' B';
-  slider.setAttribute('aria-valuetext',$('shareCaption').textContent+', '+$('shareBytes').textContent);
-}
-$('shareCount').addEventListener('input',updateShare);
-q('#shareDemo [data-count]').forEach(button=>button.addEventListener('click',()=>{
-  $('shareCount').value=button.dataset.count;
-  updateShare();
-}));
-updateShare();
-function quoteResources(){
- let valid=0,total=0;
- const fmtPrice=x=>x.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
- for(const k of ['traffic','disk','cpu']){
-   const q=$(k+'Qty').valueAsNumber,r=$(k+'Rate').valueAsNumber;
-   let value=q*r;
-   if(q>=0&&r>=0&&Number.isFinite(value)){ $(k+'Sum').textContent=fmtPrice(value);total+=value;valid++ }
-   else $(k+'Sum').textContent='—';
- }
- $('costTotal').textContent=valid===3?fmtPrice(total):'Awaiting input';
-}
-$('pricePanel').addEventListener('input',quoteResources);quoteResources();
-
-  // In-page nav highlight for the Tools page.
-  var links = q("#nav a"), secs = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
-  function spy() { var cur = 0; secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < 140) cur = i; }); links.forEach(function (a, i) { a.classList.toggle("active", i === cur); }); }
-  addEventListener("scroll", spy, { passive: true }); spy();
+if ($('txProof')) proofComparison('tx',0,174144,23,' transactions');
+if ($('voteProof')) proofComparison('vote',4,299231,21,' votes');
 })();

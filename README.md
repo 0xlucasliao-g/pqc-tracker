@@ -6,7 +6,7 @@ A static site, published at `pqc.bnbchain.org`, that tracks BNB Chain's post-qua
 
 - **Web3** (`/web3/`): major blockchains, mapped across a transaction's life (key generation, signing, hashing, P2P, mempool, block production, consensus, finality, state commitments, bridges). For each step it shows whether Shor's algorithm breaks the primitive or Grover's weakens it, what has been proposed, and whether anything is confirmed on mainnet.
 - **Web2** (`/web2/`): major technology companies, mapped across the web2 cryptographic lifecycle (key exchange, certificates, code signing, data at rest, KMS/HSM, VPN, end-to-end encryption, hardware roots of trust), with a live TLS probe and a standards and deadlines timeline.
-- **Tools** (`/tools/`): interactive calculators and simulators ported from the *BSC and NewL1 Post-Quantum Technical Roadmap*: the block gas and capacity calculator, signature and vote aggregation crossover charts, PQ signature bytes per batch, a node cost estimator, and four explainers (finality votes, digest checks, Frame migration, verifier paths).
+- **Tools** (`/tools/`): a hub page linking three calculators ported from the *BSC and NewL1 Post-Quantum Technical Roadmap*, each on its own page: the block gas and capacity calculator (`/tools/gas-capacity/`), the TX signature aggregation crossover (`/tools/tx-aggregation/`) and the validator vote aggregation crossover (`/tools/vote-aggregation/`).
 
 Each section has its own "Latest Update" banner, drill-down views, search and filters, and a changelog. The roadmap page (`/`) also links to both trackers with their headline statistics.
 
@@ -18,12 +18,15 @@ Claims backed only by secondary reports (news, trackers, social posts known only
 index.html                 BNBChain Roadmap (landing page)
 web3/index.html            Web3 tracker
 web2/index.html            Web2 tracker
-tools/index.html           Tools (calculators and simulators)
+tools/index.html           Tools hub (links to the three calculators)
+tools/gas-capacity/        Block gas and capacity calculator
+tools/tx-aggregation/      TX signature aggregation crossover
+tools/vote-aggregation/    Validator vote aggregation crossover
 assets/                    shared design system and scripts
   styles.css               base styles, header tabs, Unconfirmed marker, status colour ramp
   bnbchain.css             bnbchain.org theme (colours, Space Grotesk, header, buttons, cards), loaded last on every page
   roadmap.css, roadmap.js  BNBChain Roadmap page: badges, countdown, phase bars, live GitHub PR states
-  tools.css, tools.js      Tools page (formulas and presets unchanged from the roadmap document)
+  tools.css, tools.js      Tools hub and calculator pages (formulas and presets unchanged from the roadmap document)
   web2.css                 Web2-only additions
   landing.css              landing page only
   common.js                shared helpers: theme toggle (persisted), Latest Update banner, Unconfirmed marker
