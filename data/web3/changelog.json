@@ -1,6 +1,27 @@
 {
   "entries": [
     {
+      "date": "2026-12-18",
+      "chain": "zcash",
+      "type": "status-change",
+      "summary": "Zcash transparent key generation and addresses move from Proposed to Confirmed solution: NU8 activated on Mainnet at block 3,685,000 on 17 Dec 2026 03:33:10 UTC (11:33:10 SGT) under ZIP 280 and Zebra 8.0.0, deploying ZIP 273 (Post-Quantum Transparent Protocol, UA receiver 0x04), ZIP 274 (Bonsai hash-based signatures) and ZIP 333 (PQ transparent key derivation) at protocol level and closing Sapling to new funds. Combined transparent/shielded signing stays Proposed because shielded spend-auth (RedJubjub / RedPallas) remains in research. zips PR #1589 (opened 17 Dec 2026 UTC) is open to mark the NU8 ZIPs Final/Active.",
+      "url": "https://zips.z.cash/zip-0280"
+    },
+    {
+      "date": "2026-12-18",
+      "chain": "bnb",
+      "type": "implementation",
+      "summary": "BEP-736 Hooke update (BEPs PR #743, merged 17 Dec 2026 05:41 UTC; header still Status: Draft) and its BSC client implementation (bnb-chain/bsc PR #3927, merged 17 Dec 2026 07:11 UTC) both landed: CIRCL-backed verification precompiles for ML-DSA-65 at 0x71 (9,000 gas) and SLH-DSA-SHA2-128s at 0x72 (30,000 gas), reconciling the earlier address mismatch. Hooke is scheduled on BSC Chapel testnet for 21 Dec 2026 06:30 UTC (14:30 SGT), with no mainnet activation time yet; status stays Proposed.",
+      "url": "https://github.com/bnb-chain/bsc/pull/3927"
+    },
+    {
+      "date": "2026-12-18",
+      "chain": "solana",
+      "type": "proposal",
+      "summary": "SIMD-0759 Typed Transaction Signers (header status: Idea) merged into the SIMDs repository on 17 Dec 2026 16:24 UTC (PR #759): specifies a v2 transaction format with typed signers starting with ML-DSA-44 so PQ accounts no longer depend on an Ed25519 fee payer. Status stays Proposed.",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0759-typed-transaction-signers.md"
+    },
+    {
       "date": "2026-12-17",
       "chain": "tempo",
       "type": "status-change",
