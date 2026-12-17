@@ -1,27 +1,34 @@
 # Post-Quantum Readiness Tracker
 
-A vendor-neutral, static site that tracks how the technology stack is preparing for quantum computers, in two sections that share one design and one repository:
+A static site, published at `pqc.bnbchain.org`, that tracks BNB Chain's post-quantum roadmap and how the wider technology stack is preparing for quantum computers. It has four sections that share one design (the bnbchain.org theme) and one repository:
+
+- **BNBChain Roadmap** (`/`): the BEP-713 phases for BSC with the live status of each phase and item (the Hooke hard fork and BEP-736 first), each linked to its BEP, pull request, GitHub release or docs page. A countdown follows the next milestone, and key pull requests show their live GitHub state.
 
 - **Web3** (`/web3/`): major blockchains, mapped across a transaction's life (key generation, signing, hashing, P2P, mempool, block production, consensus, finality, state commitments, bridges). For each step it shows whether Shor's algorithm breaks the primitive or Grover's weakens it, what has been proposed, and whether anything is confirmed on mainnet.
 - **Web2** (`/web2/`): major technology companies, mapped across the web2 cryptographic lifecycle (key exchange, certificates, code signing, data at rest, KMS/HSM, VPN, end-to-end encryption, hardware roots of trust), with a live TLS probe and a standards and deadlines timeline.
+- **Tools** (`/tools/`): interactive calculators and simulators ported from the *BSC and NewL1 Post-Quantum Technical Roadmap*: the block gas and capacity calculator, signature and vote aggregation crossover charts, PQ signature bytes per batch, a node cost estimator, and four explainers (finality votes, digest checks, Frame migration, verifier paths).
 
-Each section has its own "Latest Update" banner, drill-down views, search and filters, and a changelog. The landing page (`/`) shows headline statistics for both and the date of each latest update.
+Each section has its own "Latest Update" banner, drill-down views, search and filters, and a changelog. The roadmap page (`/`) also links to both trackers with their headline statistics.
 
 Claims backed only by secondary reports (news, trackers, social posts known only through a news article) carry a visible **Unconfirmed** marker. Every row links its sources and a `last_checked` date.
 
 ## Structure
 
 ```text
-index.html                 landing page (stats and latest updates for both sections)
+index.html                 BNBChain Roadmap (landing page)
 web3/index.html            Web3 tracker
 web2/index.html            Web2 tracker
+tools/index.html           Tools (calculators and simulators)
 assets/                    shared design system and scripts
-  styles.css               base styles, header tabs, Unconfirmed marker
+  styles.css               base styles, header tabs, Unconfirmed marker, status colour ramp
+  bnbchain.css             bnbchain.org theme (colours, Space Grotesk, header, buttons, cards), loaded last on every page
+  roadmap.css, roadmap.js  BNBChain Roadmap page: badges, countdown, phase bars, live GitHub PR states
+  tools.css, tools.js      Tools page (formulas and presets unchanged from the roadmap document)
   web2.css                 Web2-only additions
   landing.css              landing page only
   common.js                shared helpers: theme toggle (persisted), Latest Update banner, Unconfirmed marker
   web3.js, web2.js         the two apps
-  landing.js               landing page stats
+  landing.js               headline stats for the Web3/Web2 cards on the roadmap page
 data/
   web3/                    pqc-status.json, changelog.json, latest-update.json, snapshots/
   web2/                    pqc-web2.json, changelog.json, latest-update.json, tls-probes.json
@@ -34,7 +41,11 @@ UPDATE_GUIDE.md            how to update both sections, banner rules, accuracy c
 .nojekyll                  makes GitHub Pages serve the files as-is
 ```
 
-The site is plain HTML, CSS and JavaScript with no build step and no trackers. The only external request is Google Fonts (Inter, JetBrains Mono), with a system-font fallback. All paths are relative, so it works from any base path, including `https://bnb-chain.github.io/pqc-tracker/`.
+The site is plain HTML, CSS and JavaScript with no build step and no trackers. External requests: Google Fonts (Space Grotesk, JetBrains Mono, with a system-font fallback) and, on the roadmap page only, the public GitHub API for live pull-request states (the page keeps its static text if that fails). All paths are relative, so it works from any base path, including `https://bnb-chain.github.io/pqc-tracker/`.
+
+## Updating the BNBChain Roadmap page
+
+The roadmap page is static HTML in `index.html`; it does not read `data/web3/`. When a milestone moves (for example when the Hooke mainnet time is announced, a BEP is merged or a client is released), edit the matching item, its badge class (`s-merged`, `s-live`, `s-testnet`, `s-demo`, `s-draft`, `s-research`, `s-none`) and the "Statuses checked" date, and check that every new link returns 200. The testnet countdown switches Phase 0 to "Live on testnet" automatically after the activation timestamp in `assets/roadmap.js`.
 
 ## Run locally
 

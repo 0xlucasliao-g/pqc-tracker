@@ -1,0 +1,189 @@
+/* BNB Chain theme for the Post-Quantum Readiness Tracker (pqc.bnbchain.org).
+   Modelled on the live https://www.bnbchain.org/en (inspected 17 Dec 2026 with headless Chrome, plus the
+   Chakra design tokens shipped in its HTML, the same values as @bnb-chain/space foundations/colors):
+   - Font: Space Grotesk (body and headings), 700 for headings, 500 for nav and buttons.
+   - Dark (the site's default look): page #181A1E (background-1), header #14151A with a 1px #1E2026 rule,
+     cards #1E2026 (layer-3) on #373943 borders (border-3), text #FFFFFF / #C4C5CB / #8C8F9B.
+   - Light: page #FFFFFF, surfaces #F7F7F8 / #F1F2F3, borders #E1E2E5, text #181A1E / #5C5F6A,
+     link text #665800 (support-brand-1, AA on white). The header stays dark, as on bnbchain.org.
+   - Brand: yellow #FFE900 (button-brand / text-brand) with #EBD600 hover and #181A1E text on it;
+     logo yellow #F0B90B. Buttons 8px radius; secondary buttons #F7F7F8 with dark text; cards 16px radius.
+   - Hero: centred, large bold headline with a yellow highlighted phrase, over a dark square-grid pattern.
+   The status colour ramp (red -> orange -> yellow -> lime -> green, from PR #3) is defined in styles.css
+   and deliberately not touched here, so statuses stay distinguishable. */
+
+:root{
+  --font:"Space Grotesk",-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --bnb-yellow:#FFE900;--bnb-yellow-hover:#EBD600;--bnb-logo:#F0B90B;
+  --hdr-bg:#14151A;--hdr-line:#1E2026;--hdr-ink:#FFFFFF;--hdr-muted:#C4C5CB;
+}
+html[data-theme="dark"]{
+  --bg:#181A1E;--bg2:#181A1E;--panel:#1E2026;--panel-solid:#1E2026;--panel2:#14151A;
+  --ink:#FFFFFF;--muted:#C4C5CB;--faint:#8C8F9B;--line:#373943;--line2:#373943;--row-line:#2B2D35;--hairline:#1E2026;
+  --thead:#14151A;--thead-ink:#FFFFFF;
+  --link:#FFE900;--accent:#FFE900;--accent2:#F0B90B;--brand-text:#FFE900;
+  --brand-btn:#FFE900;--brand-btn-hover:#EBD600;--on-brand:#181A1E;
+  --btn2:#F7F7F8;--btn2-hover:#E1E2E5;--on-btn2:#181A1E;
+  --glow:none;--shadow:0 12px 40px -16px rgba(0,0,0,.7);--card-shadow:none;
+  --grid:rgba(196,197,203,.05);--hero-a:rgba(255,233,0,.07);--hero-b:rgba(240,185,11,.04);
+  --shor:#FF7A84;--grover:#FFA260;--ok:#18DC7E;
+  --warn:#FFA260;--unconf:#C4C5CB;
+  --r:16px;--r-sm:8px;
+  --disclaimer-bg:#2A2600;--disclaimer-line:#FFE900;--disclaimer-ink:#FFFAC2;
+  --tint:rgba(255,233,0,.10);--tint-line:rgba(255,233,0,.32);
+}
+html[data-theme="light"]{
+  --bg:#FFFFFF;--bg2:#FFFFFF;--panel:#FFFFFF;--panel-solid:#FFFFFF;--panel2:#F7F7F8;
+  --ink:#181A1E;--muted:#5C5F6A;--faint:#8C8F9B;--line:#E1E2E5;--line2:#E1E2E5;--row-line:#F1F2F3;--hairline:#E1E2E5;
+  --thead:#F7F7F8;--thead-ink:#181A1E;
+  --link:#665800;--accent:#665800;--accent2:#948700;--brand-text:#181A1E;
+  --brand-btn:#FFE900;--brand-btn-hover:#EBD600;--on-brand:#181A1E;
+  --btn2:#181A1E;--btn2-hover:#373943;--on-btn2:#FFFFFF;
+  --glow:none;--shadow:0 10px 30px -16px rgba(24,26,30,.25);--card-shadow:0 1px 2px rgba(24,26,30,.04);
+  --grid:rgba(24,26,30,.045);--hero-a:rgba(255,233,0,.16);--hero-b:rgba(240,185,11,.08);
+  --shor:#A91E27;--grover:#933D00;--ok:#0E8149;
+  --warn:#933D00;--unconf:#5C5F6A;
+  --r:16px;--r-sm:8px;
+  --disclaimer-bg:#FFFAC2;--disclaimer-line:#EBD600;--disclaimer-ink:#181A1E;
+  --tint:#FFFAC2;--tint-line:#EBD600;
+}
+
+/* base type: Space Grotesk, like bnbchain.org */
+body{font-family:var(--font);font-size:15px;line-height:1.55;background:var(--bg);color:var(--ink)}
+code,.mono,.badge,.sym,.tag,.latest-kicker,.latest-date,.changelog .date,.lcard-kicker,.meter .cap{font-family:var(--font)}
+code{font-family:var(--mono)}
+a{text-decoration:none;font-weight:500}
+a:hover{text-decoration:underline;text-decoration-color:currentColor}
+.wrap{max-width:1240px;padding:0 24px}
+
+/* background: flat dark page with bnbchain.org's faint square grid and a soft yellow glow at the top */
+.bg-grid{display:block;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 25%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 25%,transparent 75%)}
+.bg-glow{background:radial-gradient(700px 360px at 50% -8%,var(--hero-a),transparent 70%),radial-gradient(500px 300px at 85% 0%,var(--hero-b),transparent 70%),var(--bg)}
+
+/* header: always dark like bnbchain.org (#14151A with a #1E2026 rule) */
+.topbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--hdr-bg);border-bottom:1px solid var(--hdr-line);color:var(--hdr-ink)}
+.topbar.scrolled{box-shadow:0 6px 24px -12px rgba(0,0,0,.6)}
+.topbar-inner{height:64px;gap:28px}
+.brand{color:var(--hdr-ink);font-size:16px;font-weight:700;letter-spacing:.02em;gap:10px}
+.brand:hover{text-decoration:none}
+.brand svg{color:var(--bnb-logo)}
+.brand .brand-bnb{color:var(--bnb-logo);text-transform:uppercase;letter-spacing:.06em}
+.brand .brand-sep{color:#5C5F6A;font-weight:400}
+.sitetabs{gap:4px;padding:0;border:0;background:none;border-radius:0}
+.sitetabs a{color:var(--hdr-muted);font-size:14px;font-weight:500;padding:8px 12px;border-radius:8px}
+.sitetabs a:hover{color:var(--hdr-ink);background:#1E2026;text-decoration:none}
+.sitetabs a[aria-current=page]{color:var(--bnb-yellow);background:rgba(255,233,0,.08)}
+.theme-toggle{width:36px;height:36px;background:#1E2026;border:1px solid #373943;border-radius:8px;color:var(--hdr-ink)}
+.theme-toggle:hover{border-color:var(--bnb-yellow);transform:none}
+.subnav{background:var(--hdr-bg);border-top:1px solid var(--hdr-line);border-bottom:0}
+.subnav .nav{gap:24px;padding:0;height:46px;align-items:center}
+.nav a{color:var(--hdr-muted);font-size:14px;font-weight:500;padding:6px 0;border-radius:0}
+.nav a:hover{color:var(--hdr-ink);background:none;text-decoration:none}
+.nav a.active{color:var(--bnb-yellow);background:none;box-shadow:inset 0 -2px 0 var(--bnb-yellow)}
+
+/* AI-generated content disclaimer: directly under the header on every page */
+.ai-disclaimer{background:var(--disclaimer-bg);border-bottom:1px solid var(--disclaimer-line);border-top:3px solid var(--disclaimer-line);color:var(--disclaimer-ink)}
+.ai-disclaimer .wrap{display:flex;gap:12px;align-items:flex-start;padding-top:12px;padding-bottom:12px}
+.ai-disclaimer .ai-disclaimer-icon{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--bnb-yellow);color:#181A1E;margin-top:1px}
+.ai-disclaimer p{margin:0;font-size:14px;line-height:1.5}
+.ai-disclaimer strong{font-weight:700}
+.ai-disclaimer .ai-disclaimer-title{font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-right:6px}
+
+/* hero: big bold headline with a yellow highlighted phrase */
+.hero{padding:48px 0 20px}
+h1{font-size:44px;line-height:1.12;letter-spacing:-.01em;font-weight:700}
+.landing-hero h1{font-size:52px;line-height:1.08;letter-spacing:-.01em}
+.grad{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--brand-text);-webkit-text-fill-color:currentColor}
+html[data-theme="light"] .grad{background:linear-gradient(transparent 62%,var(--bnb-yellow) 62%,var(--bnb-yellow) 92%,transparent 92%);-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);-webkit-text-fill-color:currentColor}
+.thesis{font-size:16px;font-weight:400;color:var(--muted);margin:12px 0 24px}
+.landing-hero .wrap{text-align:center;display:flex;flex-direction:column;align-items:center}
+.landing-hero .thesis{max-width:72ch}
+.landing-hero .hero-actions{justify-content:center}
+.badges{margin-bottom:14px}
+.badge{font-size:12px;font-weight:500;border-radius:999px;background:var(--panel-solid);border-color:var(--line);padding:4px 12px}
+
+/* buttons: bnbchain.org yellow primary (8px radius, dark text), light secondary */
+.btn{border-radius:8px;font-size:14px;font-weight:600;padding:10px 18px;background:var(--btn2);border:1px solid var(--btn2);color:var(--on-btn2);box-shadow:none}
+.btn:hover{transform:none;background:var(--btn2-hover);border-color:var(--btn2-hover);color:var(--on-btn2);text-decoration:none}
+.btn.primary{background:var(--brand-btn);border-color:var(--brand-btn);color:var(--on-brand);font-weight:700;box-shadow:none}
+.btn.primary:hover{background:var(--brand-btn-hover);border-color:var(--brand-btn-hover);color:var(--on-brand)}
+
+/* cards: flat surfaces, 1px borders, 16px radius, no glass */
+.glass,.stat,.ccard,section.panel,.latest,.hero-meter{background:var(--panel-solid);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--card-shadow);backdrop-filter:none;-webkit-backdrop-filter:none}
+section.panel{padding:0 0 22px;margin:24px 0;overflow:hidden}
+section.panel > .sec-head{padding:18px 20px;margin:0 0 18px;border-bottom:1px solid var(--line)}
+section.panel > :not(.sec-head){margin-left:20px;margin-right:20px}
+section.panel > .table-scroll{margin-left:0;margin-right:0}
+.sec-head{gap:12px}
+.sec-icon{width:34px;height:34px;border-radius:8px;color:var(--accent);background:var(--tint);border:1px solid var(--tint-line)}
+h2{font-size:20px;font-weight:700;letter-spacing:0}
+h3{letter-spacing:0;font-weight:700}
+.sub{font-size:14px;font-weight:400;color:var(--muted)}
+.stat{padding:16px 18px}
+.stat:hover{transform:none;border-color:var(--line);box-shadow:var(--card-shadow)}
+.stat::before{display:none}
+.stat .num{font-size:24px;font-weight:700;letter-spacing:0}
+.stat .lbl{font-size:12px;font-weight:500;color:var(--muted)}
+.stats{gap:0;border:1px solid var(--line);border-radius:var(--r);background:var(--panel-solid);box-shadow:var(--card-shadow);overflow:hidden}
+.stats .stat{border:0;border-right:1px solid var(--line);border-radius:0;box-shadow:none}
+.stats .stat:last-child{border-right:0}
+.ccard:hover{transform:none;border-color:var(--accent);box-shadow:var(--card-shadow)}
+.ccard .go{color:var(--link)}
+.context div,.timeline li,.chain-head .box,.duo-card,.filters{border-radius:12px;background:var(--panel2)}
+.context div{border-left-color:var(--accent)}
+
+/* landing cards (kept for compatibility) */
+.lcard,.llatest{border-radius:var(--r);background:var(--panel-solid);box-shadow:var(--card-shadow)}
+.lcard{border-top:1px solid var(--line)}
+.lcard:hover{transform:none;border-color:var(--accent);box-shadow:var(--card-shadow)}
+.lcard-kicker{font-size:12px;letter-spacing:.08em;color:var(--accent)}
+.llatest{border-left:1px solid var(--line)}
+.lstats div{border-radius:8px;background:var(--panel2)}
+.lstats dd{font-weight:700}
+.latest{border-left:1px solid var(--line)}
+
+/* tables: quiet heads and hairline row rules */
+.data th,.data td,.algo-table th,.algo-table td{border-bottom:1px solid var(--row-line);padding:12px 16px;font-size:14px}
+.data thead th,.algo-table th{background:var(--thead);color:var(--thead-ink);font-size:13px;font-weight:600;text-transform:none;letter-spacing:0}
+.data tbody tr:hover{background:var(--panel2)}
+.data .src a,.algo-table .src a{font-family:var(--font);font-size:13px;color:var(--link)}
+select,input[type=search]{border-radius:8px;border-color:var(--line);background:var(--panel2);color:var(--ink);font-family:var(--font)}
+.chain-tabs button,.seg-chips button{border-radius:8px;background:var(--panel2);font-family:var(--font)}
+.chain-tabs button[aria-selected=true],.seg-chips button[aria-pressed=true]{color:var(--on-brand);background:var(--brand-btn);border-color:var(--brand-btn)}
+.tip{border-radius:12px;background:var(--panel-solid)}
+.site-footer{border-top:1px solid var(--line);font-size:13px;background:var(--panel2)}
+.notice{border-radius:12px}
+
+/* heatmap: keep the status ramp; 6px corners */
+.heatmap{border-spacing:4px}
+.heatmap td,.heatmap td button{border-radius:6px}
+.heatmap thead th{font-size:12px;font-weight:600}
+.pill{border-radius:999px}
+
+/* Web3 latest-update banner sits just under the disclaimer */
+.latest-wrap{margin-top:16px}
+
+/* tablet: let the four section tabs scroll on their own row under the brand */
+@media (max-width:980px){
+  .topbar-inner{height:auto;flex-wrap:wrap;row-gap:0;padding-top:10px}
+  .brand{order:1}
+  .topbar-spacer{order:2}
+  .theme-toggle{order:3}
+  .sitetabs{order:4;flex:1 1 100%;overflow-x:auto;scrollbar-width:none;margin:6px -6px 6px;padding-bottom:2px}
+  .sitetabs::-webkit-scrollbar{display:none}
+}
+@media (max-width:720px){
+  .wrap{padding:0 14px}
+  .brand span{display:inline}
+  h1{font-size:30px}
+  .landing-hero h1{font-size:34px}
+  .sitetabs a{padding:7px 10px;font-size:13.5px}
+  .subnav .nav{gap:18px}
+  section.panel{padding:0 0 16px}
+  section.panel > .sec-head{padding:14px}
+  section.panel > :not(.sec-head){margin-left:14px;margin-right:14px}
+  .stats .stat{border-right:0;border-bottom:1px solid var(--line)}
+  .ai-disclaimer p{font-size:13px}
+  table.stack tr{border-radius:12px}
+}
+@media (max-width:480px){.sitetabs .tab-long{display:none}.sitetabs{gap:2px}.sitetabs a{padding:7px 12px}}
