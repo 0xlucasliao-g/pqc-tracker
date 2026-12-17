@@ -1,4 +1,4 @@
-/* Landing page: headline stats and the latest-update excerpts, read from the same JSON the sections use. */
+/* Landing page (BNBChain Roadmap): headline stats for the Web3/Web2 cards, and latest-update excerpts where present, read from the same JSON the sections use. */
 (function () {
   "use strict";
   var esc = PQC.esc;
@@ -47,17 +47,17 @@
     PQC.fetchJSON("data/web2/latest-update.json").catch(function () { return null; })
   ]).then(function (res) {
     var d3 = res[0], d2 = res[1], probes = res[2], l3 = res[3], l2 = res[4];
-    document.getElementById("stats-web3").innerHTML = web3Stats(d3);
-    document.getElementById("stats-web2").innerHTML = web2Stats(d2, probes);
+    function set(id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; }
+    set("stats-web3", web3Stats(d3));
+    set("stats-web2", web2Stats(d2, probes));
     var newest = [d3.meta.last_updated, d2.meta.last_updated].sort().pop();
-    document.getElementById("last-updated").innerHTML = "Data updated <strong>" + esc(newest) + "</strong>";
-    document.getElementById("landing-latest").innerHTML =
+    set("last-updated", "Data updated <strong>" + esc(newest) + "</strong>");
+    if (document.getElementById("landing-latest")) document.getElementById("landing-latest").innerHTML =
       latestCard("Web3: blockchains", l3, "web3/#latest-update", "") +
       latestCard("Web2: technology companies", l2, "web2/#latest-update", "llatest-2");
   }).catch(function (err) {
     var el = document.getElementById("load-error");
-    el.hidden = false;
-    el.textContent = "Could not load data (" + err.message + "). If you opened this file directly, serve the folder over HTTP (e.g. python3 -m http.server).";
-    document.getElementById("last-updated").textContent = "";
+    if (el) { el.hidden = false; el.textContent = "Could not load data (" + err.message + "). If you opened this file directly, serve the folder over HTTP (e.g. python3 -m http.server)."; }
+    var lu = document.getElementById("last-updated"); if (lu) lu.textContent = "";
   });
 })();

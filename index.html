@@ -3,17 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Post-Quantum Readiness Tracker: Web3 and Web2</title>
-  <meta name="description" content="Independent tracker of post-quantum cryptography readiness across major blockchains (Web3) and major technology companies (Web2), with sources for every claim.">
+  <title>BNB Chain Post-Quantum Roadmap | PQC Tracker</title>
+  <meta name="description" content="BNB Chain's post-quantum migration roadmap: live status of each BEP-713 phase, the Hooke hard fork (BEP-736) and every BEP, pull request, release and doc behind it.">
   <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#14151A">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='4' fill='%23F0B90B'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5' fill='none' stroke='%23F0B90B' stroke-width='1.6'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5' transform='rotate(60 16 16)' fill='none' stroke='%23F0B90B' stroke-width='1.6'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5' transform='rotate(120 16 16)' fill='none' stroke='%23F0B90B' stroke-width='1.6'/%3E%3C/svg%3E">
-  <script>try{var t=localStorage.getItem("pqc-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <script>try{var t=localStorage.getItem("pqc-theme");if(t!=="light"&&t!=="dark"){t="dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="assets/styles.css">
   <link rel="stylesheet" href="assets/landing.css">
-  <link rel="stylesheet" href="assets/bsctrace.css">
+  <link rel="stylesheet" href="assets/roadmap.css">
+  <link rel="stylesheet" href="assets/bnbchain.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -22,14 +24,15 @@
 
   <header class="topbar" id="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand" href="./" aria-label="Post-Quantum Readiness Tracker, home">
+      <a class="brand" href="./" aria-label="BNB Chain Post-Quantum Tracker, home">
         <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><circle cx="16" cy="16" r="3.4" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="16" cy="16" rx="13" ry="5"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(120 16 16)"/></g></svg>
-        <span>PQ Tracker</span>
+        <span class="brand-bnb">BNB Chain</span><span class="brand-sep">/</span><span>PQC Tracker</span>
       </a>
       <nav class="sitetabs" aria-label="Tracker sections">
-        <a href="./" aria-current="page">Home</a>
-        <a href="web3/">Web3</a>
-        <a href="web2/">Web2</a>
+        <a href="./" aria-current="page">BNBChain<span class="tab-long"> Roadmap</span></a>
+        <a href="web3/">Web3<span class="tab-long"> Tracker</span></a>
+        <a href="web2/">Web2<span class="tab-long"> Tracker</span></a>
+        <a href="tools/">Tools</a>
       </nav>
       <span class="topbar-spacer"></span>
       <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme" title="Toggle theme">
@@ -37,7 +40,17 @@
         <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
       </button>
     </div>
-      </header>
+    <div class="subnav"><div class="wrap"><nav class="nav" id="nav" aria-label="Sections on this page">
+        <a href="#overview">Overview</a>
+        <a href="#phase-0">Phase 0</a>
+        <a href="#phase-1">Phase 1</a>
+        <a href="#phase-2">Phase 2</a>
+        <a href="#phase-3">Phase 3</a>
+        <a href="#alongside">Alongside Hooke</a>
+        <a href="#documents">Documents</a>
+        <a href="#explore">Explore</a>
+      </nav></div></div>
+  </header>
 
   <aside class="ai-disclaimer" role="note" aria-label="Disclaimer">
     <div class="wrap">
@@ -46,70 +59,292 @@
     </div>
   </aside>
 
-
   <main id="main">
-    <section class="hero landing-hero">
+    <section class="hero landing-hero" id="overview">
       <div class="wrap">
-        <div class="badges"><span class="badge live"><i class="dot"></i><span id="last-updated">Loading…</span></span></div>
-        <h1>Post-Quantum <span class="grad">Readiness Tracker</span></h1>
-        <p class="thesis">Quantum computers running Shor's algorithm would break the public-key cryptography that secures both blockchains and the web. This tracker follows who is migrating to post-quantum algorithms, what has actually shipped, and what is still only a proposal, with a source behind every claim.</p>
+        <div class="badges"><span class="badge live"><i class="dot"></i><span>Statuses checked <strong>17 Dec 2026</strong></span></span><span class="badge" id="gh-live-badge" hidden></span></div>
+        <h1>BNB Chain <span class="grad">Post-Quantum Roadmap</span></h1>
+        <p class="thesis">BNB Smart Chain is migrating to post-quantum cryptography in four phases, set out in BEP-713. Phase 0 brings native post-quantum signature verification to BSC with the <strong>Hooke</strong> hard fork. This page tracks every phase, its live status, and the BEPs, pull requests, releases and docs behind it.</p>
         <div class="hero-actions">
-          <a class="btn primary" href="web3/">Web3 tracker
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <a class="btn primary" href="https://docs.bnbchain.org/announce/hooke-bsc/" target="_blank" rel="noopener">Hooke upgrade details
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <a class="btn" href="web2/">Web2 tracker</a>
+          <a class="btn" href="#phase-0">See the phases</a>
         </div>
       </div>
     </section>
 
     <div class="wrap">
-      <noscript><p class="notice">The headline numbers load from the JSON files in <a href="data/">data/</a> and need JavaScript.</p></noscript>
-      <div id="load-error" class="notice error" hidden></div>
+      <section class="rm-milestone" aria-labelledby="ms-h">
+        <div class="rm-ms-main">
+          <p class="rm-kicker">Next milestone</p>
+          <h2 id="ms-h">Hooke hard fork on BSC Chapel testnet</h2>
+          <p class="rm-ms-when"><strong>21 Dec 2026, 06:30 UTC</strong><span class="js-localtime"></span></p>
+          <p class="sub">Activates BEP-736 (ML-DSA-65 at <code>0x71</code>, SLH-DSA-SHA2-128s at <code>0x72</code>). Testnet nodes must run BSC Geth v1.8.3 or Reth-BSC v1.0.1.</p>
+        </div>
+        <div class="rm-countdown" id="countdown" aria-live="polite" data-ts="1797834600">
+          <div><b id="cd-d">–</b><span>days</span></div><div><b id="cd-h">–</b><span>hours</span></div><div><b id="cd-m">–</b><span>min</span></div><div><b id="cd-s">–</b><span>sec</span></div>
+        </div>
+        <ol class="rm-track" aria-label="Phase 0 milestones">
+          <li class="done"><b>3 Dec 2026</b><span>BEP-736 merged · roadmap blog</span></li>
+          <li class="done"><b>17 Dec 2026</b><span>Hooke spec update, client PRs merged, v1.8.3 / v1.0.1 pre-releases</span></li>
+          <li class="next js-ms-testnet"><b>21 Dec 2026</b><span>Hooke on Chapel testnet</span></li>
+          <li><b>Mid to late Jan 2027</b><span>Hooke on mainnet (target; exact time to be announced)</span></li>
+        </ol>
+      </section>
 
-      <section class="panel" aria-labelledby="sections-h">
-        <div class="sec-head"><div><h2 id="sections-h">Two trackers, one method</h2><p class="sub">Each section maps the cryptography in use to its post-quantum status. Open one to see the matrix, per-component detail, algorithms, changelog and sources.</p></div></div>
-        <div class="landing-cards">
-          <a class="lcard" href="web3/" id="card-web3" aria-labelledby="card-web3-h">
-            <span class="lcard-kicker">Web3</span>
-            <h3 id="card-web3-h">Blockchains</h3>
-            <p>Signatures, key derivation, consensus and bridges across the transaction lifecycle for every tracked chain: what Shor's and Grover's algorithms break, which proposals exist, and what is live on mainnet.</p>
-            <dl class="lstats" id="stats-web3"><div><dt>Chains</dt><dd>…</dd></div></dl>
-            <span class="lcard-go">Open Web3 tracker →</span>
+      <section class="panel" aria-labelledby="phases-h">
+        <div class="sec-head"><div><h2 id="phases-h">Phase status at a glance</h2><p class="sub">From BEP-713, the BSC post-quantum migration roadmap (an Information BEP, still an open draft pull request). Phase 1 is independent of Phases 2 and 3 and ships first, and only the vote-aggregation part of Phase 3 is research-gated.</p></div></div>
+        <div class="rm-pcards">
+
+          <a class="rm-pcard" href="#phase-0">
+            <span class="rm-pnum">Phase 0</span>
+            <h3>Native PQC algorithm support</h3>
+            <span class="rm-badge s-testnet js-hooke-badge">Testnet scheduled</span>
+            <span class="rm-bar" data-phase="phase-0" aria-hidden="true"></span>
+            <span class="rm-pline" data-phase-count="phase-0">Hooke: testnet 21 Dec 2026, mainnet target mid to late Jan 2027</span>
           </a>
-          <a class="lcard lcard-2" href="web2/" id="card-web2" aria-labelledby="card-web2-h">
-            <span class="lcard-kicker">Web2</span>
-            <h3 id="card-web2-h">Technology companies</h3>
-            <p>Browsers, clouds, CDNs, operating systems, messaging, payments and standards bodies across the web2 cryptographic stack, plus a daily live TLS probe of post-quantum key exchange on public endpoints.</p>
-            <dl class="lstats" id="stats-web2"><div><dt>Companies</dt><dd>…</dd></div></dl>
-            <span class="lcard-go">Open Web2 tracker →</span>
+
+          <a class="rm-pcard" href="#phase-1">
+            <span class="rm-pnum">Phase 1</span>
+            <h3>Transport and network layer</h3>
+            <span class="rm-badge s-draft">Draft proposal</span>
+            <span class="rm-bar" data-phase="phase-1" aria-hidden="true"></span>
+            <span class="rm-pline" data-phase-count="phase-1">BEP-708 in review; no hard fork needed</span>
+          </a>
+
+          <a class="rm-pcard" href="#phase-2">
+            <span class="rm-pnum">Phase 2</span>
+            <h3>Signatures and accounts</h3>
+            <span class="rm-badge s-none">Not started</span>
+            <span class="rm-bar" data-phase="phase-2" aria-hidden="true"></span>
+            <span class="rm-pline" data-phase-count="phase-2">7 companion BEPs to be written; hard fork</span>
+          </a>
+
+          <a class="rm-pcard" href="#phase-3">
+            <span class="rm-pnum">Phase 3</span>
+            <h3>Pairing-based cryptography</h3>
+            <span class="rm-badge s-research">Research-gated</span>
+            <span class="rm-bar" data-phase="phase-3" aria-hidden="true"></span>
+            <span class="rm-pline" data-phase-count="phase-3">4 companion BEPs; no fixed activation date</span>
           </a>
         </div>
+        <div class="rm-legend" aria-label="Status legend"><span class="rm-badge s-merged">Merged / shipped in code</span><span class="rm-badge s-testnet">Testnet / pre-release</span><span class="rm-badge s-demo">Demo</span><span class="rm-badge s-draft">Draft proposal</span><span class="rm-badge s-research">Research-gated</span><span class="rm-badge s-none">Not started</span></div>
       </section>
 
-      <section class="panel" aria-labelledby="latest-h">
-        <div class="sec-head"><div><h2 id="latest-h">Latest updates</h2><p class="sub">The most recent write-up from each section. Each one is rewritten only when something substantive changed.</p></div></div>
-        <div class="landing-latest" id="landing-latest"></div>
+      <section class="panel rm-phase" id="phase-0" aria-labelledby="phase-0-h">
+        <div class="sec-head"><div>
+          <p class="rm-kicker">Phase 0</p>
+          <h2 id="phase-0-h">Native PQC algorithm support</h2>
+          <p class="sub">Native precompiles for post-quantum signature verification, so wallets and dApps can adopt post-quantum authorization through ERC-4337 smart accounts before ECDSA becomes vulnerable.</p>
+        </div><span class="rm-badge rm-badge-lg s-testnet js-hooke-badge">Testnet scheduled</span></div>
+        <ul class="rm-facts"><li>Hard fork: <strong>Hooke</strong></li><li>Spec: <strong>BEP-736</strong></li><li>Opt-in for smart accounts</li></ul>
+        <ol class="rm-items">
+          <li class="rm-item">
+            <div class="rm-item-head"><h4>BEP-736: post-quantum signature verification precompiles</h4><span class="rm-badge s-merged">Merged · Status: Draft</span></div>
+            <p>Two precompiled contracts let smart contracts verify NIST post-quantum signatures: <strong>ML-DSA-65</strong> (FIPS 204) at <code>0x71</code> for <strong>9,000 gas</strong> and <strong>SLH-DSA-SHA2-128s</strong> (FIPS 205) at <code>0x72</code> for <strong>30,000 gas</strong>. Each takes a public key, a 32-byte message and a signature and returns a 32-byte result. The gas covers verification only, not calldata.</p>
+            <p class="rm-meta">Merged into the BEPs repository on 3 Dec 2026 (BEPs #736). Updated for Hooke on 17 Dec 2026 (BEPs #743), which replaced the earlier ML-DSA-44 design. The BEP header still reads Status: Draft.</p>
+            <p class="rm-links"><a href="https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md" target="_blank" rel="noopener">BEP-736 spec</a><a href="https://github.com/bnb-chain/BEPs/pull/736" target="_blank" rel="noopener">BEPs #736</a><a href="https://github.com/bnb-chain/BEPs/pull/743" target="_blank" rel="noopener">BEPs #743 (Hooke update)</a><a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener">FIPS 204</a><a href="https://csrc.nist.gov/pubs/fips/205/final" target="_blank" rel="noopener">FIPS 205</a><span class="gh-live" data-gh="bnb-chain/BEPs#743" hidden></span></p>
+          </li>
+          <li class="rm-item">
+            <div class="rm-item-head"><h4>BSC Geth implementation</h4><span class="rm-badge s-merged">Merged</span></div>
+            <p>Adds both precompiles behind the new <strong>Hooke</strong> hard fork in <code>core</code>, <code>eth</code> and <code>params</code>.</p>
+            <p class="rm-meta">bsc #3927 merged on 17 Dec 2026. The earlier prototype, bsc #3917, is still an open draft and is not part of Hooke.</p>
+            <p class="rm-links"><a href="https://github.com/bnb-chain/bsc/pull/3927" target="_blank" rel="noopener">bsc #3927</a><a href="https://github.com/bnb-chain/bsc/pull/3917" target="_blank" rel="noopener">bsc #3917 (earlier draft)</a><span class="gh-live" data-gh="bnb-chain/bsc#3927" hidden></span></p>
+          </li>
+          <li class="rm-item">
+            <div class="rm-item-head"><h4>Reth-BSC implementation</h4><span class="rm-badge s-merged">Merged</span></div>
+            <p>The same two precompiles, gas costs and Hooke activation in the Reth-based client.</p>
+            <p class="rm-meta">reth-bsc #687 merged on 17 Dec 2026.</p>
+            <p class="rm-links"><a href="https://github.com/bnb-chain/reth-bsc/pull/687" target="_blank" rel="noopener">reth-bsc #687</a><span class="gh-live" data-gh="bnb-chain/reth-bsc#687" hidden></span></p>
+          </li>
+          <li class="rm-item">
+            <div class="rm-item-head"><h4>Hooke client releases: BSC Geth v1.8.3 and Reth-BSC v1.0.1</h4><span class="rm-badge s-testnet">Pre-release</span></div>
+            <p>Mandatory for every BSC Chapel testnet node (chain ID 97), including validators, full and archive nodes, MEV builders and sentries. Operators must upgrade and restart before Hooke activates. Mainnet client releases will be announced separately.</p>
+            <p class="rm-meta">Both published as GitHub pre-releases on 17 Dec 2026.</p>
+            <p class="rm-links"><a href="https://github.com/bnb-chain/bsc/releases/tag/v1.8.3" target="_blank" rel="noopener">Geth v1.8.3 release</a><a href="https://github.com/bnb-chain/reth-bsc/releases/tag/v1.0.1" target="_blank" rel="noopener">Reth-BSC v1.0.1 release</a><a href="https://docs.bnbchain.org/announce/hooke-bsc/" target="_blank" rel="noopener">Hooke upgrade notice</a></p>
+          </li>
+          <li class="rm-item">
+            <div class="rm-item-head"><h4>Hooke hard fork activation</h4><span class="rm-badge s-testnet js-hooke-badge">Testnet scheduled</span></div>
+            <p><strong>Chapel testnet: 21 Dec 2026, 06:30 UTC</strong> (Unix <code>1797834600</code>)<span class="js-localtime"></span>. <strong>Mainnet:</strong> targeted for mid to late January 2027; the exact activation time will be announced separately. Existing accounts and wallets keep working, and users do not need to move assets or change keys.</p>
+            
+            <p class="rm-links"><a href="https://docs.bnbchain.org/announce/hooke-bsc/" target="_blank" rel="noopener">Hooke upgrade (BSC) on docs.bnbchain.org</a><a href="https://github.com/bnb-chain/bsc/releases/tag/v1.8.3" target="_blank" rel="noopener">Activation schedule in v1.8.3 notes</a></p>
+          </li>
+          <li class="rm-item">
+            <div class="rm-item-head"><h4>Post-quantum smart-account wallet demo (ERC-4337)</h4><span class="rm-badge s-demo">Demo</span></div>
+            <p>A BNB Chain demo of a smart-contract wallet that moves BNB only with a post-quantum signature verified through the <code>0x71</code> / <code>0x72</code> precompiles, while a bundler submits the transaction with ECDSA. It was published on 11 Dec 2026, before the Hooke parameters were final, and uses ML-DSA-44 or SLH-DSA.</p>
+            
+            <p class="rm-links"><a href="https://www.bnbchain.org/en/blog/bsc-post-quantum-wallet-demo-how-a-quantum-safe-transfer-works" target="_blank" rel="noopener">Wallet demo blog (11 Dec 2026)</a></p>
+          </li>
+          <li class="rm-item">
+            <div class="rm-item-head"><h4>Algorithm registry and versioned envelopes (community proposal)</h4><span class="rm-badge s-draft">Community draft</span></div>
+            <p>An open BEPs pull request from a third party (Quantova Inc) proposing 16-bit algorithm identifiers and a self-describing signature envelope for the Phase 0 slot. It has not been adopted and has no BEP number.</p>
+            
+            <p class="rm-links"><a href="https://github.com/bnb-chain/BEPs/pull/726" target="_blank" rel="noopener">BEPs #726</a><span class="gh-live" data-gh="bnb-chain/BEPs#726" hidden></span></p>
+          </li>
+        </ol>
       </section>
 
-      <section class="panel" aria-labelledby="acc-h">
-        <div class="sec-head"><div><h2 id="acc-h">How accuracy is kept</h2><p class="sub">Statuses summarise public statements and documentation. Nothing is inferred.</p></div></div>
-        <ul class="acc-list">
-          <li><strong>A source behind every row.</strong> Every status links to at least one source URL; primary sources (specs, pull requests, vendor documentation, advisories) are preferred.</li>
-          <li><strong>Unconfirmed is marked.</strong> A claim that rests only on secondary reports, such as news coverage of a social post, carries an <span class="unconf">Unconfirmed</span> marker until a primary source confirms it.</li>
-          <li><strong>Automated checks.</strong> <code>tools/validate.py</code> checks the schemas, dates and statuses, <code>--links</code> fails on dead sources, and <code>tools/verify_sources.py</code> flags rows with no source or with a stale check date.</li>
-          <li><strong>Corrections are logged.</strong> Every change, including corrections, goes into the section's changelog with its source.</li>
-        </ul>
+      <section class="panel rm-phase" id="phase-1" aria-labelledby="phase-1-h">
+        <div class="sec-head"><div>
+          <p class="rm-kicker">Phase 1</p>
+          <h2 id="phase-1-h">Transport and network layer</h2>
+          <p class="sub">The only phase that addresses exposure building up today: encrypted node traffic recorded now could be decrypted after a quantum computer exists.</p>
+        </div><span class="rm-badge rm-badge-lg s-draft">Draft proposal</span></div>
+        <ul class="rm-facts"><li>No hard fork: client releases</li><li>Highest priority in BEP-713</li><li>No address change, no user action</li></ul>
+        <ol class="rm-items">
+          <li class="rm-item">
+            <div class="rm-item-head"><h4>BEP-708: hybrid key exchange for the RLPx P2P transport (RLPx v5)</h4><span class="rm-badge s-draft">Draft (open PR)</span></div>
+            <p>Adds a post-quantum hybrid key exchange to the encrypted links between BSC nodes, so traffic recorded today cannot be decrypted later by a quantum computer. Ships through client releases, with no hard fork and no user action.</p>
+            <p class="rm-meta">BEPs #708, opened 14 Aug 2026, is open and unmerged. BEP-713 marks this phase "Highest priority. No hardfork. Ship first."</p>
+            <p class="rm-links"><a href="https://github.com/bnb-chain/BEPs/pull/708" target="_blank" rel="noopener">BEPs #708</a><a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener">FIPS 203 (ML-KEM)</a><span class="gh-live" data-gh="bnb-chain/BEPs#708" hidden></span></p>
+          </li>
+          <li class="rm-item">
+            <div class="rm-item-head"><h4>Node discovery and ENR signing (discv4 / discv5)</h4><span class="rm-badge s-none">Not started</span></div>
+            <p>Replaces secp256k1 signatures on node records so they cannot be forged. Companion BEP still to be written.</p>
+            
+            <p class="rm-links"><a href="https://github.com/bnb-chain/BEPs/pull/713" target="_blank" rel="noopener">BEP-713 series index</a></p>
+          </li>
+          <li class="rm-item">
+            <div class="rm-item-head"><h4>Operator transport (RPC/TLS, sentry links)</h4><span class="rm-badge s-none">Not started</span></div>
+            <p>Post-quantum key exchange on operator-facing links such as RPC endpoints and validator-sentry connections. Companion BEP still to be written.</p>
+            
+            <p class="rm-links"><a href="https://github.com/bnb-chain/BEPs/pull/713" target="_blank" rel="noopener">BEP-713 series index</a></p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="panel rm-phase" id="phase-2" aria-labelledby="phase-2-h">
+        <div class="sec-head"><div>
+          <p class="rm-kicker">Phase 2</p>
+          <h2 id="phase-2-h">Signatures and accounts</h2>
+          <p class="sub">The largest asset-security surface: every address that has sent a transaction has published its public key. Migration is opt-in and keeps addresses, and verification ships before the transaction type and key binding that depend on it.</p>
+        </div><span class="rm-badge rm-badge-lg s-none">Not started</span></div>
+        <ul class="rm-facts"><li>Hard fork (except wallet standards)</li><li>Opt-in and address-preserving</li><li>Governance vote where required</li></ul>
+        <ol class="rm-items">
+          <li class="rm-item">
+            <div class="rm-item-head"><h4>Post-quantum signature verification and scheme selection</h4><span class="rm-badge s-none">Not started</span></div>
+            <p>Chooses which post-quantum schemes BSC accepts natively. BEP-713 treats this as a first-class decision because signatures grow from 65 B (ECDSA) to 2,420 B (ML-DSA-44) or 7,856 B (SLH-DSA-128s). <span class="rm-hf">Hard fork</span></p>
+            
+            <p class="rm-links"><a href="https://github.com/bnb-chain/BEPs/pull/713" target="_blank" rel="noopener">BEP-713 series index</a></p>
+          </li>
+          <li class="rm-item">
+            <div class="rm-item-head"><h4>Address-preserving account key binding</h4><span class="rm-badge s-none">Not started</span></div>
+            <p>An existing account binds a post-quantum key using its current ECDSA key, keeps its address, and can later require the new key. Opt-in. <span class="rm-hf">Hard fork</span></p>
+            
+            <p class="rm-links"><a href="https://github.com/bnb-chain/BEPs/pull/713" target="_blank" rel="noopener">BEP-713 series index</a></p>
+          </li>
+          <li class="rm-item">
+            <div class="rm-item-head"><h4>Post-quantum transaction type</h4><span class="rm-badge s-none">Not started</span></div>
+            <p>A native transaction type signed with a post-quantum scheme. Ships after verification, which it depends on. <span class="rm-hf">Hard fork</span></p>
+            
+            <p class="rm-links"><a href="https://github.com/bnb-chain/BEPs/pull/713" target="_blank" rel="noopener">BEP-713 series index</a></p>
+          </li>
+          <li class="rm-item">
+            <div class="rm-item-head"><h4>Validator vote and node identity keys</h4><span class="rm-badge s-none">Not started</span></div>
+            <p>Moves validator BLS vote keys and secp256k1 node identity (enode) keys to post-quantum schemes. <span class="rm-hf">Hard fork</span></p>
+            
+            <p class="rm-links"><a href="https://github.com/bnb-chain/BEPs/pull/713" target="_blank" rel="noopener">BEP-713 series index</a></p>
+          </li>
+          <li class="rm-item">
+            <div class="rm-item-head"><h4>Staking and system-contract integration</h4><span class="rm-badge s-none">Not started</span></div>
+            <p>Updates staking and system contracts for the new validator keys. <span class="rm-hf">Hard fork</span></p>
+            
+            <p class="rm-links"><a href="https://github.com/bnb-chain/BEPs/pull/713" target="_blank" rel="noopener">BEP-713 series index</a></p>
+          </li>
+          <li class="rm-item">
+            <div class="rm-item-head"><h4>Wallet, keystore and tooling standards</h4><span class="rm-badge s-none">Not started</span></div>
+            <p>Common formats so wallets and tools handle post-quantum keys the same way. <span class="rm-hf">No hard fork</span></p>
+            
+            <p class="rm-links"><a href="https://github.com/bnb-chain/BEPs/pull/713" target="_blank" rel="noopener">BEP-713 series index</a></p>
+          </li>
+          <li class="rm-item">
+            <div class="rm-item-head"><h4>ECDSA wind-down policy</h4><span class="rm-badge s-none">Not started</span></div>
+            <p>A separate, much later governance decision on retiring ECDSA. No BEP removes a classical path in the same change that adds its replacement. <span class="rm-hf">Hard fork</span></p>
+            
+            <p class="rm-links"><a href="https://github.com/bnb-chain/BEPs/pull/713" target="_blank" rel="noopener">BEP-713 series index</a></p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="panel rm-phase" id="phase-3" aria-labelledby="phase-3-h">
+        <div class="sec-head"><div>
+          <p class="rm-kicker">Phase 3</p>
+          <h2 id="phase-3-h">Pairing-based cryptography</h2>
+          <p class="sub">Everything built on pairings shares one vulnerability and migrates together. Only vote aggregation is research-gated; the other three items are schedulable and should not wait for it.</p>
+        </div><span class="rm-badge rm-badge-lg s-research">Research-gated</span></div>
+        <ul class="rm-facts"><li>Hard fork</li><li>No fixed activation date</li><li>Aggregation: start when research-ready</li></ul>
+        <ol class="rm-items">
+          <li class="rm-item">
+            <div class="rm-item-head"><h4>Post-quantum fast-finality vote aggregation</h4><span class="rm-badge s-research">Research-gated</span></div>
+            <p>Replaces BLS aggregate votes (BEP-126). A replacement must aggregate a full validator set's votes and verify within the vote deadline at a 0.45 s block interval, which BEP-713 calls an industry-wide open problem, so it starts "when research-ready". <span class="rm-hf">Hard fork</span></p>
+            
+            <p class="rm-links"><a href="https://github.com/bnb-chain/BEPs/pull/713" target="_blank" rel="noopener">BEP-713 series index</a><a href="https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP126.md" target="_blank" rel="noopener">BEP-126</a></p>
+          </li>
+          <li class="rm-item">
+            <div class="rm-item-head"><h4>Hash-based blob and data-availability commitments</h4><span class="rm-badge s-none">Not started</span></div>
+            <p>Replaces KZG commitments on BLS12-381 used for blobs (BEP-336). <span class="rm-hf">Hard fork</span></p>
+            
+            <p class="rm-links"><a href="https://github.com/bnb-chain/BEPs/pull/713" target="_blank" rel="noopener">BEP-713 series index</a><a href="https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-336.md" target="_blank" rel="noopener">BEP-336</a></p>
+          </li>
+          <li class="rm-item">
+            <div class="rm-item-head"><h4>Pairing precompile succession</h4><span class="rm-badge s-none">Not started</span></div>
+            <p>A path forward for the BN254 pairing precompiles (0x06 to 0x08) and the BLS12-381 precompiles of EIP-2537 (BEP-439). <span class="rm-hf">Hard fork</span></p>
+            
+            <p class="rm-links"><a href="https://github.com/bnb-chain/BEPs/pull/713" target="_blank" rel="noopener">BEP-713 series index</a><a href="https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-439.md" target="_blank" rel="noopener">BEP-439</a></p>
+          </li>
+          <li class="rm-item">
+            <div class="rm-item-head"><h4>Cross-chain verification successor</h4><span class="rm-badge s-none">Not started</span></div>
+            <p>Replaces the ed25519 and BLS12-381 checks in cross-chain light-client and relayer verification (BEP-221). <span class="rm-hf">Hard fork</span></p>
+            
+            <p class="rm-links"><a href="https://github.com/bnb-chain/BEPs/pull/713" target="_blank" rel="noopener">BEP-713 series index</a><a href="https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP221.md" target="_blank" rel="noopener">BEP-221</a></p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="panel" id="alongside" aria-labelledby="along-h">
+        <div class="sec-head"><div><h2 id="along-h">Shipping alongside Hooke</h2><p class="sub">Included in the same client releases, but not a post-quantum change and not tied to the hard fork.</p></div></div>
+        <ol class="rm-items">
+          <li class="rm-item">
+            <div class="rm-item-head"><h4>MEV Builder Key Registry</h4><span class="rm-badge s-testnet">In v1.8.3 pre-release</span></div>
+            <p>Validators and MEV sentries sync authorized builder signing addresses from an on-chain registry (default refresh every 10 minutes), so key additions, rotations and removals no longer need manual allowlist updates. It takes effect on upgrade, independently of the hard fork. MEV-enabled Geth nodes must set local or delegated admission before restarting, or they will not start.</p>
+            <p class="rm-meta">bsc #3861 merged on 14 Dec 2026.</p>
+            <p class="rm-links"><a href="https://github.com/bnb-chain/bsc/pull/3861" target="_blank" rel="noopener">bsc #3861</a><a href="https://github.com/bnb-chain/good-will-alliance/blob/main/contracts/builder-key-registry/docs/usage.md" target="_blank" rel="noopener">Builder Key Registry usage guide</a><a href="https://github.com/bnb-chain/bsc-mev-sentry/releases" target="_blank" rel="noopener">MEV Sentry releases</a></p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="panel" id="documents" aria-labelledby="docs-h">
+        <div class="sec-head"><div><h2 id="docs-h">Roadmap documents</h2><p class="sub">Primary sources for the plan as a whole.</p></div></div>
+        <div class="rm-docs">
+          <a class="rm-doc" href="https://github.com/bnb-chain/BEPs/pull/713" target="_blank" rel="noopener"><span class="rm-badge s-draft">Draft (open PR)</span><h3>BEP-713: PQC migration roadmap for BSC</h3><p>Inventories BSC's quantum-vulnerable components and the four phases, with the companion BEP index.</p></a>
+          <a class="rm-doc" href="https://github.com/bnb-chain/BEPs/pull/707" target="_blank" rel="noopener"><span class="rm-badge s-draft">Draft (open PR)</span><h3>BEP-707: PQC migration roadmap for BNB Chain</h3><p>The family-level umbrella roadmap that BEP-713 is the BSC-specific companion of.</p></a>
+          <a class="rm-doc" href="https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security" target="_blank" rel="noopener"><span class="rm-badge s-merged">Blog · 3 Dec 2026</span><h3>BNB Chain's next steps in post-quantum security</h3><p>Plain-language overview of the four phases and the smart-account focus of Phase 0.</p></a>
+          <a class="rm-doc" href="https://docs.bnbchain.org/announce/hooke-bsc/" target="_blank" rel="noopener"><span class="rm-badge s-testnet">Docs · upgrade notice</span><h3>Hooke upgrade of BSC</h3><p>Timeline, client versions and upgrade notes for node operators, MEV builders and wallets.</p></a>
+        </div>
+        <p class="rm-note"><strong>Not at risk:</strong> block hashes, Merkle-Patricia proofs and Keccak-256 / SHA-2 hashing. Grover's algorithm only halves their strength, so BEP-713 confines the migration to public-key cryptography.</p>
+      </section>
+
+      <section class="panel" id="explore" aria-labelledby="explore-h">
+        <div class="sec-head"><div><h2 id="explore-h">Explore the tracker</h2><p class="sub">How BNB Chain compares with other chains and with the wider web, plus calculators for post-quantum costs on BSC.</p></div></div>
+        <div class="rm-explore">
+          <a class="lcard" href="web3/"><span class="lcard-kicker">Web3 Tracker</span><h3>Blockchains</h3><p>Post-quantum status of every tracked chain across the transaction lifecycle.</p><dl class="lstats" id="stats-web3"><div><dt>Chains</dt><dd>…</dd></div></dl><span class="lcard-go">Open Web3 Tracker →</span></a>
+          <a class="lcard lcard-2" href="web2/"><span class="lcard-kicker">Web2 Tracker</span><h3>Technology companies</h3><p>Browsers, clouds, CDNs and standards bodies, plus a daily TLS probe of post-quantum key exchange.</p><dl class="lstats" id="stats-web2"><div><dt>Companies</dt><dd>…</dd></div></dl><span class="lcard-go">Open Web2 Tracker →</span></a>
+          <a class="lcard" href="tools/"><span class="lcard-kicker">Tools</span><h3>Calculators and simulators</h3><p>Block gas and capacity calculator for post-quantum payments, signature-aggregation crossover, finality votes and more.</p><dl class="lstats"><div><dt>Tools</dt><dd>9</dd></div></dl><span class="lcard-go">Open Tools →</span></a>
+        </div>
+        <div id="load-error" class="notice error" hidden></div>
       </section>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>Independent, vendor-neutral tracker. Data: <a href="data/web3/pqc-status.json">web3/pqc-status.json</a> · <a href="data/web2/pqc-web2.json">web2/pqc-web2.json</a> · <a href="data/web2/tls-probes.json">web2/tls-probes.json</a>. <a href="web3/">Web3 tracker</a> · <a href="web2/">Web2 tracker</a></p>
-      <p>Not security advice: statuses summarise public statements and documentation; always check the linked primary sources.</p>
+      <p><a href="./">BNBChain Roadmap</a> · <a href="web3/">Web3 Tracker</a> · <a href="web2/">Web2 Tracker</a> · <a href="tools/">Tools</a> · Data: <a href="data/web3/pqc-status.json">web3/pqc-status.json</a> · <a href="data/web2/pqc-web2.json">web2/pqc-web2.json</a></p>
+      <p>Not security advice: statuses summarise public statements and documentation; always check the linked primary sources. Live GitHub states load from the public GitHub API when available.</p>
     </div>
   </footer>
   <script src="assets/common.js"></script>
   <script src="assets/landing.js" defer></script>
+  <script src="assets/roadmap.js" defer></script>
 </body>
 </html>

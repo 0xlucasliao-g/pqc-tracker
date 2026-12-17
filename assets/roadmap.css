@@ -1,0 +1,86 @@
+/* BNBChain Roadmap landing page. Badge colours reuse the tracker's red -> green status ramp from styles.css. */
+.rm-badge{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:12px;font-weight:600;line-height:1;padding:6px 10px;border-radius:999px;border:1px solid rgba(0,0,0,.06)}
+.rm-badge-lg{font-size:13px;padding:8px 14px}
+.s-merged{background:var(--c-confirmed);color:var(--c-confirmed-t)}
+.s-testnet{background:var(--c-testing);color:var(--c-testing-t)}
+.s-demo{background:var(--c-optin);color:var(--c-optin-t)}
+.s-draft{background:var(--c-proposed);color:var(--c-proposed-t)}
+.s-research{background:var(--c-research);color:var(--c-research-t)}
+.s-none{background:var(--c-unknown);color:var(--c-unknown-t)}
+.s-live{background:var(--c-partial);color:var(--c-partial-t)}
+.rm-kicker{margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+
+/* next milestone + countdown */
+.rm-milestone{display:grid;grid-template-columns:1fr auto;gap:18px 28px;align-items:center;margin:8px 0 24px;padding:24px;border:1px solid var(--tint-line);border-radius:var(--r);background:linear-gradient(135deg,var(--tint),transparent 60%),var(--panel-solid)}
+.rm-milestone h2{margin:0 0 6px;font-size:24px}
+.rm-ms-when{margin:0 0 6px;font-size:16px}
+.rm-ms-when .js-localtime{color:var(--muted);font-weight:400}
+.rm-milestone .sub{margin:0}
+.rm-countdown{display:flex;gap:10px}
+.rm-countdown div{min-width:72px;padding:12px 10px;text-align:center;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
+.rm-countdown b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--brand-text)}
+.rm-countdown span{font-size:12px;color:var(--muted)}
+.rm-countdown.done{display:block;padding:12px 16px;border-radius:12px;background:var(--c-partial);color:var(--c-partial-t);font-weight:700}
+.rm-track{grid-column:1/-1;list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.rm-track li{position:relative;padding:22px 12px 0 0;font-size:13px;color:var(--muted)}
+.rm-track li::before{content:"";position:absolute;top:7px;left:0;right:0;height:2px;background:var(--line)}
+.rm-track li::after{content:"";position:absolute;top:1px;left:0;width:14px;height:14px;border-radius:50%;background:var(--panel-solid);border:2px solid var(--line2)}
+.rm-track li.done::before{background:var(--bnb-yellow)}
+.rm-track li.done::after{background:var(--bnb-yellow);border-color:var(--bnb-yellow)}
+.rm-track li.next::after{border-color:var(--bnb-yellow);box-shadow:0 0 0 4px rgba(255,233,0,.18)}
+.rm-track b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+
+/* phase summary cards */
+.rm-pcards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.rm-pcard{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:18px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);text-decoration:none}
+.rm-pcard:hover{border-color:var(--accent);text-decoration:none}
+.rm-pcard h3{margin:0;font-size:17px;line-height:1.3}
+.rm-pnum{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.rm-bar{display:flex;width:100%;height:6px;border-radius:99px;overflow:hidden;background:var(--line)}
+.rm-bar i{display:block;height:100%}
+.rm-pline{font-size:13px;color:var(--muted)}
+.rm-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+
+/* phase sections */
+.rm-phase .sec-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.rm-phase .sec-head h2{font-size:22px;margin:0 0 4px}
+.rm-phase .sec-head .sub{max-width:80ch;margin:0}
+.rm-facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin-top:0;margin-bottom:16px}
+.rm-facts li{font-size:13px;padding:5px 10px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+.rm-facts strong{color:var(--ink)}
+.rm-items{list-style:none;padding:0;margin-top:0;margin-bottom:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rm-item{padding:16px 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);min-width:0}
+.rm-item-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
+.rm-item h4{margin:0;font-size:16px;line-height:1.35}
+.rm-item p{margin:0 0 8px;font-size:14px;color:var(--muted);line-height:1.55}
+.rm-item p strong{color:var(--ink)}
+.rm-item .rm-meta{font-size:13px;color:var(--faint)}
+.rm-hf{display:inline-block;margin-left:4px;font-size:12px;padding:1px 8px;border-radius:6px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.rm-links{display:flex;flex-wrap:wrap;gap:6px 8px;margin:4px 0 0!important}
+.rm-links a{font-size:13px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel-solid);color:var(--link);overflow-wrap:anywhere}
+.rm-links a:hover{border-color:var(--accent);text-decoration:none}
+.gh-live{font-size:12px;padding:4px 10px;border-radius:8px;border:1px dashed var(--line2);color:var(--muted)}
+.gh-live b{color:var(--ink)}
+
+/* documents + explore */
+.rm-docs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.rm-doc{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink)}
+.rm-doc:hover{border-color:var(--accent);text-decoration:none}
+.rm-doc h3{margin:0;font-size:15px;line-height:1.35}
+.rm-doc p{margin:0;font-size:13px;color:var(--muted)}
+.rm-note{margin-top:16px;font-size:14px;color:var(--muted)}
+.rm-note strong{color:var(--ink)}
+.rm-explore{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rm-explore .lstats{grid-template-columns:repeat(2,1fr)}
+
+@media (max-width:1100px){.rm-pcards,.rm-docs{grid-template-columns:repeat(2,1fr)}.rm-explore{grid-template-columns:1fr}}
+@media (max-width:820px){.rm-items{grid-template-columns:1fr}.rm-milestone{grid-template-columns:1fr}.rm-phase .sec-head{flex-direction:column}}
+@media (max-width:560px){
+  .rm-pcards,.rm-docs{grid-template-columns:1fr}
+  .rm-track{grid-template-columns:1fr 1fr;row-gap:14px}
+  .rm-countdown div{min-width:0;flex:1}
+  .rm-countdown b{font-size:24px}
+  .rm-item-head{flex-direction:column;gap:8px}
+  .rm-milestone{padding:18px}
+  .rm-milestone h2{font-size:20px}
+}
