@@ -1,6 +1,41 @@
 {
   "entries": [
     {
+      "date": "2026-12-19",
+      "chain": "tron",
+      "type": "proposal",
+      "summary": "TIP-899 (Draft) was updated on 18 Dec 2026 14:09 UTC (22:09 SGT) to add stateless hash-based SLH-DSA (FIPS 205) alongside FN-DSA-512 and ML-DSA-44: SLH-DSA-SHA2-128s (7,856-byte signatures) for transactions and TVM verification (adding a sixth precompile VerifySlhDsaSha2128s at 0x0200001b, 30,000 energy), and SLH-DSA-SHA2-128f (17,088-byte signatures) for Super Representative block production and fast-forward relay handshakes, both gated by governance proposal ALLOW_SLH_DSA (1002) and off by default. The companion java-tron PR #7150 remains open; status stays Proposed.",
+      "url": "https://github.com/tronprotocol/tips/issues/899#issuecomment-7842807369"
+    },
+    {
+      "date": "2026-12-19",
+      "chain": "bitcoin",
+      "type": "proposal",
+      "summary": "Pieter Wuille and co-authors published Waystone on Delving Bitcoin on 17 Dec 2026 22:16 UTC (18 Dec 06:16 SGT), revising their 8 Dec design by dropping Tripwire and expected disabling. It proposes a P2MR output type (as in BIP-360, bc1z addresses) with a key-type prefix byte supporting secp521r1 (P-521 Schnorr), SHRINCS (BIP-363), and explicit hybrids, plus optional additive secp256k1 variants (no standalone secp256k1). No BIP PR yet; statuses stay unchanged.",
+      "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789"
+    },
+    {
+      "date": "2026-12-19",
+      "chain": "ethereum",
+      "type": "plan",
+      "summary": "At ACDE #251 on 17 Dec 2026, core developers scheduled EIP-7851 (SETSELFDELEGATE) and EIP-8151 (ecRecover limit) for Hegotá account migration, declined EIP-8298 (SETCODEFROM) and EIP-8148, and targeted 29 Dec 2026 for a Hegotá specification freeze (noting it cannot be guaranteed). Separately on 17 Dec 2026 (00:04:48 UTC), orb-devnet-0 launched testing PQ Orbit from genesis and is producing blocks and finalizing epochs (pq.ethereum.org). Statuses stay Proposed.",
+      "url": "https://pq.ethereum.org/updates/"
+    },
+    {
+      "date": "2026-12-19",
+      "chain": "tempo",
+      "type": "proposal",
+      "summary": "tempo PR #10008 merged into the tip/1199 branch on 18 Dec 2026 21:32 UTC (19 Dec 05:32 SGT), folding the switch from ML-DSA-65 to SLH-DSA-SHAKE-128s validator identities with WOTS+C one-time voting-key trees directly into TIP-1199. The parent TIP-1199 PR (#9857) remains open with no fork scheduled; statuses stay Proposed.",
+      "url": "https://github.com/tempoxyz/tempo/pull/10008"
+    },
+    {
+      "date": "2026-12-19",
+      "chain": "zcash",
+      "type": "proposal",
+      "summary": "ZIP 48 Revision 1 (Status: Draft) was merged into the ZIPs repository on 18 Dec 2026 00:22 UTC (08:22 SGT) via zips PR #1542, specifying k-of-n post-quantum transparent threshold multisig wallets (2 to 20 cosigners) for ZIP 273 / Bonsai outputs. zips PR #1589 (marking NU8 ZIPs Final/Active) remains open; statuses stay unchanged.",
+      "url": "https://github.com/zcash/zips/pull/1542"
+    },
+    {
       "date": "2026-12-18",
       "chain": "zcash",
       "type": "status-change",
