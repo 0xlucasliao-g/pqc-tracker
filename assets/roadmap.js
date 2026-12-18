@@ -17,7 +17,7 @@
     var left = TESTNET_TS - Math.floor(Date.now() / 1000);
     if (left <= 0) {
       cd.className = "rm-countdown done";
-      cd.textContent = "Activation time reached on Chapel testnet. Mainnet: targeted mid to late January 2027.";
+      cd.textContent = "Activation time reached on Chapel testnet. Mainnet: TBD, no specific timeline yet.";
       all(".js-hooke-badge").forEach(function (b) { b.className = b.className.replace("s-testnet", "s-live"); b.textContent = "Live on testnet"; });
       all(".js-ms-testnet").forEach(function (li) { li.classList.remove("next"); li.classList.add("done"); });
       return false;
