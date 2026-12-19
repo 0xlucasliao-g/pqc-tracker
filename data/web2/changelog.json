@@ -2,6 +2,34 @@
  "entries": [
   {
    "date": "2026-12-18",
+   "company": "azure",
+   "type": "plan",
+   "summary": "Microsoft Security Blog (18 Dec 2026): CTO Mark Russinovich accelerated Microsoft's target for transitioning critical products and services to hybrid PQC by two years, from 2029 to the end of 2027, with a detailed plan and roadmap update due in late January 2027. Microsoft also joined the Linux Foundation Post-Quantum Cryptography Alliance (PQCA) to advance cryptographic agility standards and announced PQC Readiness Initiatives in Microsoft Security Exposure Management and Microsoft Perception for early 2027. azure roadmap and azure-certs updated; statuses unchanged.",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/"
+  },
+  {
+   "date": "2026-12-18",
+   "company": "windows",
+   "type": "plan",
+   "summary": "Windows Experience Blog (18 Dec 2026): detailed PQC capabilities available today across Windows 11 (24H2+), Windows Server 2025 and Windows 365 Cloud PCs via software updates, including ML-KEM, ML-DSA and composite algorithms in CNG/SymCrypt, hybrid and pure PQ TLS 1.3 key exchange, ML-DSA certificate authentication, and AD CS PQ certificate issuance in Windows Server 2025. windows roadmap, windows-kex and windows-kms updated; statuses unchanged.",
+   "url": "https://blogs.windows.com/windowsexperience/2026/12/18/moving-to-post-quantum-cryptography-with-windows/"
+  },
+  {
+   "date": "2026-12-18",
+   "company": "all",
+   "type": "statement",
+   "summary": "Alice & Bob released 'Shor Cuts: Factoring RSA-2048 with Fewer Logical Qubits and Fewer Shots' (arXiv:2612.28634, 18 Dec 2026), reducing Shor's algorithm logical resource estimates vs. Gidney (2025) (1,432 logical qubits, 6.56B expected Toffoli gates) to 1,388 logical qubits and 5.53B expected Toffoli gates (8.02 average runs) in its time-efficient trade-off, or 1,200 logical qubits (24.02B expected Toffoli gates) in its space-efficient trade-off. Does not make RSA vulnerable today, as fault-tolerant hardware at this scale does not exist.",
+   "url": "https://alice-bob.com/newsroom/shor-cuts-alice-bob/"
+  },
+  {
+   "date": "2026-12-16",
+   "company": "oracle",
+   "type": "plan",
+   "summary": "Oracle Security Blog (16 Dec 2026): stated Oracle is rapidly accelerating PQC plans across its product line roadmaps, including OCI, following the December NSA advisory (still no OCI-wide date), and detailed shipped capabilities: Oracle Linux 9.7 (PQ sub-policy and hybrid ML-KEM in FIPS mode), Oracle Linux 10.1 (PQC enabled by default with OpenSSL 3.5), Oracle Database 19c RU 19.32 (TLS 1.3, ML-KEM and FIPS 140-3 mode), Oracle Jipher 20/20.1 (FIPS 140-3 ML-KEM/ML-DSA for Java), and Oracle Data Safe Cryptographic Posture Assessment. oracle summary, oracle-kex and oracle-kms updated; statuses unchanged.",
+   "url": "https://blogs.oracle.com/security/post-quantum-cryptography-at-oracle-accelerating-our-path-together"
+  },
+  {
+   "date": "2026-12-18",
    "company": "stripe",
    "type": "probe",
    "summary": "TLS probe: dashboard.stripe.com flipped from Refused to Accepted on an X25519MLKEM768-only handshake (still prefers X25519 when offered alongside classical), bringing probed hosts accepting hybrid ML-KEM to 43 of 47 (up from 42). checkout.stripe.com negotiates X25519MLKEM768 by default; api.stripe.com still refuses. Stripe's Post-Quantum Readiness page (15 Dec 2026) also lays out a 4-phase roadmap through 2031. stripe-kex updated; status unchanged (Proposed).",

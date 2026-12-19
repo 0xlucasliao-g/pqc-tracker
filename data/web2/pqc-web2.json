@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "Web2 Post-Quantum Readiness Tracker",
-  "last_updated": "2026-12-18",
+  "last_updated": "2026-12-19",
   "schema_version": 1,
   "description": "Independent tracker of post-quantum cryptography research and deployment across major technology companies, mapped to the web2 cryptographic lifecycle.",
   "selection": "Companies chosen for the scale of the traffic, devices, keys or payments they secure, across nine segments. A company appears only in layers where public evidence exists or where an explicit gap is notable.",
@@ -464,7 +464,7 @@
     }
    ],
    "probe_hosts": [],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-19"
   },
   {
    "id": "apple",
@@ -562,9 +562,14 @@
    "id": "azure",
    "name": "Microsoft Azure",
    "segment": "cloud",
-   "summary": "App Service, Functions and Front Door negotiate hybrid X25519MLKEM768 opportunistically for TLS 1.3 clients. Microsoft's Quantum Safe Program accelerated its target to transition products and services to PQC by 2029.",
-   "roadmap": "Transition Microsoft products and services to PQC by 2029",
+   "summary": "App Service, Functions and Front Door negotiate hybrid X25519MLKEM768 opportunistically for TLS 1.3 clients. On 18 Dec 2026 Microsoft accelerated its target to transition critical products and services to hybrid PQC by two years, from 2029 to the end of 2027 (detailed roadmap due late Jan 2027), and joined the Linux Foundation Post-Quantum Cryptography Alliance (PQCA).",
+   "roadmap": "Transition critical Microsoft products and services to hybrid PQC by end of 2027 (accelerated from 2029; detailed roadmap late Jan 2027)",
    "headline": [
+    {
+     "label": "Accelerating transition to end of 2027 (Dec 2026)",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
+     "status": "Plan"
+    },
     {
      "label": "Accelerating the quantum-safe timeline (Jun 2026)",
      "url": "https://www.microsoft.com/en-us/security/blog/2026/06/30/microsoft-advances-quantum-safe-security-as-the-risk-timeline-shifts/",
@@ -580,15 +585,20 @@
     "management.azure.com",
     "azure.microsoft.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-19"
   },
   {
    "id": "oracle",
    "name": "Oracle (OCI & Java)",
    "segment": "cloud",
-   "summary": "Oracle JDK 27 (Sep 2026) enables X25519MLKEM768 by default in JSSE (JEP 527), backported to JDK 25.0.5; ML-KEM and ML-DSA APIs since JDK 24, backported to JDK 21 and 17 in Oct 2026. On 11 Dec 2026 Oracle set out its PQC strategy: hybrid TLS for JDK 21/17 in the January 2027 CPU, ML-DSA TLS authentication in JDK 28, and hybrid key exchange across TLS 1.3, SSH and IKEv2. OCI-specific PQ endpoint/KMS status is not documented publicly.",
+   "summary": "Oracle JDK 27 (Sep 2026) enables X25519MLKEM768 by default in JSSE (JEP 527), backported to JDK 25.0.5; ML-KEM/ML-DSA APIs backported to JDK 21 and 17 (Oct 2026). On 16 Dec 2026 Oracle said it is accelerating PQC plans across product roadmaps including OCI after the NSA advisory, detailing Oracle Linux 9.7/10.1 (PQC enabled by default in 10.1 with OpenSSL 3.5), Database 19c RU 19.32 and 26ai ML-KEM TLS 1.3, Jipher 20/20.1 FIPS 140-3, and Data Safe Cryptographic Posture Assessment. OCI-specific PQ endpoint/KMS status remains undocumented.",
    "roadmap": "Hybrid TLS for JDK 21/17 in the January 2027 CPU; JDK 11/8 'in the second half'; ML-DSA TLS authentication in JDK 28; no OCI-wide date",
    "headline": [
+    {
+     "label": "Accelerating PQC path (16 Dec 2026)",
+     "url": "https://blogs.oracle.com/security/post-quantum-cryptography-at-oracle-accelerating-our-path-together",
+     "status": "Plan"
+    },
     {
      "label": "Java 27 PQC announcement",
      "url": "https://www.oracle.com/sg/news/announcement/oracle-releases-java-27-and-strengthens-post-quantum-cryptography-support-2026-09-15/",
@@ -609,7 +619,7 @@
     "www.oracle.com",
     "cloud.oracle.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-19"
   },
   {
    "id": "ibm",
@@ -736,9 +746,14 @@
    "id": "windows",
    "name": "Microsoft Windows",
    "segment": "os",
-   "summary": "ML-KEM/ML-DSA CNG APIs GA (Nov 2025); Schannel hybrid TLS 1.3 GA July 2026 but off by default; AD CS issues ML-DSA certificates on Windows Server 2025; PQC UEFI Secure Boot requirements published.",
-   "roadmap": "Products and services to PQC by 2029",
+   "summary": "ML-KEM/ML-DSA CNG APIs GA (Nov 2025); Schannel hybrid TLS 1.3 GA July 2026 (opt-in); AD CS issues ML-DSA certificates on Windows Server 2025; PQC capabilities also available on Windows 365 Cloud PCs; PQC UEFI Secure Boot requirements published. Microsoft accelerated its critical products and services hybrid PQC target to end of 2027 (18 Dec 2026).",
+   "roadmap": "Critical Microsoft products and services to hybrid PQC by end of 2027 (accelerated from 2029; detailed roadmap late Jan 2027)",
    "headline": [
+    {
+     "label": "Moving to PQC with Windows (Dec 2026)",
+     "url": "https://blogs.windows.com/windowsexperience/2026/12/18/moving-to-post-quantum-cryptography-with-windows/",
+     "status": "Statement"
+    },
     {
      "label": "PQC APIs GA",
      "url": "https://techcommunity.microsoft.com/blog/microsoft-security-blog/post-quantum-cryptography-apis-now-generally-available-on-microsoft-platforms/4469093",
@@ -758,7 +773,7 @@
    "probe_hosts": [
     "www.microsoft.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-19"
   },
   {
    "id": "android",
@@ -1413,7 +1428,7 @@
     "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/"
    ],
    "id": "edge-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-19"
   },
   {
    "company": "edge",
@@ -1438,7 +1453,7 @@
     "https://raw.githubusercontent.com/TrustedRootProgram/Program-Requirements/main/Announcements.md"
    ],
    "id": "edge-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-19"
   },
   {
    "company": "apple",
@@ -1915,7 +1930,7 @@
     "https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/azure-front-door-now-supports-post-quantum-resilient-hybrid-tls-1-3/4571081"
    ],
    "id": "azure-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-19"
   },
   {
    "company": "azure",
@@ -1936,7 +1951,7 @@
     "https://github.com/Azure/azure-rest-api-specs/commit/f1ae9f733365d5dec144d336fbe8e059d6ada1c6"
    ],
    "id": "azure-kms",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-19"
   },
   {
    "company": "azure",
@@ -1953,13 +1968,14 @@
    "pq_algorithms": [
     "ml-dsa"
    ],
-   "notes": "Target: products and services on PQC by 2029.",
+   "notes": "Microsoft (18 Dec 2026) accelerated its target for transitioning critical products and services to hybrid PQC from 2029 to the end of 2027, with a detailed roadmap update planned for late January 2027.",
    "sources": [
     "https://www.microsoft.com/en-us/security/blog/2026/06/30/microsoft-advances-quantum-safe-security-as-the-risk-timeline-shifts/",
-    "https://www.microsoft.com/en-us/security/blog/2025/08/20/quantum-safe-security-progress-towards-next-generation-cryptography/"
+    "https://www.microsoft.com/en-us/security/blog/2025/08/20/quantum-safe-security-progress-towards-next-generation-cryptography/",
+    "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/"
    ],
    "id": "azure-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-19"
   },
   {
    "company": "azure",
@@ -1979,7 +1995,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "azure-kex-2",
-   "last_checked": "2026-12-16"
+   "last_checked": "2026-12-19"
   },
   {
    "company": "oracle",
@@ -1995,14 +2011,15 @@
    "pq_algorithms": [
     "ml-kem"
    ],
-   "notes": "Oracle (11 Dec 2026): its Java Cryptographic Roadmap targets hybrid TLS 1.3 key exchange for JDK 21 and 17 in the January 2027 CPU, and ML-KEM, ML-DSA and hybrid TLS 1.3 for JDK 11 and 8 'in the second half' (no year given in the post). OCI is first cloud with JDK 27.",
+   "notes": "Oracle (11 Dec 2026) targets hybrid TLS 1.3 for JDK 21/17 in the Jan 2027 CPU and JDK 11/8 'in the second half'. On 16 Dec 2026 Oracle added that Oracle Linux 9.7 has a PQ sub-policy and hybrid ML-KEM in FIPS mode, Oracle Linux 10.1 enables PQC by default (OpenSSL 3.5), and Oracle Database 19c RU 19.32 adds TLS 1.3 with ML-KEM and FIPS 140-3 mode alongside AI Database 26ai. OCI is first cloud with JDK 27.",
    "sources": [
     "https://www.oracle.com/sg/news/announcement/oracle-releases-java-27-and-strengthens-post-quantum-cryptography-support-2026-09-15/",
     "https://openjdk.org/jeps/527",
-    "https://blogs.oracle.com/security/post-quantum-cryptography-strategy"
+    "https://blogs.oracle.com/security/post-quantum-cryptography-strategy",
+    "https://blogs.oracle.com/security/post-quantum-cryptography-at-oracle-accelerating-our-path-together"
    ],
    "id": "oracle-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-19"
   },
   {
    "company": "oracle",
@@ -2020,13 +2037,14 @@
     "ml-kem",
     "ml-dsa"
    ],
-   "notes": "Oracle (11 Dec 2026) says JDK 26 added an HPKE API and that post-quantum HPKE support is planned for a future release.",
+   "notes": "Oracle (11 Dec 2026) says JDK 26 added an HPKE API with PQ HPKE planned for a future release. On 16 Dec 2026 Oracle noted Oracle Jipher 20 and 20.1 provide FIPS 140-3 ML-KEM and ML-DSA for Java, and Oracle Data Safe includes a Cryptographic Posture Assessment alongside CBOM guidance for Oracle Database.",
    "sources": [
     "https://blogs.oracle.com/java/post-quantum-cryptography-in-long-term-support-jdk-releases",
-    "https://blogs.oracle.com/security/post-quantum-cryptography-strategy"
+    "https://blogs.oracle.com/security/post-quantum-cryptography-strategy",
+    "https://blogs.oracle.com/security/post-quantum-cryptography-at-oracle-accelerating-our-path-together"
    ],
    "id": "oracle-kms",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-19"
   },
   {
    "company": "oracle",
@@ -2049,7 +2067,7 @@
     "https://blogs.oracle.com/security/post-quantum-cryptography-strategy"
    ],
    "id": "oracle-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-19"
   },
   {
    "company": "oracle",
@@ -2070,7 +2088,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "oracle-kex-2",
-   "last_checked": "2026-12-16"
+   "last_checked": "2026-12-19"
   },
   {
    "company": "ibm",
@@ -2425,13 +2443,14 @@
    "pq_algorithms": [
     "ml-kem"
    ],
-   "notes": "Enable via Group Policy or Enable-TlsEccCurve.",
+   "notes": "Enable via Group Policy, Microsoft Intune or Enable-TlsEccCurve. Windows 11 (24H2+), Windows Server 2025 and Windows 365 Cloud PCs support hybrid and pure PQ TLS 1.3 key exchange via software updates (18 Dec 2026).",
    "sources": [
     "https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/asp-net-kestrel-and-schannel-ga-with-tls-1-3-post-quantum-cryptography/4536649",
-    "https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/windows-tls-1-3-and-post-quantum-crypto-faq/4556389"
+    "https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/windows-tls-1-3-and-post-quantum-crypto-faq/4556389",
+    "https://blogs.windows.com/windowsexperience/2026/12/18/moving-to-post-quantum-cryptography-with-windows/"
    ],
    "id": "windows-kex",
-   "last_checked": "2026-12-16"
+   "last_checked": "2026-12-19"
   },
   {
    "company": "windows",
@@ -2450,12 +2469,13 @@
     "ml-kem",
     "ml-dsa"
    ],
-   "notes": "",
+   "notes": "Windows 11 (24H2+), Windows Server 2025 and Windows 365 Cloud PCs support ML-KEM, ML-DSA and their composite versions via CNG and SymCrypt (18 Dec 2026).",
    "sources": [
-    "https://techcommunity.microsoft.com/blog/microsoft-security-blog/post-quantum-cryptography-apis-now-generally-available-on-microsoft-platforms/4469093"
+    "https://techcommunity.microsoft.com/blog/microsoft-security-blog/post-quantum-cryptography-apis-now-generally-available-on-microsoft-platforms/4469093",
+    "https://blogs.windows.com/windowsexperience/2026/12/18/moving-to-post-quantum-cryptography-with-windows/"
    ],
    "id": "windows-kms",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-19"
   },
   {
    "company": "windows",
@@ -2477,7 +2497,7 @@
     "https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/ml-dsa-overview"
    ],
    "id": "windows-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-19"
   },
   {
    "company": "windows",
@@ -2499,7 +2519,7 @@
     "https://www.microsoft.com/en-us/security/blog/2026/06/30/microsoft-advances-quantum-safe-security-as-the-risk-timeline-shifts/"
    ],
    "id": "windows-codesign",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-19"
   },
   {
    "company": "android",
