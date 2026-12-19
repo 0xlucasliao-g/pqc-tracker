@@ -1,6 +1,34 @@
 {
   "entries": [
     {
+      "date": "2026-12-20",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "EIP-8141 (Frame Transaction, Draft) merged two updates on 19 Dec 2026 UTC (20 Dec SGT): EIPs PR #12919 (17:57 UTC) cuts protocol-verifier proof floor pricing from 64 to 48 gas per byte so PQ signature frames such as leanSPHINCS are not penalized as arbitrary calldata, and EIPs PR #12882 (21:53 UTC) makes the transaction hash independent of proof bytes (keccak(0x06 || rlp(elided tx))), removing witness_hash. Status stays Proposed.",
+      "url": "https://github.com/ethereum/EIPs/pull/12882"
+    },
+    {
+      "date": "2026-12-20",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "EIP-8565 (VOUCH Instruction for ecRecover, Draft) was merged on 18 Dec 2026 13:55 UTC (EIPs PR #12965), letting accounts migrated away from ECDSA under EIP-8151 vouch for a single signature in transient storage across EIP-8141 frames; separately, EIP-8483 was updated on 18 Dec 2026 UTC to use a standalone leanXMSS verifier and a fixed block-level access list allowance. Status stays Proposed.",
+      "url": "https://eips.ethereum.org/EIPS/eip-8565"
+    },
+    {
+      "date": "2026-12-20",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "At the PQ-CL #11 post-quantum consensus breakout on 18 Dec 2026, Ethereum developers agreed to pause attester slashings from Glamsterdam until Izar while keeping proposer slashings in effect (awaiting formal confirmation), updating Informational Draft EIP-8560 so a quantum-recovered BLS aggregate key cannot slash up to 131,072 validators before Izar. Status stays Proposed.",
+      "url": "https://eips.ethereum.org/EIPS/eip-8560"
+    },
+    {
+      "date": "2026-12-20",
+      "chain": "all",
+      "type": "context",
+      "summary": "Alice & Bob, CISPA and Université Paris-Saclay published 'Shor Cuts: Factoring RSA-2048 with Fewer Logical Qubits and Fewer Shots' (arXiv:2612.28634, 17 Dec 2026): three improvements to Shor's algorithm cut Toffoli count by up to 20% at the same qubit count, save ~100 logical qubits at the same Toffoli count, or push the trade-off down to ~1,200 logical qubits (at under 4x Toffoli gates) for RSA-2048. This is a logical-level resource estimate targeting RSA rather than elliptic curves directly; no such fault-tolerant machine exists.",
+      "url": "https://arxiv.org/abs/2612.28634"
+    },
+    {
       "date": "2026-12-19",
       "chain": "tron",
       "type": "proposal",
