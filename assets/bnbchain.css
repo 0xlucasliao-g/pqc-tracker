@@ -60,7 +60,7 @@ a:hover{text-decoration:underline;text-decoration-color:currentColor}
 .bg-grid{display:block;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 25%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 25%,transparent 75%)}
 .bg-glow{background:radial-gradient(700px 360px at 50% -8%,var(--hero-a),transparent 70%),radial-gradient(500px 300px at 85% 0%,var(--hero-b),transparent 70%),var(--bg)}
 
-/* header: always dark like bnbchain.org (#14151A with a #1E2026 rule) */
+/* header: dark by default (#14151A with a #1E2026 rule); light mode switches it to a light bar */
 .topbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--hdr-bg);border-bottom:1px solid var(--hdr-line);color:var(--hdr-ink)}
 .topbar.scrolled{box-shadow:0 6px 24px -12px rgba(0,0,0,.6)}
 .topbar-inner{height:64px;gap:28px}
@@ -80,6 +80,15 @@ a:hover{text-decoration:underline;text-decoration-color:currentColor}
 .nav a{color:var(--hdr-muted);font-size:14px;font-weight:500;padding:6px 0;border-radius:0}
 .nav a:hover{color:var(--hdr-ink);background:none;text-decoration:none}
 .nav a.active{color:var(--bnb-yellow);background:none;box-shadow:inset 0 -2px 0 var(--bnb-yellow)}
+html[data-theme="light"]{
+  --hdr-bg:#FFFFFF;--hdr-line:#E1E2E5;--hdr-ink:#181A1E;--hdr-muted:#5C5F6A;
+}
+html[data-theme="light"] .topbar.scrolled{box-shadow:0 6px 24px -12px rgba(24,26,30,.18)}
+html[data-theme="light"] .sitetabs a:hover{background:#F1F2F3;color:#181A1E}
+html[data-theme="light"] .sitetabs a[aria-current=page]{color:#181A1E;background:#FFE900}
+html[data-theme="light"] .theme-toggle{background:#F7F7F8;border-color:#E1E2E5;color:#181A1E}
+html[data-theme="light"] .brand .brand-name{color:#181A1E}
+html[data-theme="light"] .nav a.active{color:#181A1E;box-shadow:inset 0 -2px 0 #EBD600}
 
 /* AI-generated content disclaimer: directly under the header on every page */
 .ai-disclaimer{background:var(--disclaimer-bg);border-bottom:1px solid var(--disclaimer-line);border-top:3px solid var(--disclaimer-line);color:var(--disclaimer-ink)}
