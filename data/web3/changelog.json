@@ -1,6 +1,34 @@
 {
   "entries": [
     {
+      "date": "2026-12-21",
+      "chain": "zcash",
+      "type": "proposal",
+      "summary": "zcash/zips PR #1540 merged on 20 Dec 2026 00:24 UTC (08:24 SGT), adding draft-alchemydc-emergency-shielded-pool-freeze (Emergency Freeze of Shielded Pools, Draft, ZIP Unassigned): a reserve soft fork that rejects any transaction with a component in a frozen Sapling, Orchard or Ironwood pool from that pool's freeze height if discrete-logarithm attacks become imminent, generalizing ZIP 257 to all shielded pools without changing network behavior unless activated. Status stays unchanged.",
+      "url": "https://github.com/zcash/zips/pull/1540"
+    },
+    {
+      "date": "2026-12-21",
+      "chain": "solana",
+      "type": "proposal",
+      "summary": "Three open post-quantum SIMDs were submitted on 20 Dec 2026 UTC in solana-improvement-documents: SIMD-0781 (PR #781) proposes PQ witness separation, byte-weighted signature fees and a Merkle-committed prunable witness plane; SIMD-0782 (PR #782) specifies a validator-side Q-Day emergency cutover protocol, two-stage DoS-safe recovery signature verification (TxV2 scheme 0xFE) and pq-key-registry v2; and SIMD-0784 (PR #784) raises the TxV1/TxV2 serialized size limit from 8,192 B to 12,288 B to fit multi-signer ML-DSA-44 transactions under SIMD-0759. Status stays Proposed.",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/781"
+    },
+    {
+      "date": "2026-12-21",
+      "chain": "dogecoin",
+      "type": "proposal",
+      "summary": "Dogecoin's post-quantum opcode work from Discussion #4123 has been formalized into three open DIP pull requests in dogecoin/dips (updated 20 Dec 2026 UTC): PR #12 specifies OP_CHECKSIGPQVERIFY (redefining OP_NOP9 for ML-DSA-44, ML-DSA-87 or SLH-DSA-SHA2-128s), PR #14 specifies 80-byte OP_RETURN claims for hash-locked P2PKH/P2SH outputs to mitigate spend-time exposure, and PR #15 (opened 19 Dec 2026 UTC) specifies hardened PQ wallet key derivation and addresses under \"Dogecoin PQ seed\". Status stays Proposed.",
+      "url": "https://github.com/dogecoin/dips/pull/15"
+    },
+    {
+      "date": "2026-12-21",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "Two open post-quantum consensus-specs PRs advanced on 19 Dec 2026 UTC: PR #6040 proposes allowing a one-time validator XMSS signing key rotation under PQ Orbit via execution request type 0x0b without exiting or moving stake, and PR #6037 preserves PQ registrations for exiting validators and builders in Heze until the Izar fork transition. Separately, pq.ethereum.org reported on 19 Dec 2026 that leanVM aligned pruned leanXMSS key generation with the specification's size parameter. Status stays Proposed.",
+      "url": "https://github.com/ethereum/consensus-specs/pull/6040"
+    },
+    {
       "date": "2026-12-20",
       "chain": "ethereum",
       "type": "proposal",
