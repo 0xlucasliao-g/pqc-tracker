@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "Web2 Post-Quantum Readiness Tracker",
-  "last_updated": "2026-12-19",
+  "last_updated": "2026-12-20",
   "schema_version": 1,
   "description": "Independent tracker of post-quantum cryptography research and deployment across major technology companies, mapped to the web2 cryptographic lifecycle.",
   "selection": "Companies chosen for the scale of the traffic, devices, keys or payments they secure, across nine segments. A company appears only in layers where public evidence exists or where an explicit gap is notable.",
@@ -947,7 +947,7 @@
     "acme-v02.api.letsencrypt.org",
     "letsencrypt.org"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-20"
   },
   {
    "id": "digicert",
@@ -988,7 +988,7 @@
    "probe_hosts": [
     "www.sectigo.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-20"
   },
   {
    "id": "okta",
@@ -1144,7 +1144,7 @@
    "id": "stripe",
    "name": "Stripe",
    "segment": "payments",
-   "summary": "Expanding hybrid PQ key exchange across its edge (Dashboard and API) with a 31 Dec 2026 target; live probe shows checkout.stripe.com negotiating X25519MLKEM768 by default and dashboard.stripe.com now accepting X25519MLKEM768 when offered alone (preferring X25519 with classical), while api.stripe.com still refuses. Four-phase roadmap through 2031 covers internal systems (2027), partners/vendors and signatures/certificates (2031).",
+   "summary": "Expanding hybrid PQ key exchange across its edge (Dashboard and API) with a 31 Dec 2026 target; live probes (20 Dec 2026) show checkout.stripe.com negotiating X25519MLKEM768 by default, while both api.stripe.com and dashboard.stripe.com now intermittently accept X25519MLKEM768 across edge nodes (preferring X25519 when offered with classical). Four-phase roadmap through 2031 covers internal systems (2027), partners/vendors and signatures/certificates (2031).",
    "roadmap": "Phase 1: edge PQ KEX by 31 Dec 2026; Phase 2: internal & crypto systems in 2027; Phases 3-4: partners/vendors & signatures/certs by 2031",
    "headline": [
     {
@@ -1158,7 +1158,7 @@
     "dashboard.stripe.com",
     "checkout.stripe.com"
    ],
-   "last_checked": "2026-12-18"
+   "last_checked": "2026-12-20"
   },
   {
    "id": "swift",
@@ -2901,7 +2901,7 @@
     "https://letsencrypt.org/2026/06/03/pq-certs.html"
    ],
    "id": "letsencrypt-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-20"
   },
   {
    "company": "letsencrypt",
@@ -2912,17 +2912,18 @@
    ],
    "vulnerability": "shor",
    "status": "Partially deployed",
-   "proposed": "-",
-   "solution": "letsencrypt.org negotiates X25519MLKEM768; the ACME API (acme-v02) does not (tracker probe)",
+   "proposed": "Hybrid ML-KEM (mlkem768x25519) on production ACME API in early January 2027",
+   "solution": "letsencrypt.org negotiates X25519MLKEM768; staging ACME API (acme-staging-v02) enabled mlkem768x25519 on 14 Dec 2026 (verified by probe); production ACME API (acme-v02) does not yet",
    "pq_algorithms": [
     "ml-kem"
    ],
-   "notes": "ACME traffic carries no long-lived secrets, so the HNDL impact is low.",
+   "notes": "Let's Encrypt announced on 14 Dec 2026 that mlkem768x25519 is enabled on its staging API, with production planned for early January 2027. ACME traffic carries no long-lived secrets, so the HNDL impact is low.",
    "sources": [
-    "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
+    "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json",
+    "https://community.letsencrypt.org/t/post-quantum-hybrid-tls-for-let-s-encrypt-api/254706"
    ],
    "id": "letsencrypt-kex",
-   "last_checked": "2026-12-16"
+   "last_checked": "2026-12-20"
   },
   {
    "company": "digicert",
@@ -2964,13 +2965,14 @@
    "pq_algorithms": [
     "ml-dsa"
    ],
-   "notes": "Explicitly not production-ready. Sectigo (11 Dec 2026) says eligible SCM Private CA customers can evaluate experimental private ML-DSA certificates now and that a post-quantum private PKI pilot is available.",
+   "notes": "Explicitly not production-ready. Sectigo (11 Dec and 16 Dec 2026) says eligible SCM Private CA customers can evaluate experimental private ML-DSA certificates via Private PQC and Sectigo PQC Labs, and through the Microsoft PQC pilot program selected customers can evaluate DV-only ML-DSA certificates in selected Microsoft environments for interoperability testing.",
    "sources": [
     "https://www.sectigo.com/enterprise-solutions/certificate-manager/private-pqc-faq",
-    "https://www.sectigo.com/resource-library/december-14-update-deprecation-of-ecc-p-256-issuing-cas"
+    "https://www.sectigo.com/resource-library/december-14-update-deprecation-of-ecc-p-256-issuing-cas",
+    "https://www.sectigo.com/resource-library/sectigo-helps-accelerate-pqc-readiness-for-all"
    ],
    "id": "sectigo-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-20"
   },
   {
    "company": "sectigo",
@@ -2987,12 +2989,13 @@
    "pq_algorithms": [
     "mtc"
    ],
-   "notes": "Sectigo (11 Dec 2026) moves ECC issuance off P-256 issuing CAs ahead of Chrome's 15 Mar 2027 distrust and will contact customers whose existing certificates need replacing. The MTC date depends on Chrome approval. Sectigo Quantum Ready (crypto discovery) is in early access, with GA planned for Q1 2027.",
+   "notes": "Sectigo (11 Dec 2026) moves ECC issuance off P-256 issuing CAs ahead of Chrome's 15 Mar 2027 distrust and will contact customers whose existing certificates need replacing. The Feb 2027 MTC date depends on Chrome approval. On 16 Dec 2026 Sectigo also launched free community discovery tools (crt.ninja) and PQCertified.org, a free public vendor PQC readiness registry; Sectigo Quantum Ready is in early access with GA planned for Q1 2027.",
    "sources": [
-    "https://www.sectigo.com/resource-library/december-14-update-deprecation-of-ecc-p-256-issuing-cas"
+    "https://www.sectigo.com/resource-library/december-14-update-deprecation-of-ecc-p-256-issuing-cas",
+    "https://www.sectigo.com/resource-library/sectigo-helps-accelerate-pqc-readiness-for-all"
    ],
    "id": "sectigo-certs-2",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-20"
   },
   {
    "company": "okta",
@@ -3281,7 +3284,7 @@
    "vulnerability": "shor",
    "status": "Proposed",
    "proposed": "Hybrid PQ key exchange by 31 Dec 2026",
-   "solution": "checkout.stripe.com negotiates X25519MLKEM768 by default; dashboard.stripe.com now accepts X25519MLKEM768-only handshake (prefers X25519 with classical); api.stripe.com still refuses (18 Dec 2026 probe)",
+   "solution": "checkout.stripe.com negotiates X25519MLKEM768 by default; both api.stripe.com and dashboard.stripe.com now intermittently accept X25519MLKEM768 across edge nodes (preferring X25519 when offered with classical; 20 Dec 2026 probe)",
    "pq_algorithms": [
     "ml-kem"
    ],
@@ -3292,7 +3295,7 @@
     "https://stripe.com/pqc"
    ],
    "id": "stripe-kex",
-   "last_checked": "2026-12-18"
+   "last_checked": "2026-12-20"
   },
   {
    "company": "swift",
@@ -3553,6 +3556,14 @@
    "text": "Quantum-vulnerable public-key algorithms deprecated after 2030 and disallowed after 2035 (112-bit security deprecated 2030).",
    "kind": "published",
    "url": "https://csrc.nist.gov/pubs/ir/8547/final"
+  },
+  {
+   "date": "2026-11-06",
+   "body": "IETF",
+   "title": "RFC 10073 & RFC 10082 (Composite ML-DSA for X.509 and CMS)",
+   "text": "Proposed Standards defining PQ/traditional hybrid composite signatures combining ML-DSA with RSA, ECDSA and EdDSA for X.509 PKI (RFC 10073) and CMS (RFC 10082).",
+   "kind": "published",
+   "url": "https://www.rfc-editor.org/info/rfc10073"
   },
   {
    "date": "2026-11-25",

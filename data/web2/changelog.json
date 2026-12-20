@@ -1,6 +1,34 @@
 {
  "entries": [
   {
+   "date": "2026-12-20",
+   "company": "stripe",
+   "type": "probe",
+   "summary": "TLS probe: api.stripe.com flipped from Refused to Accepted on an X25519MLKEM768-only handshake (while dashboard.stripe.com flipped to Refused in the single probe run), keeping the single-pass count at 43 of 47 probed hosts. Repeat handshakes confirm both api.stripe.com and dashboard.stripe.com now intermittently accept X25519MLKEM768 across edge nodes while still preferring X25519 when offered with classical, consistent with an active edge rollout ahead of Stripe's 31 Dec 2026 target. checkout.stripe.com negotiates X25519MLKEM768 by default. stripe summary and stripe-kex updated; status unchanged (Proposed).",
+   "url": "https://stripe.com/pqc"
+  },
+  {
+   "date": "2026-12-20",
+   "company": "sectigo",
+   "type": "implementation",
+   "summary": "Sectigo (16 Dec 2026): opened early access to emerging post-quantum certificate technologies via Sectigo PQC Labs and participation in the Microsoft PQC pilot program (enabling selected customers to evaluate DV-only ML-DSA certificates in selected Microsoft environments), released free community discovery tools (crt.ninja), and launched PQCertified.org, a free public vendor PQC readiness registry. Reiterated its February 2027 GA target for Merkle Tree Certificates (subject to Chrome approval). sectigo-certs and sectigo-certs-2 updated; statuses unchanged.",
+   "url": "https://www.sectigo.com/resource-library/sectigo-helps-accelerate-pqc-readiness-for-all"
+  },
+  {
+   "date": "2026-12-20",
+   "company": "letsencrypt",
+   "type": "implementation",
+   "summary": "Let's Encrypt API Announcements (14 Dec 2026): enabled post-quantum hybrid key exchange (mlkem768x25519 / X25519MLKEM768) on its staging ACME API (acme-staging-v02.api.letsencrypt.org, verified live today) and announced plans to enable it on the production ACME API (acme-v02.api.letsencrypt.org) in early January 2027. letsencrypt-kex updated; status unchanged (Partially deployed).",
+   "url": "https://community.letsencrypt.org/t/post-quantum-hybrid-tls-for-let-s-encrypt-api/254706"
+  },
+  {
+   "date": "2026-12-20",
+   "company": "all",
+   "type": "standard",
+   "summary": "Added IETF Proposed Standards RFC 10073 (Composite ML-DSA for X.509 PKI, Nov 2026) and RFC 10082 (Composite ML-DSA for CMS, Nov 2026) to the standards timeline; both define concrete PQ/traditional hybrid signature combinations pairing ML-DSA with RSA, ECDSA and EdDSA.",
+   "url": "https://www.rfc-editor.org/info/rfc10073"
+  },
+  {
    "date": "2026-12-18",
    "company": "azure",
    "type": "plan",
