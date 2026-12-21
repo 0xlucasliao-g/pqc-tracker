@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "Web2 Post-Quantum Readiness Tracker",
-  "last_updated": "2026-12-17",
+  "last_updated": "2026-12-21",
   "schema_version": 1,
   "description": "Independent tracker of post-quantum cryptography research and deployment across major technology companies, mapped to the web2 cryptographic lifecycle.",
   "selection": "Companies chosen for the scale of the traffic, devices, keys or payments they secure, across nine segments. A company appears only in layers where public evidence exists or where an explicit gap is notable.",
@@ -412,7 +412,7 @@
     }
    ],
    "probe_hosts": [],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "firefox",
@@ -438,7 +438,7 @@
     }
    ],
    "probe_hosts": [],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "edge",
@@ -464,7 +464,7 @@
     }
    ],
    "probe_hosts": [],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-19"
   },
   {
    "id": "apple",
@@ -498,14 +498,14 @@
     "www.apple.com",
     "www.icloud.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "aws",
    "name": "Amazon Web Services",
    "segment": "cloud",
-   "summary": "Public AWS service endpoints (KMS, ACM, Secrets Manager, most control planes) enforce hybrid ML-KEM for clients that offer it; CloudFront viewer side is on by default; ALB/NLB/API Gateway are opt-in. KMS has ML-DSA and ML-KEM keys and Private CA issues ML-DSA certificates.",
-   "roadmap": "AWS PQC migration plan (phased: confidentiality first, then signatures)",
+   "summary": "90% of AWS services support hybrid ML-KEM on public endpoints, with full public TLS and protocol completion targeted by Mar 2027; CloudFront viewer side is default on; ALB/NLB/API Gateway, Site-to-Site VPN and Client VPN are opt-in. KMS has ML-DSA and ML-KEM keys, CloudHSM supports ML-DSA, Private CA issues ML-DSA certs, and ACM targets MTC test infrastructure in early 2027 and PQ cert issuance by 31 Dec 2027.",
+   "roadmap": "Mar 2027: all public service TLS & protocol PQ KEX; early 2027: ACM MTC test infrastructure; 31 Dec 2027: ACM PQ certificate issuance",
    "headline": [
     {
      "label": "Service-by-service ML-KEM status",
@@ -527,7 +527,7 @@
     "kms.us-east-1.amazonaws.com",
     "aws.amazon.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-18"
   },
   {
    "id": "gcp",
@@ -562,9 +562,14 @@
    "id": "azure",
    "name": "Microsoft Azure",
    "segment": "cloud",
-   "summary": "App Service, Functions and Front Door negotiate hybrid X25519MLKEM768 opportunistically for TLS 1.3 clients. Microsoft's Quantum Safe Program accelerated its target to transition products and services to PQC by 2029.",
-   "roadmap": "Transition Microsoft products and services to PQC by 2029",
+   "summary": "App Service, Functions and Front Door negotiate hybrid X25519MLKEM768 opportunistically for TLS 1.3 clients. On 18 Dec 2026 Microsoft accelerated its target to transition critical products and services to hybrid PQC by two years, from 2029 to the end of 2027 (detailed roadmap due late Jan 2027), and joined the Linux Foundation Post-Quantum Cryptography Alliance (PQCA).",
+   "roadmap": "Transition critical Microsoft products and services to hybrid PQC by end of 2027 (accelerated from 2029; detailed roadmap late Jan 2027)",
    "headline": [
+    {
+     "label": "Accelerating transition to end of 2027 (Dec 2026)",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
+     "status": "Plan"
+    },
     {
      "label": "Accelerating the quantum-safe timeline (Jun 2026)",
      "url": "https://www.microsoft.com/en-us/security/blog/2026/06/30/microsoft-advances-quantum-safe-security-as-the-risk-timeline-shifts/",
@@ -580,15 +585,20 @@
     "management.azure.com",
     "azure.microsoft.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-19"
   },
   {
    "id": "oracle",
    "name": "Oracle (OCI & Java)",
    "segment": "cloud",
-   "summary": "Oracle JDK 27 (Sep 2026) enables X25519MLKEM768 by default in JSSE (JEP 527), backported to JDK 25.0.5; ML-KEM and ML-DSA APIs since JDK 24, backported to JDK 21 and 17 in Oct 2026. On 11 Dec 2026 Oracle set out its PQC strategy: hybrid TLS for JDK 21/17 in the January 2027 CPU, ML-DSA TLS authentication in JDK 28, and hybrid key exchange across TLS 1.3, SSH and IKEv2. OCI-specific PQ endpoint/KMS status is not documented publicly.",
+   "summary": "Oracle JDK 27 (Sep 2026) enables X25519MLKEM768 by default in JSSE (JEP 527), backported to JDK 25.0.5; ML-KEM/ML-DSA APIs backported to JDK 21 and 17 (Oct 2026). On 16 Dec 2026 Oracle said it is accelerating PQC plans across product roadmaps including OCI after the NSA advisory, detailing Oracle Linux 9.7/10.1 (PQC enabled by default in 10.1 with OpenSSL 3.5), Database 19c RU 19.32 and 26ai ML-KEM TLS 1.3, Jipher 20/20.1 FIPS 140-3, and Data Safe Cryptographic Posture Assessment. OCI-specific PQ endpoint/KMS status remains undocumented.",
    "roadmap": "Hybrid TLS for JDK 21/17 in the January 2027 CPU; JDK 11/8 'in the second half'; ML-DSA TLS authentication in JDK 28; no OCI-wide date",
    "headline": [
+    {
+     "label": "Accelerating PQC path (16 Dec 2026)",
+     "url": "https://blogs.oracle.com/security/post-quantum-cryptography-at-oracle-accelerating-our-path-together",
+     "status": "Plan"
+    },
     {
      "label": "Java 27 PQC announcement",
      "url": "https://www.oracle.com/sg/news/announcement/oracle-releases-java-27-and-strengthens-post-quantum-cryptography-support-2026-09-15/",
@@ -609,7 +619,7 @@
     "www.oracle.com",
     "cloud.oracle.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-19"
   },
   {
    "id": "ibm",
@@ -661,7 +671,7 @@
    "probe_hosts": [
     "www.alibabacloud.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "cloudflare",
@@ -707,7 +717,7 @@
    "probe_hosts": [
     "www.akamai.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "fastly",
@@ -730,15 +740,20 @@
    "probe_hosts": [
     "www.fastly.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "windows",
    "name": "Microsoft Windows",
    "segment": "os",
-   "summary": "ML-KEM/ML-DSA CNG APIs GA (Nov 2025); Schannel hybrid TLS 1.3 GA July 2026 but off by default; AD CS issues ML-DSA certificates on Windows Server 2025; PQC UEFI Secure Boot requirements published.",
-   "roadmap": "Products and services to PQC by 2029",
+   "summary": "ML-KEM/ML-DSA CNG APIs GA (Nov 2025); Schannel hybrid TLS 1.3 GA July 2026 (opt-in); AD CS issues ML-DSA certificates on Windows Server 2025; PQC capabilities also available on Windows 365 Cloud PCs; PQC UEFI Secure Boot requirements published. Microsoft accelerated its critical products and services hybrid PQC target to end of 2027 (18 Dec 2026).",
+   "roadmap": "Critical Microsoft products and services to hybrid PQC by end of 2027 (accelerated from 2029; detailed roadmap late Jan 2027)",
    "headline": [
+    {
+     "label": "Moving to PQC with Windows (Dec 2026)",
+     "url": "https://blogs.windows.com/windowsexperience/2026/12/18/moving-to-post-quantum-cryptography-with-windows/",
+     "status": "Statement"
+    },
     {
      "label": "PQC APIs GA",
      "url": "https://techcommunity.microsoft.com/blog/microsoft-security-blog/post-quantum-cryptography-apis-now-generally-available-on-microsoft-platforms/4469093",
@@ -758,7 +773,7 @@
    "probe_hosts": [
     "www.microsoft.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-19"
   },
   {
    "id": "android",
@@ -809,7 +824,7 @@
    "probe_hosts": [
     "www.samsung.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "openssl",
@@ -843,7 +858,7 @@
     "www.openssl.org",
     "www.openssh.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "signal",
@@ -866,7 +881,7 @@
    "probe_hosts": [
     "signal.org"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "meta",
@@ -885,7 +900,7 @@
     "www.whatsapp.com",
     "www.facebook.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "zoom",
@@ -908,7 +923,7 @@
    "probe_hosts": [
     "zoom.us"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "letsencrypt",
@@ -932,13 +947,13 @@
     "acme-v02.api.letsencrypt.org",
     "letsencrypt.org"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-20"
   },
   {
    "id": "digicert",
    "name": "DigiCert",
    "segment": "pki",
-   "summary": "Private CA and Trust Lifecycle Manager issue ML-DSA-44/65/87 certificates (CRL revocation, no OCSP). No publicly trusted PQ TLS certificates exist yet in any root store. On 7 Dec 2026 DigiCert said its default P-384 and RSA public TLS chains are unaffected by Chrome's 15 Mar 2027 P-256 cutoff, that every external DigiCert system supports hybrid ML-KEM, and that its internal PKI runs on private PQC roots and intermediates.",
+   "summary": "Issues private ML-DSA certificates via Trust Lifecycle Manager and its internal PQC root; opened an Early Access Program (17 Dec 2026) for public Merkle Tree Certificates (MTCs) through CertCentral for browser, vendor and enterprise interoperability testing.",
    "roadmap": "-",
    "headline": [
     {
@@ -950,7 +965,7 @@
    "probe_hosts": [
     "www.digicert.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-18"
   },
   {
    "id": "sectigo",
@@ -973,14 +988,14 @@
    "probe_hosts": [
     "www.sectigo.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-20"
   },
   {
    "id": "okta",
    "name": "Okta",
    "segment": "pki",
-   "summary": "Roadmap: hybrid ML-KEM key exchange at its edge and federation layer, then tenant controls for PQC-ready standards; accelerated its Cryptography Taskforce after the 2 Dec 2026 joint statement. PQ token signing is not announced.",
-   "roadmap": "No public dates",
+   "summary": "Published a detailed 2027 PQC roadmap for Okta and Auth0 (16 Dec 2026): hybrid X25519MLKEM768 across all managed TLS/mTLS endpoints by Q2 2027 (Auth0 cloud already live), ML-DSA token signing GA in Q2 2027 (Auth0) and H2 2027 (Okta), ML-DSA passkeys and Okta Verify ML-DSA-65 in Q2 2027, and full PQC completion targeted for Q4 2027.",
+   "roadmap": "Q1 2027: rotate remaining P-256 cert chains, TLS 1.3; Q2 2027: X25519MLKEM768 on all TLS/mTLS, ML-DSA passkeys & Okta Verify, Auth0 ML-DSA tokens; H2 2027: Okta ML-DSA tokens; Q4 2027: full PQC completion",
    "headline": [
     {
      "label": "Quantum computing and identity security",
@@ -997,7 +1012,7 @@
     "www.okta.com",
     "login.okta.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-18"
   },
   {
    "id": "thales",
@@ -1015,7 +1030,7 @@
    "probe_hosts": [
     "cpl.thalesgroup.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "entrust",
@@ -1033,7 +1048,7 @@
    "probe_hosts": [
     "www.entrust.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "utimaco",
@@ -1051,7 +1066,7 @@
    "probe_hosts": [
     "utimaco.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "visa",
@@ -1080,7 +1095,7 @@
     "www.visa.com",
     "developer.visa.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "mastercard",
@@ -1099,7 +1114,7 @@
     "www.mastercard.com",
     "developer.mastercard.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "paypal",
@@ -1123,14 +1138,14 @@
     "www.paypal.com",
     "api-m.paypal.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "stripe",
    "name": "Stripe",
    "segment": "payments",
-   "summary": "Expects to support post-quantum key exchange for compatible clients on its dashboard and API by 31 Dec 2026; no client changes needed beyond up-to-date TLS libraries.",
-   "roadmap": "PQ key exchange on API/dashboard by 31 Dec 2026",
+   "summary": "Expanding hybrid PQ key exchange across its edge (Dashboard and API) with a 31 Dec 2026 target; live probes (20 Dec 2026) show checkout.stripe.com negotiating X25519MLKEM768 by default, while both api.stripe.com and dashboard.stripe.com now intermittently accept X25519MLKEM768 across edge nodes (preferring X25519 when offered with classical). Four-phase roadmap through 2031 covers internal systems (2027), partners/vendors and signatures/certificates (2031).",
+   "roadmap": "Phase 1: edge PQ KEX by 31 Dec 2026; Phase 2: internal & crypto systems in 2027; Phases 3-4: partners/vendors & signatures/certs by 2031",
    "headline": [
     {
      "label": "Securing internet commerce with PQC",
@@ -1143,7 +1158,7 @@
     "dashboard.stripe.com",
     "checkout.stripe.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-20"
   },
   {
    "id": "swift",
@@ -1166,7 +1181,7 @@
    "probe_hosts": [
     "www.swift.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "intel",
@@ -1190,7 +1205,7 @@
    "id": "nxp",
    "name": "NXP Semiconductors",
    "segment": "chips",
-   "summary": "The preproduction i.MX 94 EdgeLock Secure Enclave verifies NXP-signed enclave firmware with hybrid ML-DSA + ECDSA (PQ secure boot, debug and updates); ELE HSM API exposes ML-DSA.",
+   "summary": "Integrates hybrid ML-DSA hardware roots of trust across selected processors (i.MX 95, 952, 94, 937), microcontrollers (MCX N T, A5, W70), automotive (S32N, S32K5) and next-gen secure elements; i.MX 94 EdgeLock Secure Enclave verifies NXP-signed firmware with hybrid ML-DSA + ECDSA and exposes ML-DSA via its ELE HSM API.",
    "roadmap": "-",
    "headline": [
     {
@@ -1207,7 +1222,7 @@
    "probe_hosts": [
     "www.nxp.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-18"
   },
   {
    "id": "infineon",
@@ -1230,7 +1245,7 @@
    "probe_hosts": [
     "www.infineon.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   }
  ],
  "rows": [
@@ -1254,7 +1269,7 @@
     "https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/browsers-and-post-quantum-cryptography/4579454"
    ],
    "id": "chrome-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "chrome",
@@ -1281,7 +1296,7 @@
     "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
    ],
    "id": "chrome-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "chrome",
@@ -1303,7 +1318,7 @@
     "https://www.xda-developers.com/google-rushed-replace-cryptographic-signing-key-chrome-before-nsa/"
    ],
    "id": "chrome-codesign",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "chrome",
@@ -1322,7 +1337,7 @@
     "https://arxiv.org/abs/quant-ph/9605043"
    ],
    "id": "chrome-hash",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "firefox",
@@ -1346,7 +1361,7 @@
     "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/"
    ],
    "id": "firefox-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "firefox",
@@ -1371,7 +1386,7 @@
     "https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/Hz2eddjL68c"
    ],
    "id": "firefox-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "firefox",
@@ -1390,7 +1405,7 @@
     "https://arxiv.org/abs/quant-ph/9605043"
    ],
    "id": "firefox-hash",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "edge",
@@ -1413,7 +1428,7 @@
     "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/"
    ],
    "id": "edge-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-19"
   },
   {
    "company": "edge",
@@ -1438,7 +1453,7 @@
     "https://raw.githubusercontent.com/TrustedRootProgram/Program-Requirements/main/Announcements.md"
    ],
    "id": "edge-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-19"
   },
   {
    "company": "apple",
@@ -1461,7 +1476,7 @@
     "https://developer.apple.com/videos/play/wwdc2025/314/"
    ],
    "id": "apple-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "apple",
@@ -1486,7 +1501,7 @@
     "https://raw.githubusercontent.com/apple/apple-root-program/main/policy.md"
    ],
    "id": "apple-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "apple",
@@ -1508,7 +1523,7 @@
     "https://support.apple.com/guide/security/quantum-secure-cryptography-apple-devices-secc7c82e533/web"
    ],
    "id": "apple-e2ee",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "apple",
@@ -1532,7 +1547,7 @@
     "https://developer.apple.com/videos/play/wwdc2025/314/"
    ],
    "id": "apple-kms",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "apple",
@@ -1552,7 +1567,7 @@
     "https://support.apple.com/guide/security/quantum-secure-cryptography-apple-devices-secc7c82e533/web"
    ],
    "id": "apple-codesign",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "aws",
@@ -1568,14 +1583,15 @@
    "pq_algorithms": [
     "ml-kem"
    ],
-   "notes": "Customers must update SDK/TLS clients to advertise ML-KEM. AWS (2 Dec 2026): a significant majority of API endpoints already support PQC and it is accelerating completion.",
+   "notes": "Customers must update SDK/TLS clients to advertise ML-KEM. AWS Security Blog (16 Dec 2026): 90% of AWS services already support PQ key exchange on public endpoints, targeting completion across all public service TLS endpoints and all protocols by Mar 2027; TLS key-exchange logging added to CloudTrail and ELB connection logs.",
    "sources": [
     "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/",
     "https://docs.aws.amazon.com/kms/latest/developerguide/pqtls.html",
-    "https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/"
+    "https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/",
+    "https://aws.amazon.com/blogs/security/accelerating-pqc-migration-on-aws/"
    ],
    "id": "aws-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-18"
   },
   {
    "company": "aws",
@@ -1596,7 +1612,7 @@
     "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/"
    ],
    "id": "aws-kex-2",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "aws",
@@ -1617,7 +1633,7 @@
     "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/"
    ],
    "id": "aws-kex-3",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "aws",
@@ -1634,12 +1650,13 @@
    "pq_algorithms": [
     "ml-dsa"
    ],
-   "notes": "Private PKI only; ACM public certificates remain classical.",
+   "notes": "Private PKI only for now; ACM public certificates remain classical. AWS Security Blog (16 Dec 2026): AWS CloudHSM supports ML-DSA signatures, IAM Roles Anywhere can authenticate with ML-DSA certs from Private CA over PQ TLS, ACM will offer Merkle Tree Certificate (MTC) test infrastructure in early 2027, and AWS moved up its goal to issue PQ certificates in ACM to 31 Dec 2027.",
    "sources": [
-    "https://aws.amazon.com/about-aws/whats-new/2025/11/aws-private-ca-post-quantum-digital-certificates/"
+    "https://aws.amazon.com/about-aws/whats-new/2025/11/aws-private-ca-post-quantum-digital-certificates/",
+    "https://aws.amazon.com/blogs/security/accelerating-pqc-migration-on-aws/"
    ],
    "id": "aws-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-18"
   },
   {
    "company": "aws",
@@ -1662,7 +1679,7 @@
     "https://aws.amazon.com/blogs/security/how-to-create-post-quantum-signatures-using-aws-kms-and-ml-dsa/"
    ],
    "id": "aws-codesign",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "aws",
@@ -1687,12 +1704,12 @@
     "https://aws.amazon.com/blogs/security/using-ml-kem-keys-in-aws-kms-to-replace-rsa-encryption/"
    ],
    "id": "aws-kms",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "aws",
    "layer": "vpn",
-   "component": "Site-to-Site VPN and Transfer Family SFTP",
+   "component": "Site-to-Site VPN, Client VPN and Transfer Family SFTP",
    "vulnerable": [
     "ecdh",
     "ffdh"
@@ -1704,12 +1721,13 @@
    "pq_algorithms": [
     "ml-kem"
    ],
-   "notes": "Customer must reconfigure tunnels/endpoints.",
+   "notes": "Customer must reconfigure tunnels/endpoints. AWS Security Blog (16 Dec 2026) confirmed ML-KEM PQC protection was recently added to AWS Client VPN alongside AWS Site-to-Site VPN and Transfer Family SFTP.",
    "sources": [
-    "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/"
+    "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/",
+    "https://aws.amazon.com/blogs/security/accelerating-pqc-migration-on-aws/"
    ],
    "id": "aws-vpn",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-18"
   },
   {
    "company": "aws",
@@ -1729,7 +1747,7 @@
     "https://arxiv.org/abs/quant-ph/9605043"
    ],
    "id": "aws-rest",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "gcp",
@@ -1750,7 +1768,7 @@
     "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap"
    ],
    "id": "gcp-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "gcp",
@@ -1771,7 +1789,7 @@
     "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap"
    ],
    "id": "gcp-kex-2",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "gcp",
@@ -1820,7 +1838,7 @@
     "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap"
    ],
    "id": "gcp-codesign",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "gcp",
@@ -1867,7 +1885,7 @@
     "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap"
    ],
    "id": "gcp-vpn",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "gcp",
@@ -1890,7 +1908,7 @@
     "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap"
    ],
    "id": "gcp-rot",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "azure",
@@ -1912,7 +1930,7 @@
     "https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/azure-front-door-now-supports-post-quantum-resilient-hybrid-tls-1-3/4571081"
    ],
    "id": "azure-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-19"
   },
   {
    "company": "azure",
@@ -1933,7 +1951,7 @@
     "https://github.com/Azure/azure-rest-api-specs/commit/f1ae9f733365d5dec144d336fbe8e059d6ada1c6"
    ],
    "id": "azure-kms",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-19"
   },
   {
    "company": "azure",
@@ -1950,13 +1968,14 @@
    "pq_algorithms": [
     "ml-dsa"
    ],
-   "notes": "Target: products and services on PQC by 2029.",
+   "notes": "Microsoft (18 Dec 2026) accelerated its target for transitioning critical products and services to hybrid PQC from 2029 to the end of 2027, with a detailed roadmap update planned for late January 2027.",
    "sources": [
     "https://www.microsoft.com/en-us/security/blog/2026/06/30/microsoft-advances-quantum-safe-security-as-the-risk-timeline-shifts/",
-    "https://www.microsoft.com/en-us/security/blog/2025/08/20/quantum-safe-security-progress-towards-next-generation-cryptography/"
+    "https://www.microsoft.com/en-us/security/blog/2025/08/20/quantum-safe-security-progress-towards-next-generation-cryptography/",
+    "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/"
    ],
    "id": "azure-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-19"
   },
   {
    "company": "azure",
@@ -1976,7 +1995,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "azure-kex-2",
-   "last_checked": "2026-12-16"
+   "last_checked": "2026-12-19"
   },
   {
    "company": "oracle",
@@ -1992,14 +2011,15 @@
    "pq_algorithms": [
     "ml-kem"
    ],
-   "notes": "Oracle (11 Dec 2026): its Java Cryptographic Roadmap targets hybrid TLS 1.3 key exchange for JDK 21 and 17 in the January 2027 CPU, and ML-KEM, ML-DSA and hybrid TLS 1.3 for JDK 11 and 8 'in the second half' (no year given in the post). OCI is first cloud with JDK 27.",
+   "notes": "Oracle (11 Dec 2026) targets hybrid TLS 1.3 for JDK 21/17 in the Jan 2027 CPU and JDK 11/8 'in the second half'. On 16 Dec 2026 Oracle added that Oracle Linux 9.7 has a PQ sub-policy and hybrid ML-KEM in FIPS mode, Oracle Linux 10.1 enables PQC by default (OpenSSL 3.5), and Oracle Database 19c RU 19.32 adds TLS 1.3 with ML-KEM and FIPS 140-3 mode alongside AI Database 26ai. OCI is first cloud with JDK 27.",
    "sources": [
     "https://www.oracle.com/sg/news/announcement/oracle-releases-java-27-and-strengthens-post-quantum-cryptography-support-2026-09-15/",
     "https://openjdk.org/jeps/527",
-    "https://blogs.oracle.com/security/post-quantum-cryptography-strategy"
+    "https://blogs.oracle.com/security/post-quantum-cryptography-strategy",
+    "https://blogs.oracle.com/security/post-quantum-cryptography-at-oracle-accelerating-our-path-together"
    ],
    "id": "oracle-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-19"
   },
   {
    "company": "oracle",
@@ -2017,13 +2037,14 @@
     "ml-kem",
     "ml-dsa"
    ],
-   "notes": "Oracle (11 Dec 2026) says JDK 26 added an HPKE API and that post-quantum HPKE support is planned for a future release.",
+   "notes": "Oracle (11 Dec 2026) says JDK 26 added an HPKE API with PQ HPKE planned for a future release. On 16 Dec 2026 Oracle noted Oracle Jipher 20 and 20.1 provide FIPS 140-3 ML-KEM and ML-DSA for Java, and Oracle Data Safe includes a Cryptographic Posture Assessment alongside CBOM guidance for Oracle Database.",
    "sources": [
     "https://blogs.oracle.com/java/post-quantum-cryptography-in-long-term-support-jdk-releases",
-    "https://blogs.oracle.com/security/post-quantum-cryptography-strategy"
+    "https://blogs.oracle.com/security/post-quantum-cryptography-strategy",
+    "https://blogs.oracle.com/security/post-quantum-cryptography-at-oracle-accelerating-our-path-together"
    ],
    "id": "oracle-kms",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-19"
   },
   {
    "company": "oracle",
@@ -2046,7 +2067,7 @@
     "https://blogs.oracle.com/security/post-quantum-cryptography-strategy"
    ],
    "id": "oracle-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-19"
   },
   {
    "company": "oracle",
@@ -2067,7 +2088,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "oracle-kex-2",
-   "last_checked": "2026-12-16"
+   "last_checked": "2026-12-19"
   },
   {
    "company": "ibm",
@@ -2159,7 +2180,7 @@
     "https://www.alibabacloud.com/help/en/edge-security-acceleration/esa/user-guide/post-quantum-encryption"
    ],
    "id": "alibaba-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "alibaba",
@@ -2183,7 +2204,7 @@
     "https://www.alibabacloud.com/help/en/kms/cloud-hardware-security-module/product-overview/gvsm-post-quantum-cipher-machine-beta"
    ],
    "id": "alibaba-kms",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "cloudflare",
@@ -2255,7 +2276,7 @@
     "https://blog.cloudflare.com/pq-your-domain/"
    ],
    "id": "cloudflare-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "cloudflare",
@@ -2276,7 +2297,7 @@
     "https://blog.cloudflare.com/project-quantum-leap"
    ],
    "id": "cloudflare-vpn",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "akamai",
@@ -2297,7 +2318,7 @@
     "https://www.akamai.com/blog/security/post-quantum-readiness-akamai-deployment"
    ],
    "id": "akamai-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "akamai",
@@ -2319,7 +2340,7 @@
     "https://www.akamai.com/blog/security/post-quantum-readiness-akamai-deployment"
    ],
    "id": "akamai-kex-2",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "akamai",
@@ -2342,7 +2363,7 @@
     "https://www.akamai.com/blog/security/post-quantum-readiness-akamai-deployment"
    ],
    "id": "akamai-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "fastly",
@@ -2364,7 +2385,7 @@
     "https://www.fastly.com/blog/post-quantum-key-exchange-origins"
    ],
    "id": "fastly-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "fastly",
@@ -2406,7 +2427,7 @@
     "https://www.fastly.com/blog/future-proofing-tls-encryption-against-quantum-threats"
    ],
    "id": "fastly-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "windows",
@@ -2422,13 +2443,14 @@
    "pq_algorithms": [
     "ml-kem"
    ],
-   "notes": "Enable via Group Policy or Enable-TlsEccCurve.",
+   "notes": "Enable via Group Policy, Microsoft Intune or Enable-TlsEccCurve. Windows 11 (24H2+), Windows Server 2025 and Windows 365 Cloud PCs support hybrid and pure PQ TLS 1.3 key exchange via software updates (18 Dec 2026).",
    "sources": [
     "https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/asp-net-kestrel-and-schannel-ga-with-tls-1-3-post-quantum-cryptography/4536649",
-    "https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/windows-tls-1-3-and-post-quantum-crypto-faq/4556389"
+    "https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/windows-tls-1-3-and-post-quantum-crypto-faq/4556389",
+    "https://blogs.windows.com/windowsexperience/2026/12/18/moving-to-post-quantum-cryptography-with-windows/"
    ],
    "id": "windows-kex",
-   "last_checked": "2026-12-16"
+   "last_checked": "2026-12-19"
   },
   {
    "company": "windows",
@@ -2447,12 +2469,13 @@
     "ml-kem",
     "ml-dsa"
    ],
-   "notes": "",
+   "notes": "Windows 11 (24H2+), Windows Server 2025 and Windows 365 Cloud PCs support ML-KEM, ML-DSA and their composite versions via CNG and SymCrypt (18 Dec 2026).",
    "sources": [
-    "https://techcommunity.microsoft.com/blog/microsoft-security-blog/post-quantum-cryptography-apis-now-generally-available-on-microsoft-platforms/4469093"
+    "https://techcommunity.microsoft.com/blog/microsoft-security-blog/post-quantum-cryptography-apis-now-generally-available-on-microsoft-platforms/4469093",
+    "https://blogs.windows.com/windowsexperience/2026/12/18/moving-to-post-quantum-cryptography-with-windows/"
    ],
    "id": "windows-kms",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-19"
   },
   {
    "company": "windows",
@@ -2474,7 +2497,7 @@
     "https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/ml-dsa-overview"
    ],
    "id": "windows-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-19"
   },
   {
    "company": "windows",
@@ -2496,7 +2519,7 @@
     "https://www.microsoft.com/en-us/security/blog/2026/06/30/microsoft-advances-quantum-safe-security-as-the-risk-timeline-shifts/"
    ],
    "id": "windows-codesign",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-19"
   },
   {
    "company": "android",
@@ -2609,7 +2632,7 @@
     "https://news.samsung.com/global/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet"
    ],
    "id": "samsung-rest",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "samsung",
@@ -2631,7 +2654,7 @@
     "https://news.samsung.com/global/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet"
    ],
    "id": "samsung-rot",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "openssl",
@@ -2653,7 +2676,7 @@
     "https://docs.openssl.org/3.5/man3/SSL_CONF_cmd/"
    ],
    "id": "openssl-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "openssl",
@@ -2674,7 +2697,7 @@
     "https://www.openssh.org/pq.html"
    ],
    "id": "openssl-vpn",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "openssl",
@@ -2701,7 +2724,7 @@
     "https://github.com/openssh/openssh-portable/commit/acb35033def774efcce941b470adba3a8aed7bda"
    ],
    "id": "openssl-vpn-2",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "openssl",
@@ -2719,12 +2742,13 @@
     "ml-dsa",
     "slh-dsa"
    ],
-   "notes": "",
+   "notes": "Open Quantum Safe (Linux Foundation PQCA) released liboqs 0.17.0 (17 Dec 2026), integrating with OpenSSL >= 3 via oqs-provider and with OQS-OpenSSH to enable all eight NIST Round 3 additional-signature ('on-ramp') candidates by default (FAEST, MQOM v3, SDitH, MAYO, QR-UOV, SNOVA, UOV, SQIsign) alongside mlkem-native/mldsa-native v2.0.0, ML-DSA external-μ and HQC v5.1.0 with AVX2 backends for algorithm diversity beyond structured lattices.",
    "sources": [
-    "https://openssl.foundation/news/the-features-of-3-5-hybrid-ml-kem"
+    "https://openssl.foundation/news/the-features-of-3-5-hybrid-ml-kem",
+    "https://pqca.org/blog/2026/liboqs-0-17-0-every-round-3-on-ramp-signature-ready-to-test/"
    ],
    "id": "openssl-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "openssl",
@@ -2747,7 +2771,7 @@
     "https://docs.kernel.org/7.0/admin-guide/module-signing.html"
    ],
    "id": "openssl-codesign",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "signal",
@@ -2770,7 +2794,7 @@
     "https://signal.org/docs/specifications/pqxdh/"
    ],
    "id": "signal-e2ee",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "signal",
@@ -2789,7 +2813,7 @@
     "https://signal.org/blog/spqr/"
    ],
    "id": "signal-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "meta",
@@ -2832,7 +2856,7 @@
     "https://engineering.fb.com/2026/04/16/security/post-quantum-cryptography-migration-at-meta-framework-lessons-and-takeaways/"
    ],
    "id": "meta-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "zoom",
@@ -2854,7 +2878,7 @@
     "https://news.zoom.com/post-quantum-e2ee/"
    ],
    "id": "zoom-e2ee",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "letsencrypt",
@@ -2878,7 +2902,7 @@
     "https://letsencrypt.org/2026/06/03/pq-certs.html"
    ],
    "id": "letsencrypt-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-20"
   },
   {
    "company": "letsencrypt",
@@ -2889,17 +2913,18 @@
    ],
    "vulnerability": "shor",
    "status": "Partially deployed",
-   "proposed": "-",
-   "solution": "letsencrypt.org negotiates X25519MLKEM768; the ACME API (acme-v02) does not (tracker probe)",
+   "proposed": "Hybrid ML-KEM (mlkem768x25519) on production ACME API in early January 2027",
+   "solution": "letsencrypt.org negotiates X25519MLKEM768; staging ACME API (acme-staging-v02) enabled mlkem768x25519 on 14 Dec 2026 (verified by probe); production ACME API (acme-v02) does not yet",
    "pq_algorithms": [
     "ml-kem"
    ],
-   "notes": "ACME traffic carries no long-lived secrets, so the HNDL impact is low.",
+   "notes": "Let's Encrypt announced on 14 Dec 2026 that mlkem768x25519 is enabled on its staging API, with production planned for early January 2027. ACME traffic carries no long-lived secrets, so the HNDL impact is low.",
    "sources": [
-    "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
+    "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json",
+    "https://community.letsencrypt.org/t/post-quantum-hybrid-tls-for-let-s-encrypt-api/254706"
    ],
    "id": "letsencrypt-kex",
-   "last_checked": "2026-12-16"
+   "last_checked": "2026-12-20"
   },
   {
    "company": "digicert",
@@ -2916,14 +2941,15 @@
    "pq_algorithms": [
     "ml-dsa"
    ],
-   "notes": "Public TLS still classical (no root store accepts PQ X.509). DigiCert (7 Dec 2026) says it issues PQC certificates to its own internal servers from a private PQC root; deployment ongoing.",
+   "notes": "Public TLS still classical (no root store accepts PQ X.509). DigiCert (7 Dec 2026) says it issues PQC certificates to its own internal servers from a private PQC root. On 17 Dec 2026, DigiCert opened an Early Access Program for Merkle Tree Certificates (MTCs) through DigiCert CertCentral so browser developers, technology vendors and enterprise PKI teams can run interoperability tests ahead of broader browser adoption.",
    "sources": [
     "https://docs.digicert.com/en/trust-lifecycle-manager/enroll-and-manage-certificates/post-quantum-cryptography-pqc/issue-pqc-mldsa-dilithium-certificates.html",
     "https://docs.digicert.com/en/digicert-private-ca/use-post-quantum-cryptography.html",
-    "https://www.globenewswire.com/news-release/2026/12/07/3416464/0/en/digicert-responds-to-nsa-s-call-to-accelerate-post-quantum-migration.html"
+    "https://www.globenewswire.com/news-release/2026/12/07/3416464/0/en/digicert-responds-to-nsa-s-call-to-accelerate-post-quantum-migration.html",
+    "https://www.digicert.com/campaigns/mtc-early-access-program"
    ],
    "id": "digicert-certs",
-   "last_checked": "2026-12-16"
+   "last_checked": "2026-12-18"
   },
   {
    "company": "sectigo",
@@ -2940,13 +2966,14 @@
    "pq_algorithms": [
     "ml-dsa"
    ],
-   "notes": "Explicitly not production-ready. Sectigo (11 Dec 2026) says eligible SCM Private CA customers can evaluate experimental private ML-DSA certificates now and that a post-quantum private PKI pilot is available.",
+   "notes": "Explicitly not production-ready. Sectigo (11 Dec and 16 Dec 2026) says eligible SCM Private CA customers can evaluate experimental private ML-DSA certificates via Private PQC and Sectigo PQC Labs, and through the Microsoft PQC pilot program selected customers can evaluate DV-only ML-DSA certificates in selected Microsoft environments for interoperability testing.",
    "sources": [
     "https://www.sectigo.com/enterprise-solutions/certificate-manager/private-pqc-faq",
-    "https://www.sectigo.com/resource-library/december-14-update-deprecation-of-ecc-p-256-issuing-cas"
+    "https://www.sectigo.com/resource-library/december-14-update-deprecation-of-ecc-p-256-issuing-cas",
+    "https://www.sectigo.com/resource-library/sectigo-helps-accelerate-pqc-readiness-for-all"
    ],
    "id": "sectigo-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-20"
   },
   {
    "company": "sectigo",
@@ -2963,12 +2990,13 @@
    "pq_algorithms": [
     "mtc"
    ],
-   "notes": "Sectigo (11 Dec 2026) moves ECC issuance off P-256 issuing CAs ahead of Chrome's 15 Mar 2027 distrust and will contact customers whose existing certificates need replacing. The MTC date depends on Chrome approval. Sectigo Quantum Ready (crypto discovery) is in early access, with GA planned for Q1 2027.",
+   "notes": "Sectigo (11 Dec 2026) moves ECC issuance off P-256 issuing CAs ahead of Chrome's 15 Mar 2027 distrust and will contact customers whose existing certificates need replacing. The Feb 2027 MTC date depends on Chrome approval. On 16 Dec 2026 Sectigo also launched free community discovery tools (crt.ninja) and PQCertified.org, a free public vendor PQC readiness registry; Sectigo Quantum Ready is in early access with GA planned for Q1 2027.",
    "sources": [
-    "https://www.sectigo.com/resource-library/december-14-update-deprecation-of-ecc-p-256-issuing-cas"
+    "https://www.sectigo.com/resource-library/december-14-update-deprecation-of-ecc-p-256-issuing-cas",
+    "https://www.sectigo.com/resource-library/sectigo-helps-accelerate-pqc-readiness-for-all"
    ],
    "id": "sectigo-certs-2",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-20"
   },
   {
    "company": "okta",
@@ -2979,19 +3007,20 @@
    ],
    "vulnerability": "shor",
    "status": "Proposed",
-   "proposed": "Hybrid ML-KEM",
-   "solution": "Phase 1 of published roadmap",
+   "proposed": "Hybrid X25519MLKEM768 on all TLS and mTLS for Auth0 and Okta-managed domains by Q2 2027",
+   "solution": "Auth0 cloud environments already use TLS 1.3 with hybrid ML-KEM; okta.com and login.okta.com negotiate X25519MLKEM768 per probe",
    "pq_algorithms": [
     "ml-kem"
    ],
-   "notes": "Tracker probe shows okta.com negotiating X25519MLKEM768; no official GA statement.",
+   "notes": "Okta CTO roadmap (16 Dec 2026): TLS 1.3 enabled on Okta-controlled endpoints in Q1 2027 and custom domains in Q1 2027 (Auth0) / Q2 2027 (Okta); hybrid X25519MLKEM768 across all TLS and mTLS connections for Auth0 and Okta-managed domains by Q2 2027; full PQC completion across KEX, certificates and token signing targeted for Q4 2027.",
    "sources": [
     "https://www.okta.com/blog/product-innovation/quantum-computing-identity-security-risks/",
     "https://sec.okta.com/articles/2026/12/Oktas-response-to-the-2-December-joint-statement-on-post-quantum-cryptography/",
-    "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
+    "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json",
+    "https://www.okta.com/blog/identity-security/post-quantum-cryptography-readiness/"
    ],
    "id": "okta-kex",
-   "last_checked": "2026-12-16"
+   "last_checked": "2026-12-18"
   },
   {
    "company": "okta",
@@ -3002,17 +3031,20 @@
     "ecdsa"
    ],
    "vulnerability": "shor",
-   "status": "No solution",
-   "proposed": "-",
-   "solution": "-",
-   "pq_algorithms": [],
-   "notes": "PQ token signing not announced.",
+   "status": "Proposed",
+   "proposed": "ML-DSA token signing GA in Q2 2027 (Auth0) and H2 2027 (Okta); rotate remaining P-256 cert chains in Q1 2027",
+   "solution": "Interim hardening to RSA-3072+ (Auth0 Q1 2027, Okta Q2 2027); ML-DSA opt-in alongside RS256",
+   "pq_algorithms": [
+    "ml-dsa"
+   ],
+   "notes": "Okta CTO roadmap (16 Dec 2026): rotates remaining P-256 certificate chains in Q1 2027; hardens classical tokens/assertions to RSA-3072+ (Auth0 Q1 2027, Okta Q2 2027); targets GA of ML-DSA token signing in Q2 2027 (Auth0) and H2 2027 (Okta), initially opt-in per-tenant/per-app alongside RS256, with first-party SDKs/verifiers updated in H1 2027 (Auth0) and H2 2027 (Okta). Notes there is no PQ standard for SAML assertions yet and recommends OIDC. Also targets ML-DSA passkeys (Q2 2027, Okta & Auth0) and ML-DSA-65 in Okta Verify (Q2 2027).",
    "sources": [
     "https://www.okta.com/blog/product-innovation/quantum-computing-identity-security-risks/",
-    "https://sec.okta.com/articles/2026/12/Oktas-response-to-the-2-December-joint-statement-on-post-quantum-cryptography/"
+    "https://sec.okta.com/articles/2026/12/Oktas-response-to-the-2-December-joint-statement-on-post-quantum-cryptography/",
+    "https://www.okta.com/blog/identity-security/post-quantum-cryptography-readiness/"
    ],
    "id": "okta-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-18"
   },
   {
    "company": "thales",
@@ -3036,7 +3068,7 @@
     "https://data-protection-updates.gemalto.com/2026/02/05/luna-hsm-v7-9-1-software-firmware-v7-9-2-and-uc-v10-9-2-now-available/"
    ],
    "id": "thales-kms",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "entrust",
@@ -3061,7 +3093,7 @@
     "https://www.entrust.com/company/newsroom/entrust-nshield-hsms-achieve-validation-from-nist-cryptographic-algorithm-validation-program"
    ],
    "id": "entrust-kms",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "utimaco",
@@ -3134,7 +3166,7 @@
     "https://fintechnews.sg/143315/payments/visa-post-quantum-cryptography/"
    ],
    "id": "visa-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "visa",
@@ -3153,7 +3185,7 @@
     "https://www.emvco.com/news-publications/quantum-computing-and-emv-chip-whats-the-threat/"
    ],
    "id": "visa-rest",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "mastercard",
@@ -3197,7 +3229,7 @@
     "https://www.mastercard.com/global/en/news-and-trends/Insights/2025/post-quantum-cryptography-white-paper.html"
    ],
    "id": "mastercard-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "paypal",
@@ -3239,7 +3271,7 @@
     "https://www.finextra.com/newsarticle/44060/hsbc-and-paypal-tackle-quantum-safe-cryptography-in-payments"
    ],
    "id": "paypal-certs",
-   "last_checked": "2026-12-13",
+   "last_checked": "2026-12-21",
    "unconfirmed": true,
    "unconfirmed_reason": "The only source is a Finextra news article (29 Apr 2024) about an EPAA working group; PayPal itself has published no PQ certificate or signature plan."
   },
@@ -3253,17 +3285,18 @@
    "vulnerability": "shor",
    "status": "Proposed",
    "proposed": "Hybrid PQ key exchange by 31 Dec 2026",
-   "solution": "checkout.stripe.com already PQ per probe; api.stripe.com not yet",
+   "solution": "checkout.stripe.com negotiates X25519MLKEM768 by default; both api.stripe.com and dashboard.stripe.com now intermittently accept X25519MLKEM768 across edge nodes (preferring X25519 when offered with classical; 20 Dec 2026 probe)",
    "pq_algorithms": [
     "ml-kem"
    ],
-   "notes": "",
+   "notes": "Stripe's Post-Quantum Readiness page (updated 15 Dec 2026) sets a 4-phase roadmap: edge KEX by 31 Dec 2026, internal and Stripe-operated crypto systems in 2027, partners/vendors and signatures/certificates (plus PQ signatures on supported blockchains) by 2031.",
    "sources": [
     "https://stripe.com/blog/pqc",
-    "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
+    "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json",
+    "https://stripe.com/pqc"
    ],
    "id": "stripe-kex",
-   "last_checked": "2026-12-16"
+   "last_checked": "2026-12-20"
   },
   {
    "company": "swift",
@@ -3305,7 +3338,7 @@
     "https://www.swift.com/interfaces-and-integration/release-79"
    ],
    "id": "swift-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "intel",
@@ -3350,7 +3383,7 @@
     "https://community.intel.com/t/post-quantum-signatures-for-sgx-tdx-dcap-attestation-planned-and-when/144115"
    ],
    "id": "intel-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "intel",
@@ -3373,7 +3406,7 @@
     "https://www.intel.com/content/www/us/en/developer/articles/release-notes/cryptography/2026.html"
    ],
    "id": "intel-kms",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "nxp",
@@ -3389,13 +3422,14 @@
    "pq_algorithms": [
     "ml-dsa"
    ],
-   "notes": "NXP calls this its first PQC chip. Other NXP families are on its roadmap.",
+   "notes": "NXP calls i.MX 94 its first PQC chip. On 16 Dec 2026, NXP published a portfolio table naming selected devices with hybrid PQC (ML-DSA) hardware roots of trust: i.MX 95 family, i.MX 952, i.MX 94 family and i.MX 937 (industrial/IoT); MCX N T, MCX A5 series and MCX W70 (MCUs); S32N and S32K5 families (automotive); and mobile, next-gen Industrial IoT and secure identity secure elements (targeting Common Criteria EAL6+, and FIPS 140-3 for Industrial IoT).",
    "sources": [
     "https://www.nxp.com/products/i.MX94",
-    "https://www.nxp.com/company/about-nxp/smarter-world-blog/BL-SECURING-TOMORROW-PQC-STRATEGY"
+    "https://www.nxp.com/company/about-nxp/smarter-world-blog/BL-SECURING-TOMORROW-PQC-STRATEGY",
+    "https://www.nxp.com/company/about-nxp/smarter-world-blog/BL-PQC-MIGRATION-ACCELERATING-YOU-PREPARED"
    ],
    "id": "nxp-rot",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-18"
   },
   {
    "company": "infineon",
@@ -3418,7 +3452,7 @@
     "https://www.infineon.com/products/security-smart-card-solutions/optiga-embedded-security-solutions/optiga-tpm"
    ],
    "id": "infineon-rot",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "infineon",
@@ -3440,7 +3474,7 @@
     "https://www.infineon.com/technology/post-quantum-cryptography"
    ],
    "id": "infineon-kms",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   }
  ],
  "standards": [
@@ -3523,6 +3557,14 @@
    "text": "Quantum-vulnerable public-key algorithms deprecated after 2030 and disallowed after 2035 (112-bit security deprecated 2030).",
    "kind": "published",
    "url": "https://csrc.nist.gov/pubs/ir/8547/final"
+  },
+  {
+   "date": "2026-11-06",
+   "body": "IETF",
+   "title": "RFC 10073 & RFC 10082 (Composite ML-DSA for X.509 and CMS)",
+   "text": "Proposed Standards defining PQ/traditional hybrid composite signatures combining ML-DSA with RSA, ECDSA and EdDSA for X.509 PKI (RFC 10073) and CMS (RFC 10082).",
+   "kind": "published",
+   "url": "https://www.rfc-editor.org/info/rfc10073"
   },
   {
    "date": "2026-11-25",
@@ -3661,6 +3703,33 @@
    "text": "The New York Public Service Commission (order issued and effective 11 Dec 2026, US time) directed eleven critical gas and electric utilities to review and act on the NSA's 2 Dec 2026 advisory, develop a triaged plan to adopt PQC as approved by NIST IR 8547 targeting the most critical systems no later than 15 Mar 2027 (with compensating controls where adoption is impracticable), report manual-operation contingency plans within 60 calendar days and report on defence-in-depth feasibility within 180 days.",
    "kind": "statement",
    "url": "https://dps.ny.gov/order-directing-appropriate-actions-response-developments-cryptography"
+  },
+  {
+   "date": "2026-12-17",
+   "body": "Ireland NCSC",
+   "title": "National Roadmap for the Transition to PQC",
+   "text": "Targets migration of high-risk systems by end-2030 and remaining systems by end-2035 where feasible for public bodies and EU NIS2 entities, citing rapid AI advances in mathematics and cryptography alongside quantum computing.",
+   "kind": "published",
+   "url": "https://www.gov.ie/en/department-of-justice-home-affairs-and-migration/press-releases/national-cyber-security-centre-launches-national-roadmap-for-the-transition-to-post-quantum-cryptography/",
+   "extra_sources": [
+    "https://www.ncsc.gov.ie/pdfs/Gov-NCSC-National-Roadmap-PQC-DIGITAL.pdf"
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "body": "ANSSI (France)",
+   "title": "Advisory on elliptic curves and the post-quantum transition",
+   "text": "Following its early-December advisory and rapid advances in AI-assisted cryptanalysis, ANSSI reiterates its call to accelerate the PQC transition, maintain hybridization and deploy hybrid PQ key exchange in internet protocols as soon as possible. As an immediate interim precaution—especially for electronic certificates where PQ integration is not yet mature—ANSSI recommends migrating to elliptic curves of at least 384 bits or RSA keys of at least 3072 bits (using the largest practical parameter sizes) and will update its main cryptographic guides accordingly.",
+   "kind": "statement",
+   "url": "https://cyber.gouv.fr/actualites/courbes-elliptiques-et-transition-post-quantique/"
+  },
+  {
+   "date": "2026-12-18",
+   "body": "BSI (Germany)",
+   "title": "Update on the impact of advanced AI models on cryptography",
+   "text": "Citing unvalidated AI-assisted cryptanalysis targeting ECC that, if confirmed and further optimized, could lower 256-bit and 384-bit curve security below TR-02102-1's 120-bit target (with no acute practical threat today), BSI published updated TR-02102 application notes. It reiterates a swift move to quantum-safe cryptography and advises, where immediate PQC migration is not feasible, promptly replacing 256-bit elliptic curves with curves of at least 384 bits on a risk-prioritized basis without delaying PQC.",
+   "kind": "statement",
+   "url": "https://www.bsi.bund.de/DE/Service-Navi/Presse/Alle-Meldungen-News/Meldungen/2026/KI-Modelle_Kryptografie_261215.html"
   },
   {
    "date": "2027-01-01",

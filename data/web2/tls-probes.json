@@ -1,5 +1,5 @@
 {
- "probed_at": "2026-12-17T01:17Z",
+ "probed_at": "2026-12-21T01:14Z",
  "tool": "tools/probe_tls.py (OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026))",
  "method": "Handshake offering only X25519MLKEM768 (support test) plus one offering X25519MLKEM768:X25519:P-256 (default pick).",
  "results": [
@@ -286,9 +286,9 @@
   {
    "company": "stripe",
    "host": "api.stripe.com",
-   "pq_supported": false,
+   "pq_supported": true,
    "negotiated_when_offered_with_classical": "X25519",
-   "error": "alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40"
+   "error": null
   },
   {
    "company": "stripe",

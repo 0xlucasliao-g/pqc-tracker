@@ -1,70 +1,589 @@
 {
  "entries": [
-  {"date": "2026-12-15", "company": "ibm", "type": "plan", "summary": "[unconfirmed] Dark Reading (15 Dec 2026), quoting IBM's PQC lead Michael Osborne: after the 2 Dec NSA advisory IBM will re-evaluate the timelines in its 1 Dec roadmap and pull trust-root (PKI, signatures, identity) work forward, aligning new dates with NIST's forthcoming deprecation timeline; no revised dates published. Added to the IBM roadmap with the tag.", "url": "https://www.darkreading.com/cybersecurity-operations/ibm-resets-pqc-timeline-moves-trust-roots", "unconfirmed": true},
-  {"date": "2026-12-01", "company": "ibm", "type": "correction", "summary": "IBM roadmap corrected from 'No single dated company-wide target found': the IBM CISO's 1 Dec 2026 post sets a target of resilience against the most relevant quantum risks by 2029, in three waves (PQC key exchange for TLS/IPsec/SSH from 2027, data at rest through 2028, PKI/signatures/trust in 2028-2029). ibm-kex notes updated; statuses unchanged.", "url": "https://newsroom.ibm.com/blog-ibm-advances-post-quantum-protections-for-clients"},
-  {"date": "2026-12-15", "company": "cloudflare", "type": "implementation", "summary": "Cloudflare Workers gained request.cf.tlsClientKeyExchangeGroup (15 Dec 2026), reporting whether the visitor's connection to Cloudflare used X25519MLKEM768 or a classical group, so a Worker can warn visitors or block sensitive paths on classical connections; the same value is in Rules and Logpush. cloudflare-kex notes and sources updated; status unchanged (Default on).", "url": "https://developers.cloudflare.com/changelog/post/2026-12-15-tls-client-key-exchange-group/"},
-  {"date": "2026-12-14", "company": "android", "type": "implementation", "summary": "[unconfirmed] Android Authority teardown (14 Dec 2026): Android 18 Beta 1 code puts the hybrid X25519MLKEM768 group first in Conscrypt's default key-exchange list for app TLS connections, apparently for all apps; not in Android 17 stable, not announced by Google, and may not ship. android-kex notes updated with the tag; status unchanged (Partially deployed).", "url": "https://www.androidauthority.com/android-18-beta-1-quantum-resistant-encryption-apps-apk-teardown-3746149/", "unconfirmed": true},
-  {"date": "2026-12-14", "company": "intel", "type": "plan", "summary": "Intel CTO opinion piece (14 Dec 2026): Xeon 6 uses PQC to sign essential Intel firmware and encrypt memory; Core Ultra Series 3 hardens microcode and Intel Security Engine trust anchors; the upcoming Core Ultra Series 4 adds PQC protection to critical Intel and OEM boot firmware; Ethernet to Atom product lines expected to complete the transition in one to two years. intel-rot notes and sources and the company summary updated; status unchanged (Partially deployed).", "url": "https://www.intel.com/content/www/us/en/newsroom/opinion/recent-cryptography-developments.html"},
-  {"date": "2026-12-11", "company": "all", "type": "standard", "summary": "New York Public Service Commission order (issued and effective 11 Dec 2026, US time): eleven critical gas and electric utilities must act on the NSA's 2 Dec advisory, plan PQC adoption per NIST IR 8547 targeting their most critical systems no later than 15 Mar 2027, and report contingency plans within 60 days. Added to the standards timeline as a statement and a deadline.", "url": "https://dps.ny.gov/order-directing-appropriate-actions-response-developments-cryptography"},
-  {"date": "2026-12-11", "company": "cloudflare", "type": "implementation", "summary": "Cloudflare Rules gained the cf.tls_client_key_exchange_group field (11 Dec 2026), reporting whether a client negotiated X25519MLKEM768, X25519 or P-256 with Cloudflare, so WAF custom rules can require hybrid PQ key exchange on paths such as /login. Visitor-to-edge and edge-to-origin row notes updated (the 11 Dec blog had promised it for the week of 13 Dec).", "url": "https://developers.cloudflare.com/changelog/post/2026-12-11-tls-client-key-exchange-group/"},
-  {"date": "2026-12-07", "company": "gcp", "type": "plan", "summary": "Google Trust Services: before 12 Dec 2026 the default and maximum lifetime of ECDSA certificates from its P-256 intermediate CAs drops from 90 to 60 days (RSA unchanged), part of its move away from P-256 intermediates ahead of their revocation. gcp-certs notes updated.", "url": "https://developers.google.com/public-key-infrastructure/updates/december2026-ecdsa-certificate-lifetime"},
-  {"date": "2026-12-08", "company": "all", "type": "standard", "summary": "India CCA office order (8 Dec 2026): licensed CAs move CA and end-user DSC keys to RSA-4096 / P-384, submit revised CSRs by 18 Dec, report compliance by 30 Dec, cap fresh end-user DSCs at one year citing the planned PQC signature migration, and stop issuing RSA-2048 and P-256 DSCs from 1 Jan 2027 (added to standards timeline as a statement and a deadline).", "url": "https://cca.gov.in/sites/files/pdf/news/CCA_%20Key_Strength.pdf"},
-  {"date": "2026-12-02", "company": "all", "type": "standard", "summary": "Added UK NCSC's 2 Dec 2026 response to the NSA advisory: organisations with high-value data or critical systems should complete the highest-priority PQC actions by 1 Jan 2031 and adopt the NCSC's PQC TLS profiles now (standards timeline; previously only the 1 Dec CTO statement was listed).", "url": "https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography"},
-  {"date": "2026-12-11", "company": "chrome", "type": "statement", "summary": "Chrome updated its 3 Dec post to clarify that the 15 Mar 2027 ECDSA P-256 CA distrust applies only to certificates chaining to a root in the Chrome Root Store; P-256 root or intermediate CAs in locally trusted private PKIs are not blocked. chrome-certs notes and the standards timeline updated.", "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"},
-  {"date": "2026-12-11", "company": "sectigo", "type": "plan", "summary": "Sectigo: from 14 Dec 2026 new, renewed and reissued public ECC TLS and S/MIME certificates come from new P-384 issuing CAs (interim, not post-quantum); Merkle Tree Certificates will be available in February 2027, subject to Google Chrome approval; a private PQ PKI pilot is available now. New row sectigo-certs-2 (Proposed).", "url": "https://www.sectigo.com/resource-library/december-14-update-deprecation-of-ecc-p-256-issuing-cas"},
-  {"date": "2026-12-11", "company": "oracle", "type": "plan", "summary": "Oracle PQC strategy post: JEP 527 hybrid TLS backported to JDK 25.0.5 and ML-KEM/ML-DSA APIs to JDK 21.0.13 and 17.0.21 (Oct 2026); hybrid TLS 1.3 for JDK 21 and 17 targeted for the January 2027 CPU, JDK 11 and 8 'in the second half'; JDK 28 adds ML-DSA certificates and handshake signatures in TLS (JDK-8381641). New row oracle-certs (Proposed); oracle-kex and oracle-kms updated, statuses unchanged.", "url": "https://blogs.oracle.com/security/post-quantum-cryptography-strategy"},
-  {"date": "2026-12-10", "company": "firefox", "type": "plan", "summary": "Mozilla (dev-security-policy, 10 Dec US time): from 15 Mar 2027 Firefox stops accepting publicly trusted chains that include a P-256 signature (intermediate/root keys; leaf keys unaffected); affected CAs must post fortnightly Bugzilla progress reports from 1 Jan 2027; Mozilla aims to support MTCs in Q1 2027 and will publish draft Post-Quantum Root Store policy and CA onboarding plan. firefox-certs, standards timeline and context updated; status unchanged (Testing).", "url": "https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/Hz2eddjL68c"},
-  {"date": "2026-12-10", "company": "apple", "type": "plan", "summary": "Apple Root Program Policy v2.1 (effective 10 Dec 2026) adds ECDSA P-256 deprecation: no new subordinate CA certificates with P-256 keys, no P-256 signing of subscriber certificates from 15 Jan 2027, and on 15 Mar 2027 Apple blocks all CA certificates in its program with a P-256 key. Added to apple-certs and the standards timeline.", "url": "https://raw.githubusercontent.com/apple/apple-root-program/main/policy.md"},
-  {"date": "2026-12-10", "company": "android", "type": "implementation", "summary": "Google: hybrid classical + ML-DSA app signing through Google Play App Signing is enabled by default for new apps (existing apps opt in by key rotation); Pixel 11 (Tensor G6, Titan M3) ships NIST-standardized post-quantum secure boot from ROM. New row android-rot (Partially deployed, Pixel 11 only); android-codesign status unchanged (Partially deployed).", "url": "https://blog.google/security/post-quantum-security-on-android/"},
-  {"date": "2026-12-10", "company": "android", "type": "plan", "summary": "Google says Android is adding PQC TLS upgrades and Merkle Tree Certificates, expanding Keystore with ML-KEM and introducing post-quantum attestation chains, with no dates; Android kex and Keystore rows stay at their current statuses.", "url": "https://blog.google/security/post-quantum-security-on-android/"},
-  {"date": "2026-12-11", "company": "cloudflare", "type": "plan", "summary": "Cloudflare will reissue every managed visitor-facing certificate on a P-256 CA chain onto P-384-only chains (P-384 leaf keys too) by 15 Jan 2027, add ML-DSA certificates to Cloudflare Tunnel (configuration flag in Jan 2027, default in Feb 2027), and ship a PQ-only client rule before the end of December; more than 30% of Cloudflare-to-origin traffic is PQ-encrypted.", "url": "https://blog.cloudflare.com/pq-your-domain/"},
-  {"date": "2026-12-09", "company": "windows", "type": "plan", "summary": "Microsoft's PQC UEFI Secure Boot requirements (updated 9 Dec 2026) set the schedule: the Windows feature update planned for 2027 is a capability milestone with PQC Secure Boot off by default and optional for OEMs, and default enablement on qualifying new devices is targeted for the Windows 2028 release cycle. Status stays Proposed.", "url": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/pqc-uefi-secure-boot-requirements-windows-devices?view=windows-11"},
-  {"date": "2026-12-09", "company": "paypal", "type": "statement", "summary": "PayPal is among the 83 signers of the Blockchain Association's 'A Joint Industry Commitment to Post-Quantum Security', which commits signers to develop and publicly communicate post-quantum roadmaps for their products; no date or algorithm is given. No status changed.", "url": "https://theblockchainassociation.org/api/media/file/Post-Quantum-Joint-Industry-Letter"},
-  {"date": "2026-12-09", "company": "meta", "type": "statement", "summary": "[unconfirmed] WABetaInfo found a post-quantum encryption indicator under development in WhatsApp beta for Android 2.26.49.2; not yet available to testers and not announced by Meta. meta-e2ee stays In research.", "url": "https://wabetainfo.com/whatsapp-is-testing-post-quantum-encryption-on-android/", "unconfirmed": true},
-  {"date": "2026-12-08", "company": "all", "type": "statement", "summary": "Google Quantum AI preprint (arXiv 2612.13694, 8 Dec 2026): a network of pre-primed quantum computers could cut the post-key phase of Shor's attack on elliptic-curve keys to a single windowed group operation, so keys could be recovered within the block times of most cryptocurrencies. The paper is theoretical and no such machine exists; it adds to the case for moving ECDH/ECDSA to PQ.", "url": "https://arxiv.org/abs/2612.13694"},
-  {"date": "2026-12-11", "company": "openssl", "type": "implementation", "summary": "OpenSSH development tree: ssh-keygen now generates ECDSA P-384 keys by default (was Ed25519), the default signature preference puts the hybrid ML-DSA-44/Ed25519 algorithm first, and composite ML-DSA-87/ECDSA P-384 (ssh-mldsa87-p384) was added and enabled by default (3-7 Dec, unreleased). New row openssl-vpn-2 for host/user key signatures (Available (opt-in)).", "url": "https://github.com/openssh/openssh-portable/commit/acb35033def774efcce941b470adba3a8aed7bda"},
-  {"date": "2026-12-11", "company": "openssl", "type": "correction", "summary": "Removed 'Host/user keys (Ed25519/ECDSA) still classical' from the OpenSSH key-exchange row: OpenSSH 10.6 (6 Oct 2026) enabled the hybrid ssh-mldsa44-ed25519 signature algorithm.", "url": "https://www.openssh.com/txt/release-10.6"},
-  {"date": "2026-12-11", "company": "chrome", "type": "implementation", "summary": "New row chrome-codesign: Chrome verifies Variations configuration seeds with three pinned hybrid ML-DSA-44 + ECDSA P-256 keys and rejects legacy P-256-only seeds once a hybrid seed is stored (merged to the M159 branch on 21 Nov 2026).", "url": "https://chromium.googlesource.com/chromium/src/+/76c90f7b5627b023c128a13cbaa13a11db7a4db7"},
-  {"date": "2026-12-04", "company": "chrome", "type": "plan", "summary": "Chrome Quantum-resistant Root Program policy reached version 1.0.0 (final): MTC CAs and mirrors must use ML-DSA-44 cosigner keys; test-phase keys will not be accepted in production. Added to the certificates row and standards timeline.", "url": "https://googlechrome.github.io/chromerootprogram/cqrp/policy/"},
-  {"date": "2026-12-11", "company": "visa", "type": "statement", "summary": "Visa white paper 'Securing Payments in the Quantum Era' (dated December 2026): core processing relies mainly on symmetric cryptography; TLS 1.3 first, then crypto-agility and hybrid PQC pilots; no dates for Visa's own network. Statuses unchanged.", "url": "https://corporate.visa.com/content/dam/VCOM/corporate/visa-perspectives/security-and-trust/documents/securing-payments-in-the-quantum-era.pdf"},
-  {"date": "2026-12-07", "company": "aws", "type": "implementation", "summary": "AWS how-to on replacing RSA encryption with ML-KEM keys in AWS KMS (Encapsulate/Decapsulate, PQ-HPKE per draft-ietf-hpke-pq-05); KMS row notes updated, status unchanged (Available (opt-in)).", "url": "https://aws.amazon.com/blogs/security/using-ml-kem-keys-in-aws-kms-to-replace-rsa-encryption/"},
-  {"date": "2026-12-03", "company": "all", "type": "statement", "summary": "ASD (Australia): AI and quantum both drive the PQC transition; organisations should have a refined plan by end-2026 and start now; vendors should support ML-KEM-1024 and ML-DSA-87 (added to standards timeline).", "url": "https://www.cyber.gov.au/blog/acting-now-on-post-quantum-cryptography"},
-  {"date": "2026-12-09", "company": "fastly", "type": "plan", "summary": "Fastly status page: as early as 11 Dec 2026, CDN-to-origin connections default to max TLS 1.3 with post-quantum key exchange (ssl_enable_pq_kex) on for new and existing services unless explicitly configured; fastly-kex-2 stays Partially deployed until the change is confirmed.", "url": "https://fastlystatus.com/incident/379026"},
-  {"date": "2026-12-09", "company": "all", "type": "statement", "summary": "South Korea's MSIT and KISA report PQC pilot transitions in telecoms, finance, transport, defence and space and issue a draft private-sector PQC transition guide; Deputy PM Bae says the 2031 target could be pulled forward (press reports).", "url": "https://www.digitaltoday.co.kr/en/view/136797/south-korea-speeds-rollout-of-post-quantum-cryptography-to-address-quantum-computing-security-threats", "unconfirmed": true},
-  {"date": "2026-12-09", "company": "aws", "type": "correction", "summary": "Removed an over-generalisation: AWS's readiness table lists FIPS and non-FIPS endpoints for most services but marks DynamoDB FIPS endpoints 'coming soon', so 'FIPS and non-FIPS endpoints' was not true for every service.", "url": "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/"},
-  {"date": "2026-12-09", "company": "nxp", "type": "correction", "summary": "Status changed from Partially deployed to Testing and 'Shipping on i.MX 94' removed: NXP's product page marks the i.MX 94 as Preproduction. The hybrid ML-DSA + ECDSA verification is for NXP-signed Secure Enclave firmware and NXP describes it as its first PQC chip.", "url": "https://www.nxp.com/products/i.MX94"},
-  {"date": "2026-12-09", "company": "android", "type": "correction", "summary": "Corrected the Android platform TLS row: the issue-tracker report concerns Android 17 QPR2 Beta 1 (not Android 16) and was closed as Won't fix (Intended behavior) on 26 Aug 2026; 'gated by a release flag' is not stated in any source and was removed. Conscrypt 2.7.0 release notes say TLS uses X25519MLKEM768 by default.", "url": "https://issuetracker.google.com/issues/543499043"},
-  {"date": "2026-12-09", "company": "edge", "type": "correction", "summary": "'Policy to disable removed in later versions' corrected: the Edge 131 release notes (quoted by Tweakers) say the PostQuantumKeyAgreementEnabled policy is scheduled for removal in Edge 141, not that it was removed.", "url": "https://tweakers.net/downloads/70612/microsoft-edge-1310290348.html"},
-  {"date": "2026-12-09", "company": "stripe", "type": "correction", "summary": "'Committed to enable' softened to 'Expects to support', matching the blog wording that Stripe expects to support PQ key exchange by 31 Dec 2026.", "url": "https://stripe.com/blog/pqc"},
-  {"date": "2026-12-09", "company": "paypal", "type": "correction", "summary": "PayPal certificates/signatures row marked Unconfirmed: it rests only on a Finextra article about an industry working group, with no PayPal statement.", "url": "https://www.finextra.com/newsarticle/44060/hsbc-and-paypal-tackle-quantum-safe-cryptography-in-payments"},
-  {"date": "2026-12-09", "company": "all", "type": "correction", "summary": "Removed the '2033 CNSA 2.0 exclusive use' deadline: the current NSA CNSA 2.0 FAQ (Ver. 2.2, Oct 2026) contains no 2033 date. Replaced by what the FAQ states: non-CNSA 2.0 NSS equipment phased out by 31 Dec 2030 and CNSA 2.0 mandated by 31 Dec 2031 (CNSSP 15); the 1 Jan 2027 new-acquisition date was re-verified. The 'CNSA 2.0 announced' text no longer says 'exclusive by 2033'.", "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF"},
-  {"date": "2026-12-09", "company": "all", "type": "correction", "summary": "2030 and 2035 milestone texts rewritten to match their sources: NIST IR 8547 (deprecate after 2030, disallow after 2035), EO 14412 (key establishment by 31 Dec 2030), EU roadmap (high-risk by end-2030, rest by 2035; added ENISA/European Commission presentation as an extra source) and UK NCSC (2028/2031/2035).", "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf"},
-  {"date": "2026-12-09", "company": "openssl", "type": "probe", "summary": "Live probe: www.openssh.com now accepts X25519MLKEM768-only handshakes and picks it by default (refused in every earlier probe since 5 Dec). Website change only; OpenSSH product rows unchanged.", "url": null},
-  {"date": "2026-12-07", "company": "digicert", "type": "statement", "summary": "DigiCert: default P-384/RSA public TLS chains unaffected by Chrome's 15 Mar 2027 P-256 cutoff; all external systems support hybrid ML-KEM; internal PKI on private PQC roots; 90 days free Quantum Central.", "url": "https://www.globenewswire.com/news-release/2026/12/07/3416464/0/en/digicert-responds-to-nsa-s-call-to-accelerate-post-quantum-migration.html"},
-  {"date": "2026-12-07", "company": "ibm", "type": "statement", "summary": "IBM launches a PQC migration event series after NSA/NCSC guidance and lists PQ protections across z17, LinuxONE 5, Storage, Power11, OpenShift, SDK Java 8, HashiCorp Vault and IBM Quantum Safe.", "url": "https://newsroom.ibm.com/2026-12-07-ibm-accelerates-efforts-to-help-businesses-and-governments-transition-to-post-quantum-cryptography"},
-  {"date": "2026-11-25", "company": "all", "type": "standard", "summary": "European Commission proposes the Quantum Act, including preparing EU digital systems for post-quantum cryptography (added to standards timeline).", "url": "https://digital-strategy.ec.europa.eu/en/news/commission-proposes-quantum-act-and-new-sovereign-tech-equity-fund-strengthen-europes-industrial"},
-  {"date": "2026-12-08", "company": "azure", "type": "correction", "summary": "Azure Key Vault row note updated: REST API spec has an ML-DSA preview (api-version 2026-05-01-preview), but customer availability is not documented; status stays Unknown.", "url": "https://github.com/Azure/azure-rest-api-specs/commit/f1ae9f733365d5dec144d336fbe8e059d6ada1c6"},
-  {"date": "2026-12-07", "company": "firefox", "type": "implementation", "summary": "Bug 2100583 landed in autoland: ML-DSA in TLS enabled by default on all Firefox channels (ships with upcoming releases; no publicly trusted PQ CAs yet).", "url": "https://phabricator.services.mozilla.com/D348273"},
-  {"date": "2026-12-07", "company": "all", "type": "statement", "summary": "ENISA: risk-based approach with crypto agility, hybrid schemes and cryptographic bills of materials; aligning EU Agreed Cryptographic Mechanisms for the PQ era.", "url": "https://www.enisa.europa.eu/news/impact-of-ai-on-post-quantum-cryptography"},
-  {"date": "2026-12-05", "company": "all", "type": "initial", "summary": "Initial dataset: 35 companies across 9 segments mapped to 9 crypto layers, standards/regulation timeline, and first live TLS probe of public endpoints.", "url": null},
-  {"date": "2026-12-05", "company": "stripe", "type": "probe", "summary": "Live probe: api.stripe.com and dashboard.stripe.com refuse X25519MLKEM768-only handshakes; checkout.stripe.com accepts. Stripe's commitment is PQ key exchange on API/Dashboard by 31 Dec 2026.", "url": "https://stripe.com/blog/pqc"},
-  {"date": "2026-12-05", "company": "letsencrypt", "type": "probe", "summary": "Live probe: letsencrypt.org accepts hybrid ML-KEM; the ACME API (acme-v02) does not.", "url": null},
-  {"date": "2026-12-04", "company": "windows", "type": "plan", "summary": "Microsoft Trusted Root Program will remove trust in ECDSA P-256 root certificates: Windows on 23 Feb 2027, Edge on 15 Mar 2027, other Microsoft products to follow.", "url": "https://raw.githubusercontent.com/TrustedRootProgram/Program-Requirements/main/Announcements.md"},
-  {"date": "2026-12-04", "company": "all", "type": "statement", "summary": "CERT-In (India) critical advisory CIAD-2026-0063: inventory crypto assets, migrate off ECDSA P-256, TLS 1.3 with X25519MLKEM768, ML-KEM-1024/ML-DSA-87 hybrid, four phases with no deadlines.", "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0063"},
-  {"date": "2026-12-04", "company": "edge", "type": "plan", "summary": "Edge will stop trusting ECDSA P-256 CA keys by 15 Mar 2027 (incl. WebView2) and targets Merkle Tree Certificate support in early 2027.", "url": "https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/"},
-  {"date": "2026-12-04", "company": "gcp", "type": "plan", "summary": "Google Trust Services accepts ML-DSA ACME account keys in production from the week of 7 Dec 2026 (staging now); certificates unchanged.", "url": "https://developers.google.com/public-key-infrastructure/updates/december2026-mldsa-account-keys"},
-  {"date": "2026-12-04", "company": "all", "type": "statement", "summary": "CSA Singapore: lattice research not a practical threat to ML-KEM/ML-DSA; migration timelines unchanged (CII by end-2031).", "url": "https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/"},
-  {"date": "2026-12-03", "company": "fastly", "type": "implementation", "summary": "Fastly: hybrid X25519MLKEM768 to origins is default on Compute and opt-in for delivery services (since Jan 2026), with the delivery default announced for the following week. New row fastly-kex-2.", "url": "https://www.fastly.com/blog/post-quantum-key-exchange-origins"},
-  {"date": "2026-12-03", "company": "meta", "type": "plan", "summary": "Meta told EFF it is in the process of rolling out post-quantum protections for WhatsApp; no scheme or date published.", "url": "https://www.eff.org/deeplinks/2026/12/what-weeks-cryptography-news-means-you"},
-  {"date": "2026-12-03", "company": "all", "type": "statement", "summary": "BSI (Germany): no immediate large-scale threat, but AI progress may force shorter timelines; migrate high-risk uses to quantum-safe cryptography as early as possible.", "url": "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261203_Umstieg_quantensichere_Kryptografie.html"},
-  {"date": "2026-12-03", "company": "gcp", "type": "plan", "summary": "Google Trust Services pulls MTCs forward: test endpoint Jan 2027, production soon after (roadmap had 2028); P-256 intermediates to be revoked within 90 days.", "url": "https://developers.google.com/public-key-infrastructure/updates/december2026-issuing-ca-defaults"},
-  {"date": "2026-12-03", "company": "chrome", "type": "plan", "summary": "Chrome will stop trusting ECDSA P-256 CA keys from 15 Mar 2027 and expects MTCs to be available very early in 2027.", "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"},
-  {"date": "2026-12-03", "company": "cloudflare", "type": "plan", "summary": "Cloudflare accelerates 'fully post-quantum' from 2029 to 2027; MTC issuance Q1 2027, PQ JWTs and authenticated TLS/SSH by Q2 2027.", "url": "https://blog.cloudflare.com/project-quantum-leap"},
-  {"date": "2026-12-03", "company": "letsencrypt", "type": "plan", "summary": "Let's Encrypt aims for general availability of ML-DSA Merkle Tree Certificates in early February 2027.", "url": "https://letsencrypt.org/2026/12/03/crypto-algorithms.html"},
-  {"date": "2026-12-03", "company": "firefox", "type": "statement", "summary": "Mozilla: 52% of Firefox TLS handshakes are PQ-protected; PQ authentication landed for private PKI; P-384 to be preferred over X25519/P-256 where hybrid is unavailable.", "url": "https://blog.mozilla.org/en/mozilla/post-quantum-transition/"},
-  {"date": "2026-12-03", "company": "all", "type": "statement", "summary": "NIST will publish a more aggressive deprecation timeline for quantum-vulnerable algorithms.", "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security"},
-  {"date": "2026-12-02", "company": "aws", "type": "statement", "summary": "AWS: a significant majority of API endpoints already support PQC; completion being accelerated.", "url": "https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/"},
-  {"date": "2026-12-02", "company": "all", "type": "statement", "summary": "NSA advises immediate transition to PQC for National Security Systems.", "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"},
-  {"date": "2026-12-01", "company": "all", "type": "statement", "summary": "UK NCSC: recent lattice research is theoretical and no threat to ML-KEM/ML-DSA; migration advice and 2031 high-priority target unchanged.", "url": "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"}
+  {
+   "date": "2026-12-21",
+   "company": "all",
+   "type": "statement",
+   "summary": "ANSSI (France, 18 Dec 2026): issued a follow-up advisory on elliptic curves and the post-quantum transition. Citing rapid progress in AI-assisted cryptanalysis, ANSSI reiterates its call to accelerate PQC migration, keep hybridization and adopt hybrid PQ key exchange in internet protocols as soon as possible, and as an immediate interim step—particularly for certificates where PQ is not yet mature—recommends elliptic curves of at least 384 bits or RSA keys of at least 3072 bits.",
+   "url": "https://cyber.gouv.fr/actualites/courbes-elliptiques-et-transition-post-quantique/"
+  },
+  {
+   "date": "2026-12-21",
+   "company": "all",
+   "type": "statement",
+   "summary": "BSI (Germany, 18 Dec 2026): updated its assessment of advanced AI models on cryptography and published updated TR-02102 application notes. While seeing no acute practical threat today, BSI notes that unvalidated AI-assisted cryptanalysis targeting ECC could, if confirmed and further optimized, push 256-bit and 384-bit curves below TR-02102-1's 120-bit target; it reiterates a swift PQC transition and advises promptly replacing 256-bit elliptic curves with curves of at least 384 bits as an interim measure without delaying PQC.",
+   "url": "https://www.bsi.bund.de/DE/Service-Navi/Presse/Alle-Meldungen-News/Meldungen/2026/KI-Modelle_Kryptografie_261215.html"
+  },
+  {
+   "date": "2026-12-21",
+   "company": "openssl",
+   "type": "implementation",
+   "summary": "Open Quantum Safe / PQCA (17 Dec 2026): released liboqs 0.17.0 (integrating with OpenSSL >= 3 via oqs-provider and OQS-OpenSSH), adding all eight NIST Round 3 additional-signature ('on-ramp') candidates enabled by default (FAEST, MQOM v3, SDitH, MAYO, QR-UOV, SNOVA, UOV, SQIsign) plus mlkem-native/mldsa-native v2.0.0, ML-DSA external-μ and HQC v5.1.0 with AVX2 backends for algorithm diversity beyond structured lattices. openssl-certs updated; status unchanged (Available (opt-in)).",
+   "url": "https://pqca.org/blog/2026/liboqs-0-17-0-every-round-3-on-ramp-signature-ready-to-test/"
+  },
+  {
+   "date": "2026-12-20",
+   "company": "stripe",
+   "type": "probe",
+   "summary": "TLS probe: api.stripe.com flipped from Refused to Accepted on an X25519MLKEM768-only handshake (while dashboard.stripe.com flipped to Refused in the single probe run), keeping the single-pass count at 43 of 47 probed hosts. Repeat handshakes confirm both api.stripe.com and dashboard.stripe.com now intermittently accept X25519MLKEM768 across edge nodes while still preferring X25519 when offered with classical, consistent with an active edge rollout ahead of Stripe's 31 Dec 2026 target. checkout.stripe.com negotiates X25519MLKEM768 by default. stripe summary and stripe-kex updated; status unchanged (Proposed).",
+   "url": "https://stripe.com/pqc"
+  },
+  {
+   "date": "2026-12-20",
+   "company": "sectigo",
+   "type": "implementation",
+   "summary": "Sectigo (16 Dec 2026): opened early access to emerging post-quantum certificate technologies via Sectigo PQC Labs and participation in the Microsoft PQC pilot program (enabling selected customers to evaluate DV-only ML-DSA certificates in selected Microsoft environments), released free community discovery tools (crt.ninja), and launched PQCertified.org, a free public vendor PQC readiness registry. Reiterated its February 2027 GA target for Merkle Tree Certificates (subject to Chrome approval). sectigo-certs and sectigo-certs-2 updated; statuses unchanged.",
+   "url": "https://www.sectigo.com/resource-library/sectigo-helps-accelerate-pqc-readiness-for-all"
+  },
+  {
+   "date": "2026-12-20",
+   "company": "letsencrypt",
+   "type": "implementation",
+   "summary": "Let's Encrypt API Announcements (14 Dec 2026): enabled post-quantum hybrid key exchange (mlkem768x25519 / X25519MLKEM768) on its staging ACME API (acme-staging-v02.api.letsencrypt.org, verified live today) and announced plans to enable it on the production ACME API (acme-v02.api.letsencrypt.org) in early January 2027. letsencrypt-kex updated; status unchanged (Partially deployed).",
+   "url": "https://community.letsencrypt.org/t/post-quantum-hybrid-tls-for-let-s-encrypt-api/254706"
+  },
+  {
+   "date": "2026-12-20",
+   "company": "all",
+   "type": "standard",
+   "summary": "Added IETF Proposed Standards RFC 10073 (Composite ML-DSA for X.509 PKI, Nov 2026) and RFC 10082 (Composite ML-DSA for CMS, Nov 2026) to the standards timeline; both define concrete PQ/traditional hybrid signature combinations pairing ML-DSA with RSA, ECDSA and EdDSA.",
+   "url": "https://www.rfc-editor.org/info/rfc10073"
+  },
+  {
+   "date": "2026-12-18",
+   "company": "azure",
+   "type": "plan",
+   "summary": "Microsoft Security Blog (18 Dec 2026): CTO Mark Russinovich accelerated Microsoft's target for transitioning critical products and services to hybrid PQC by two years, from 2029 to the end of 2027, with a detailed plan and roadmap update due in late January 2027. Microsoft also joined the Linux Foundation Post-Quantum Cryptography Alliance (PQCA) to advance cryptographic agility standards and announced PQC Readiness Initiatives in Microsoft Security Exposure Management and Microsoft Perception for early 2027. azure roadmap and azure-certs updated; statuses unchanged.",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/"
+  },
+  {
+   "date": "2026-12-18",
+   "company": "windows",
+   "type": "plan",
+   "summary": "Windows Experience Blog (18 Dec 2026): detailed PQC capabilities available today across Windows 11 (24H2+), Windows Server 2025 and Windows 365 Cloud PCs via software updates, including ML-KEM, ML-DSA and composite algorithms in CNG/SymCrypt, hybrid and pure PQ TLS 1.3 key exchange, ML-DSA certificate authentication, and AD CS PQ certificate issuance in Windows Server 2025. windows roadmap, windows-kex and windows-kms updated; statuses unchanged.",
+   "url": "https://blogs.windows.com/windowsexperience/2026/12/18/moving-to-post-quantum-cryptography-with-windows/"
+  },
+  {
+   "date": "2026-12-18",
+   "company": "all",
+   "type": "statement",
+   "summary": "Alice & Bob released 'Shor Cuts: Factoring RSA-2048 with Fewer Logical Qubits and Fewer Shots' (arXiv:2612.28634, 18 Dec 2026), reducing Shor's algorithm logical resource estimates vs. Gidney (2025) (1,432 logical qubits, 6.56B expected Toffoli gates) to 1,388 logical qubits and 5.53B expected Toffoli gates (8.02 average runs) in its time-efficient trade-off, or 1,200 logical qubits (24.02B expected Toffoli gates) in its space-efficient trade-off. Does not make RSA vulnerable today, as fault-tolerant hardware at this scale does not exist.",
+   "url": "https://alice-bob.com/newsroom/shor-cuts-alice-bob/"
+  },
+  {
+   "date": "2026-12-16",
+   "company": "oracle",
+   "type": "plan",
+   "summary": "Oracle Security Blog (16 Dec 2026): stated Oracle is rapidly accelerating PQC plans across its product line roadmaps, including OCI, following the December NSA advisory (still no OCI-wide date), and detailed shipped capabilities: Oracle Linux 9.7 (PQ sub-policy and hybrid ML-KEM in FIPS mode), Oracle Linux 10.1 (PQC enabled by default with OpenSSL 3.5), Oracle Database 19c RU 19.32 (TLS 1.3, ML-KEM and FIPS 140-3 mode), Oracle Jipher 20/20.1 (FIPS 140-3 ML-KEM/ML-DSA for Java), and Oracle Data Safe Cryptographic Posture Assessment. oracle summary, oracle-kex and oracle-kms updated; statuses unchanged.",
+   "url": "https://blogs.oracle.com/security/post-quantum-cryptography-at-oracle-accelerating-our-path-together"
+  },
+  {
+   "date": "2026-12-18",
+   "company": "stripe",
+   "type": "probe",
+   "summary": "TLS probe: dashboard.stripe.com flipped from Refused to Accepted on an X25519MLKEM768-only handshake (still prefers X25519 when offered alongside classical), bringing probed hosts accepting hybrid ML-KEM to 43 of 47 (up from 42). checkout.stripe.com negotiates X25519MLKEM768 by default; api.stripe.com still refuses. Stripe's Post-Quantum Readiness page (15 Dec 2026) also lays out a 4-phase roadmap through 2031. stripe-kex updated; status unchanged (Proposed).",
+   "url": "https://stripe.com/pqc"
+  },
+  {
+   "date": "2026-12-17",
+   "company": "digicert",
+   "type": "implementation",
+   "summary": "DigiCert opened an Early Access Program (17 Dec 2026) for public Merkle Tree Certificates (MTCs) through DigiCert CertCentral, enabling browser developers, technology vendors and enterprise PKI teams to test MTC interoperability ahead of broader browser adoption. digicert-certs notes and sources updated; status unchanged (Available (opt-in)).",
+   "url": "https://www.digicert.com/campaigns/mtc-early-access-program"
+  },
+  {
+   "date": "2026-12-17",
+   "company": "all",
+   "type": "standard",
+   "summary": "Ireland's National Cyber Security Centre (NCSC) launched its National Roadmap for the Transition to Post-Quantum Cryptography (17 Dec 2026), setting targets to migrate high-risk systems by end-2030 and remaining systems by end-2035 where feasible for public bodies and EU NIS2 entities, citing rapid AI advances in math and cryptography alongside quantum computing.",
+   "url": "https://www.gov.ie/en/department-of-justice-home-affairs-and-migration/press-releases/national-cyber-security-centre-launches-national-roadmap-for-the-transition-to-post-quantum-cryptography/"
+  },
+  {
+   "date": "2026-12-16",
+   "company": "okta",
+   "type": "status-change",
+   "summary": "Okta CTOs published a detailed 2027 PQC roadmap for Okta and Auth0 (16 Dec 2026): hybrid X25519MLKEM768 across all managed TLS/mTLS endpoints by Q2 2027 (Auth0 cloud already live), rotation of remaining P-256 certificate chains in Q1 2027, ML-DSA authentication token signing GA in Q2 2027 (Auth0) and H2 2027 (Okta), ML-DSA passkeys and Okta Verify ML-DSA-65 in Q2 2027, and full PQC completion in Q4 2027. okta-certs moved from No solution to Proposed; okta-kex updated (Proposed).",
+   "url": "https://www.okta.com/blog/identity-security/post-quantum-cryptography-readiness/"
+  },
+  {
+   "date": "2026-12-16",
+   "company": "aws",
+   "type": "plan",
+   "summary": "AWS Security Blog (16 Dec 2026): 90% of AWS services now support PQ key exchange on public endpoints, targeting completion across all public service TLS endpoints and all protocols by Mar 2027; ML-KEM added to AWS Client VPN alongside Site-to-Site VPN; CloudHSM supports ML-DSA and IAM Roles Anywhere supports Private CA ML-DSA certs; ACM will offer Merkle Tree Certificate (MTC) test infrastructure in early 2027 and moved its PQ certificate issuance goal up to 31 Dec 2027. aws-kex, aws-vpn and aws-certs updated; statuses unchanged.",
+   "url": "https://aws.amazon.com/blogs/security/accelerating-pqc-migration-on-aws/"
+  },
+  {
+   "date": "2026-12-16",
+   "company": "nxp",
+   "type": "plan",
+   "summary": "NXP blog (16 Dec 2026) published a portfolio table naming selected device families with hybrid PQC (ML-DSA) hardware roots of trust: i.MX 95, 952, 94 and 937 (industrial/IoT), MCX N T, A5 and W70 (MCUs), S32N and S32K5 (automotive), and mobile, next-gen Industrial IoT and secure identity secure elements. nxp-rot notes and sources updated; status unchanged (Testing).",
+   "url": "https://www.nxp.com/company/about-nxp/smarter-world-blog/BL-PQC-MIGRATION-ACCELERATING-YOU-PREPARED"
+  },
+  {
+   "date": "2026-12-15",
+   "company": "ibm",
+   "type": "plan",
+   "summary": "[unconfirmed] Dark Reading (15 Dec 2026), quoting IBM's PQC lead Michael Osborne: after the 2 Dec NSA advisory IBM will re-evaluate the timelines in its 1 Dec roadmap and pull trust-root (PKI, signatures, identity) work forward, aligning new dates with NIST's forthcoming deprecation timeline; no revised dates published. Added to the IBM roadmap with the tag.",
+   "url": "https://www.darkreading.com/cybersecurity-operations/ibm-resets-pqc-timeline-moves-trust-roots",
+   "unconfirmed": true
+  },
+  {
+   "date": "2026-12-01",
+   "company": "ibm",
+   "type": "correction",
+   "summary": "IBM roadmap corrected from 'No single dated company-wide target found': the IBM CISO's 1 Dec 2026 post sets a target of resilience against the most relevant quantum risks by 2029, in three waves (PQC key exchange for TLS/IPsec/SSH from 2027, data at rest through 2028, PKI/signatures/trust in 2028-2029). ibm-kex notes updated; statuses unchanged.",
+   "url": "https://newsroom.ibm.com/blog-ibm-advances-post-quantum-protections-for-clients"
+  },
+  {
+   "date": "2026-12-15",
+   "company": "cloudflare",
+   "type": "implementation",
+   "summary": "Cloudflare Workers gained request.cf.tlsClientKeyExchangeGroup (15 Dec 2026), reporting whether the visitor's connection to Cloudflare used X25519MLKEM768 or a classical group, so a Worker can warn visitors or block sensitive paths on classical connections; the same value is in Rules and Logpush. cloudflare-kex notes and sources updated; status unchanged (Default on).",
+   "url": "https://developers.cloudflare.com/changelog/post/2026-12-15-tls-client-key-exchange-group/"
+  },
+  {
+   "date": "2026-12-14",
+   "company": "android",
+   "type": "implementation",
+   "summary": "[unconfirmed] Android Authority teardown (14 Dec 2026): Android 18 Beta 1 code puts the hybrid X25519MLKEM768 group first in Conscrypt's default key-exchange list for app TLS connections, apparently for all apps; not in Android 17 stable, not announced by Google, and may not ship. android-kex notes updated with the tag; status unchanged (Partially deployed).",
+   "url": "https://www.androidauthority.com/android-18-beta-1-quantum-resistant-encryption-apps-apk-teardown-3746149/",
+   "unconfirmed": true
+  },
+  {
+   "date": "2026-12-14",
+   "company": "intel",
+   "type": "plan",
+   "summary": "Intel CTO opinion piece (14 Dec 2026): Xeon 6 uses PQC to sign essential Intel firmware and encrypt memory; Core Ultra Series 3 hardens microcode and Intel Security Engine trust anchors; the upcoming Core Ultra Series 4 adds PQC protection to critical Intel and OEM boot firmware; Ethernet to Atom product lines expected to complete the transition in one to two years. intel-rot notes and sources and the company summary updated; status unchanged (Partially deployed).",
+   "url": "https://www.intel.com/content/www/us/en/newsroom/opinion/recent-cryptography-developments.html"
+  },
+  {
+   "date": "2026-12-11",
+   "company": "all",
+   "type": "standard",
+   "summary": "New York Public Service Commission order (issued and effective 11 Dec 2026, US time): eleven critical gas and electric utilities must act on the NSA's 2 Dec advisory, plan PQC adoption per NIST IR 8547 targeting their most critical systems no later than 15 Mar 2027, and report contingency plans within 60 days. Added to the standards timeline as a statement and a deadline.",
+   "url": "https://dps.ny.gov/order-directing-appropriate-actions-response-developments-cryptography"
+  },
+  {
+   "date": "2026-12-11",
+   "company": "cloudflare",
+   "type": "implementation",
+   "summary": "Cloudflare Rules gained the cf.tls_client_key_exchange_group field (11 Dec 2026), reporting whether a client negotiated X25519MLKEM768, X25519 or P-256 with Cloudflare, so WAF custom rules can require hybrid PQ key exchange on paths such as /login. Visitor-to-edge and edge-to-origin row notes updated (the 11 Dec blog had promised it for the week of 13 Dec).",
+   "url": "https://developers.cloudflare.com/changelog/post/2026-12-11-tls-client-key-exchange-group/"
+  },
+  {
+   "date": "2026-12-07",
+   "company": "gcp",
+   "type": "plan",
+   "summary": "Google Trust Services: before 12 Dec 2026 the default and maximum lifetime of ECDSA certificates from its P-256 intermediate CAs drops from 90 to 60 days (RSA unchanged), part of its move away from P-256 intermediates ahead of their revocation. gcp-certs notes updated.",
+   "url": "https://developers.google.com/public-key-infrastructure/updates/december2026-ecdsa-certificate-lifetime"
+  },
+  {
+   "date": "2026-12-08",
+   "company": "all",
+   "type": "standard",
+   "summary": "India CCA office order (8 Dec 2026): licensed CAs move CA and end-user DSC keys to RSA-4096 / P-384, submit revised CSRs by 18 Dec, report compliance by 30 Dec, cap fresh end-user DSCs at one year citing the planned PQC signature migration, and stop issuing RSA-2048 and P-256 DSCs from 1 Jan 2027 (added to standards timeline as a statement and a deadline).",
+   "url": "https://cca.gov.in/sites/files/pdf/news/CCA_%20Key_Strength.pdf"
+  },
+  {
+   "date": "2026-12-02",
+   "company": "all",
+   "type": "standard",
+   "summary": "Added UK NCSC's 2 Dec 2026 response to the NSA advisory: organisations with high-value data or critical systems should complete the highest-priority PQC actions by 1 Jan 2031 and adopt the NCSC's PQC TLS profiles now (standards timeline; previously only the 1 Dec CTO statement was listed).",
+   "url": "https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography"
+  },
+  {
+   "date": "2026-12-11",
+   "company": "chrome",
+   "type": "statement",
+   "summary": "Chrome updated its 3 Dec post to clarify that the 15 Mar 2027 ECDSA P-256 CA distrust applies only to certificates chaining to a root in the Chrome Root Store; P-256 root or intermediate CAs in locally trusted private PKIs are not blocked. chrome-certs notes and the standards timeline updated.",
+   "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+  },
+  {
+   "date": "2026-12-11",
+   "company": "sectigo",
+   "type": "plan",
+   "summary": "Sectigo: from 14 Dec 2026 new, renewed and reissued public ECC TLS and S/MIME certificates come from new P-384 issuing CAs (interim, not post-quantum); Merkle Tree Certificates will be available in February 2027, subject to Google Chrome approval; a private PQ PKI pilot is available now. New row sectigo-certs-2 (Proposed).",
+   "url": "https://www.sectigo.com/resource-library/december-14-update-deprecation-of-ecc-p-256-issuing-cas"
+  },
+  {
+   "date": "2026-12-11",
+   "company": "oracle",
+   "type": "plan",
+   "summary": "Oracle PQC strategy post: JEP 527 hybrid TLS backported to JDK 25.0.5 and ML-KEM/ML-DSA APIs to JDK 21.0.13 and 17.0.21 (Oct 2026); hybrid TLS 1.3 for JDK 21 and 17 targeted for the January 2027 CPU, JDK 11 and 8 'in the second half'; JDK 28 adds ML-DSA certificates and handshake signatures in TLS (JDK-8381641). New row oracle-certs (Proposed); oracle-kex and oracle-kms updated, statuses unchanged.",
+   "url": "https://blogs.oracle.com/security/post-quantum-cryptography-strategy"
+  },
+  {
+   "date": "2026-12-10",
+   "company": "firefox",
+   "type": "plan",
+   "summary": "Mozilla (dev-security-policy, 10 Dec US time): from 15 Mar 2027 Firefox stops accepting publicly trusted chains that include a P-256 signature (intermediate/root keys; leaf keys unaffected); affected CAs must post fortnightly Bugzilla progress reports from 1 Jan 2027; Mozilla aims to support MTCs in Q1 2027 and will publish draft Post-Quantum Root Store policy and CA onboarding plan. firefox-certs, standards timeline and context updated; status unchanged (Testing).",
+   "url": "https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/Hz2eddjL68c"
+  },
+  {
+   "date": "2026-12-10",
+   "company": "apple",
+   "type": "plan",
+   "summary": "Apple Root Program Policy v2.1 (effective 10 Dec 2026) adds ECDSA P-256 deprecation: no new subordinate CA certificates with P-256 keys, no P-256 signing of subscriber certificates from 15 Jan 2027, and on 15 Mar 2027 Apple blocks all CA certificates in its program with a P-256 key. Added to apple-certs and the standards timeline.",
+   "url": "https://raw.githubusercontent.com/apple/apple-root-program/main/policy.md"
+  },
+  {
+   "date": "2026-12-10",
+   "company": "android",
+   "type": "implementation",
+   "summary": "Google: hybrid classical + ML-DSA app signing through Google Play App Signing is enabled by default for new apps (existing apps opt in by key rotation); Pixel 11 (Tensor G6, Titan M3) ships NIST-standardized post-quantum secure boot from ROM. New row android-rot (Partially deployed, Pixel 11 only); android-codesign status unchanged (Partially deployed).",
+   "url": "https://blog.google/security/post-quantum-security-on-android/"
+  },
+  {
+   "date": "2026-12-10",
+   "company": "android",
+   "type": "plan",
+   "summary": "Google says Android is adding PQC TLS upgrades and Merkle Tree Certificates, expanding Keystore with ML-KEM and introducing post-quantum attestation chains, with no dates; Android kex and Keystore rows stay at their current statuses.",
+   "url": "https://blog.google/security/post-quantum-security-on-android/"
+  },
+  {
+   "date": "2026-12-11",
+   "company": "cloudflare",
+   "type": "plan",
+   "summary": "Cloudflare will reissue every managed visitor-facing certificate on a P-256 CA chain onto P-384-only chains (P-384 leaf keys too) by 15 Jan 2027, add ML-DSA certificates to Cloudflare Tunnel (configuration flag in Jan 2027, default in Feb 2027), and ship a PQ-only client rule before the end of December; more than 30% of Cloudflare-to-origin traffic is PQ-encrypted.",
+   "url": "https://blog.cloudflare.com/pq-your-domain/"
+  },
+  {
+   "date": "2026-12-09",
+   "company": "windows",
+   "type": "plan",
+   "summary": "Microsoft's PQC UEFI Secure Boot requirements (updated 9 Dec 2026) set the schedule: the Windows feature update planned for 2027 is a capability milestone with PQC Secure Boot off by default and optional for OEMs, and default enablement on qualifying new devices is targeted for the Windows 2028 release cycle. Status stays Proposed.",
+   "url": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/pqc-uefi-secure-boot-requirements-windows-devices?view=windows-11"
+  },
+  {
+   "date": "2026-12-09",
+   "company": "paypal",
+   "type": "statement",
+   "summary": "PayPal is among the 83 signers of the Blockchain Association's 'A Joint Industry Commitment to Post-Quantum Security', which commits signers to develop and publicly communicate post-quantum roadmaps for their products; no date or algorithm is given. No status changed.",
+   "url": "https://theblockchainassociation.org/api/media/file/Post-Quantum-Joint-Industry-Letter"
+  },
+  {
+   "date": "2026-12-09",
+   "company": "meta",
+   "type": "statement",
+   "summary": "[unconfirmed] WABetaInfo found a post-quantum encryption indicator under development in WhatsApp beta for Android 2.26.49.2; not yet available to testers and not announced by Meta. meta-e2ee stays In research.",
+   "url": "https://wabetainfo.com/whatsapp-is-testing-post-quantum-encryption-on-android/",
+   "unconfirmed": true
+  },
+  {
+   "date": "2026-12-08",
+   "company": "all",
+   "type": "statement",
+   "summary": "Google Quantum AI preprint (arXiv 2612.13694, 8 Dec 2026): a network of pre-primed quantum computers could cut the post-key phase of Shor's attack on elliptic-curve keys to a single windowed group operation, so keys could be recovered within the block times of most cryptocurrencies. The paper is theoretical and no such machine exists; it adds to the case for moving ECDH/ECDSA to PQ.",
+   "url": "https://arxiv.org/abs/2612.13694"
+  },
+  {
+   "date": "2026-12-11",
+   "company": "openssl",
+   "type": "implementation",
+   "summary": "OpenSSH development tree: ssh-keygen now generates ECDSA P-384 keys by default (was Ed25519), the default signature preference puts the hybrid ML-DSA-44/Ed25519 algorithm first, and composite ML-DSA-87/ECDSA P-384 (ssh-mldsa87-p384) was added and enabled by default (3-7 Dec, unreleased). New row openssl-vpn-2 for host/user key signatures (Available (opt-in)).",
+   "url": "https://github.com/openssh/openssh-portable/commit/acb35033def774efcce941b470adba3a8aed7bda"
+  },
+  {
+   "date": "2026-12-11",
+   "company": "openssl",
+   "type": "correction",
+   "summary": "Removed 'Host/user keys (Ed25519/ECDSA) still classical' from the OpenSSH key-exchange row: OpenSSH 10.6 (6 Oct 2026) enabled the hybrid ssh-mldsa44-ed25519 signature algorithm.",
+   "url": "https://www.openssh.com/txt/release-10.6"
+  },
+  {
+   "date": "2026-12-11",
+   "company": "chrome",
+   "type": "implementation",
+   "summary": "New row chrome-codesign: Chrome verifies Variations configuration seeds with three pinned hybrid ML-DSA-44 + ECDSA P-256 keys and rejects legacy P-256-only seeds once a hybrid seed is stored (merged to the M159 branch on 21 Nov 2026).",
+   "url": "https://chromium.googlesource.com/chromium/src/+/76c90f7b5627b023c128a13cbaa13a11db7a4db7"
+  },
+  {
+   "date": "2026-12-04",
+   "company": "chrome",
+   "type": "plan",
+   "summary": "Chrome Quantum-resistant Root Program policy reached version 1.0.0 (final): MTC CAs and mirrors must use ML-DSA-44 cosigner keys; test-phase keys will not be accepted in production. Added to the certificates row and standards timeline.",
+   "url": "https://googlechrome.github.io/chromerootprogram/cqrp/policy/"
+  },
+  {
+   "date": "2026-12-11",
+   "company": "visa",
+   "type": "statement",
+   "summary": "Visa white paper 'Securing Payments in the Quantum Era' (dated December 2026): core processing relies mainly on symmetric cryptography; TLS 1.3 first, then crypto-agility and hybrid PQC pilots; no dates for Visa's own network. Statuses unchanged.",
+   "url": "https://corporate.visa.com/content/dam/VCOM/corporate/visa-perspectives/security-and-trust/documents/securing-payments-in-the-quantum-era.pdf"
+  },
+  {
+   "date": "2026-12-07",
+   "company": "aws",
+   "type": "implementation",
+   "summary": "AWS how-to on replacing RSA encryption with ML-KEM keys in AWS KMS (Encapsulate/Decapsulate, PQ-HPKE per draft-ietf-hpke-pq-05); KMS row notes updated, status unchanged (Available (opt-in)).",
+   "url": "https://aws.amazon.com/blogs/security/using-ml-kem-keys-in-aws-kms-to-replace-rsa-encryption/"
+  },
+  {
+   "date": "2026-12-03",
+   "company": "all",
+   "type": "statement",
+   "summary": "ASD (Australia): AI and quantum both drive the PQC transition; organisations should have a refined plan by end-2026 and start now; vendors should support ML-KEM-1024 and ML-DSA-87 (added to standards timeline).",
+   "url": "https://www.cyber.gov.au/blog/acting-now-on-post-quantum-cryptography"
+  },
+  {
+   "date": "2026-12-09",
+   "company": "fastly",
+   "type": "plan",
+   "summary": "Fastly status page: as early as 11 Dec 2026, CDN-to-origin connections default to max TLS 1.3 with post-quantum key exchange (ssl_enable_pq_kex) on for new and existing services unless explicitly configured; fastly-kex-2 stays Partially deployed until the change is confirmed.",
+   "url": "https://fastlystatus.com/incident/379026"
+  },
+  {
+   "date": "2026-12-09",
+   "company": "all",
+   "type": "statement",
+   "summary": "South Korea's MSIT and KISA report PQC pilot transitions in telecoms, finance, transport, defence and space and issue a draft private-sector PQC transition guide; Deputy PM Bae says the 2031 target could be pulled forward (press reports).",
+   "url": "https://www.digitaltoday.co.kr/en/view/136797/south-korea-speeds-rollout-of-post-quantum-cryptography-to-address-quantum-computing-security-threats",
+   "unconfirmed": true
+  },
+  {
+   "date": "2026-12-09",
+   "company": "aws",
+   "type": "correction",
+   "summary": "Removed an over-generalisation: AWS's readiness table lists FIPS and non-FIPS endpoints for most services but marks DynamoDB FIPS endpoints 'coming soon', so 'FIPS and non-FIPS endpoints' was not true for every service.",
+   "url": "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/"
+  },
+  {
+   "date": "2026-12-09",
+   "company": "nxp",
+   "type": "correction",
+   "summary": "Status changed from Partially deployed to Testing and 'Shipping on i.MX 94' removed: NXP's product page marks the i.MX 94 as Preproduction. The hybrid ML-DSA + ECDSA verification is for NXP-signed Secure Enclave firmware and NXP describes it as its first PQC chip.",
+   "url": "https://www.nxp.com/products/i.MX94"
+  },
+  {
+   "date": "2026-12-09",
+   "company": "android",
+   "type": "correction",
+   "summary": "Corrected the Android platform TLS row: the issue-tracker report concerns Android 17 QPR2 Beta 1 (not Android 16) and was closed as Won't fix (Intended behavior) on 26 Aug 2026; 'gated by a release flag' is not stated in any source and was removed. Conscrypt 2.7.0 release notes say TLS uses X25519MLKEM768 by default.",
+   "url": "https://issuetracker.google.com/issues/543499043"
+  },
+  {
+   "date": "2026-12-09",
+   "company": "edge",
+   "type": "correction",
+   "summary": "'Policy to disable removed in later versions' corrected: the Edge 131 release notes (quoted by Tweakers) say the PostQuantumKeyAgreementEnabled policy is scheduled for removal in Edge 141, not that it was removed.",
+   "url": "https://tweakers.net/downloads/70612/microsoft-edge-1310290348.html"
+  },
+  {
+   "date": "2026-12-09",
+   "company": "stripe",
+   "type": "correction",
+   "summary": "'Committed to enable' softened to 'Expects to support', matching the blog wording that Stripe expects to support PQ key exchange by 31 Dec 2026.",
+   "url": "https://stripe.com/blog/pqc"
+  },
+  {
+   "date": "2026-12-09",
+   "company": "paypal",
+   "type": "correction",
+   "summary": "PayPal certificates/signatures row marked Unconfirmed: it rests only on a Finextra article about an industry working group, with no PayPal statement.",
+   "url": "https://www.finextra.com/newsarticle/44060/hsbc-and-paypal-tackle-quantum-safe-cryptography-in-payments"
+  },
+  {
+   "date": "2026-12-09",
+   "company": "all",
+   "type": "correction",
+   "summary": "Removed the '2033 CNSA 2.0 exclusive use' deadline: the current NSA CNSA 2.0 FAQ (Ver. 2.2, Oct 2026) contains no 2033 date. Replaced by what the FAQ states: non-CNSA 2.0 NSS equipment phased out by 31 Dec 2030 and CNSA 2.0 mandated by 31 Dec 2031 (CNSSP 15); the 1 Jan 2027 new-acquisition date was re-verified. The 'CNSA 2.0 announced' text no longer says 'exclusive by 2033'.",
+   "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF"
+  },
+  {
+   "date": "2026-12-09",
+   "company": "all",
+   "type": "correction",
+   "summary": "2030 and 2035 milestone texts rewritten to match their sources: NIST IR 8547 (deprecate after 2030, disallow after 2035), EO 14412 (key establishment by 31 Dec 2030), EU roadmap (high-risk by end-2030, rest by 2035; added ENISA/European Commission presentation as an extra source) and UK NCSC (2028/2031/2035).",
+   "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf"
+  },
+  {
+   "date": "2026-12-09",
+   "company": "openssl",
+   "type": "probe",
+   "summary": "Live probe: www.openssh.com now accepts X25519MLKEM768-only handshakes and picks it by default (refused in every earlier probe since 5 Dec). Website change only; OpenSSH product rows unchanged.",
+   "url": null
+  },
+  {
+   "date": "2026-12-07",
+   "company": "digicert",
+   "type": "statement",
+   "summary": "DigiCert: default P-384/RSA public TLS chains unaffected by Chrome's 15 Mar 2027 P-256 cutoff; all external systems support hybrid ML-KEM; internal PKI on private PQC roots; 90 days free Quantum Central.",
+   "url": "https://www.globenewswire.com/news-release/2026/12/07/3416464/0/en/digicert-responds-to-nsa-s-call-to-accelerate-post-quantum-migration.html"
+  },
+  {
+   "date": "2026-12-07",
+   "company": "ibm",
+   "type": "statement",
+   "summary": "IBM launches a PQC migration event series after NSA/NCSC guidance and lists PQ protections across z17, LinuxONE 5, Storage, Power11, OpenShift, SDK Java 8, HashiCorp Vault and IBM Quantum Safe.",
+   "url": "https://newsroom.ibm.com/2026-12-07-ibm-accelerates-efforts-to-help-businesses-and-governments-transition-to-post-quantum-cryptography"
+  },
+  {
+   "date": "2026-11-25",
+   "company": "all",
+   "type": "standard",
+   "summary": "European Commission proposes the Quantum Act, including preparing EU digital systems for post-quantum cryptography (added to standards timeline).",
+   "url": "https://digital-strategy.ec.europa.eu/en/news/commission-proposes-quantum-act-and-new-sovereign-tech-equity-fund-strengthen-europes-industrial"
+  },
+  {
+   "date": "2026-12-08",
+   "company": "azure",
+   "type": "correction",
+   "summary": "Azure Key Vault row note updated: REST API spec has an ML-DSA preview (api-version 2026-05-01-preview), but customer availability is not documented; status stays Unknown.",
+   "url": "https://github.com/Azure/azure-rest-api-specs/commit/f1ae9f733365d5dec144d336fbe8e059d6ada1c6"
+  },
+  {
+   "date": "2026-12-07",
+   "company": "firefox",
+   "type": "implementation",
+   "summary": "Bug 2100583 landed in autoland: ML-DSA in TLS enabled by default on all Firefox channels (ships with upcoming releases; no publicly trusted PQ CAs yet).",
+   "url": "https://phabricator.services.mozilla.com/D348273"
+  },
+  {
+   "date": "2026-12-07",
+   "company": "all",
+   "type": "statement",
+   "summary": "ENISA: risk-based approach with crypto agility, hybrid schemes and cryptographic bills of materials; aligning EU Agreed Cryptographic Mechanisms for the PQ era.",
+   "url": "https://www.enisa.europa.eu/news/impact-of-ai-on-post-quantum-cryptography"
+  },
+  {
+   "date": "2026-12-05",
+   "company": "all",
+   "type": "initial",
+   "summary": "Initial dataset: 35 companies across 9 segments mapped to 9 crypto layers, standards/regulation timeline, and first live TLS probe of public endpoints.",
+   "url": null
+  },
+  {
+   "date": "2026-12-05",
+   "company": "stripe",
+   "type": "probe",
+   "summary": "Live probe: api.stripe.com and dashboard.stripe.com refuse X25519MLKEM768-only handshakes; checkout.stripe.com accepts. Stripe's commitment is PQ key exchange on API/Dashboard by 31 Dec 2026.",
+   "url": "https://stripe.com/blog/pqc"
+  },
+  {
+   "date": "2026-12-05",
+   "company": "letsencrypt",
+   "type": "probe",
+   "summary": "Live probe: letsencrypt.org accepts hybrid ML-KEM; the ACME API (acme-v02) does not.",
+   "url": null
+  },
+  {
+   "date": "2026-12-04",
+   "company": "windows",
+   "type": "plan",
+   "summary": "Microsoft Trusted Root Program will remove trust in ECDSA P-256 root certificates: Windows on 23 Feb 2027, Edge on 15 Mar 2027, other Microsoft products to follow.",
+   "url": "https://raw.githubusercontent.com/TrustedRootProgram/Program-Requirements/main/Announcements.md"
+  },
+  {
+   "date": "2026-12-04",
+   "company": "all",
+   "type": "statement",
+   "summary": "CERT-In (India) critical advisory CIAD-2026-0063: inventory crypto assets, migrate off ECDSA P-256, TLS 1.3 with X25519MLKEM768, ML-KEM-1024/ML-DSA-87 hybrid, four phases with no deadlines.",
+   "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0063"
+  },
+  {
+   "date": "2026-12-04",
+   "company": "edge",
+   "type": "plan",
+   "summary": "Edge will stop trusting ECDSA P-256 CA keys by 15 Mar 2027 (incl. WebView2) and targets Merkle Tree Certificate support in early 2027.",
+   "url": "https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/"
+  },
+  {
+   "date": "2026-12-04",
+   "company": "gcp",
+   "type": "plan",
+   "summary": "Google Trust Services accepts ML-DSA ACME account keys in production from the week of 7 Dec 2026 (staging now); certificates unchanged.",
+   "url": "https://developers.google.com/public-key-infrastructure/updates/december2026-mldsa-account-keys"
+  },
+  {
+   "date": "2026-12-04",
+   "company": "all",
+   "type": "statement",
+   "summary": "CSA Singapore: lattice research not a practical threat to ML-KEM/ML-DSA; migration timelines unchanged (CII by end-2031).",
+   "url": "https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/"
+  },
+  {
+   "date": "2026-12-03",
+   "company": "fastly",
+   "type": "implementation",
+   "summary": "Fastly: hybrid X25519MLKEM768 to origins is default on Compute and opt-in for delivery services (since Jan 2026), with the delivery default announced for the following week. New row fastly-kex-2.",
+   "url": "https://www.fastly.com/blog/post-quantum-key-exchange-origins"
+  },
+  {
+   "date": "2026-12-03",
+   "company": "meta",
+   "type": "plan",
+   "summary": "Meta told EFF it is in the process of rolling out post-quantum protections for WhatsApp; no scheme or date published.",
+   "url": "https://www.eff.org/deeplinks/2026/12/what-weeks-cryptography-news-means-you"
+  },
+  {
+   "date": "2026-12-03",
+   "company": "all",
+   "type": "statement",
+   "summary": "BSI (Germany): no immediate large-scale threat, but AI progress may force shorter timelines; migrate high-risk uses to quantum-safe cryptography as early as possible.",
+   "url": "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261203_Umstieg_quantensichere_Kryptografie.html"
+  },
+  {
+   "date": "2026-12-03",
+   "company": "gcp",
+   "type": "plan",
+   "summary": "Google Trust Services pulls MTCs forward: test endpoint Jan 2027, production soon after (roadmap had 2028); P-256 intermediates to be revoked within 90 days.",
+   "url": "https://developers.google.com/public-key-infrastructure/updates/december2026-issuing-ca-defaults"
+  },
+  {
+   "date": "2026-12-03",
+   "company": "chrome",
+   "type": "plan",
+   "summary": "Chrome will stop trusting ECDSA P-256 CA keys from 15 Mar 2027 and expects MTCs to be available very early in 2027.",
+   "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+  },
+  {
+   "date": "2026-12-03",
+   "company": "cloudflare",
+   "type": "plan",
+   "summary": "Cloudflare accelerates 'fully post-quantum' from 2029 to 2027; MTC issuance Q1 2027, PQ JWTs and authenticated TLS/SSH by Q2 2027.",
+   "url": "https://blog.cloudflare.com/project-quantum-leap"
+  },
+  {
+   "date": "2026-12-03",
+   "company": "letsencrypt",
+   "type": "plan",
+   "summary": "Let's Encrypt aims for general availability of ML-DSA Merkle Tree Certificates in early February 2027.",
+   "url": "https://letsencrypt.org/2026/12/03/crypto-algorithms.html"
+  },
+  {
+   "date": "2026-12-03",
+   "company": "firefox",
+   "type": "statement",
+   "summary": "Mozilla: 52% of Firefox TLS handshakes are PQ-protected; PQ authentication landed for private PKI; P-384 to be preferred over X25519/P-256 where hybrid is unavailable.",
+   "url": "https://blog.mozilla.org/en/mozilla/post-quantum-transition/"
+  },
+  {
+   "date": "2026-12-03",
+   "company": "all",
+   "type": "statement",
+   "summary": "NIST will publish a more aggressive deprecation timeline for quantum-vulnerable algorithms.",
+   "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security"
+  },
+  {
+   "date": "2026-12-02",
+   "company": "aws",
+   "type": "statement",
+   "summary": "AWS: a significant majority of API endpoints already support PQC; completion being accelerated.",
+   "url": "https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/"
+  },
+  {
+   "date": "2026-12-02",
+   "company": "all",
+   "type": "statement",
+   "summary": "NSA advises immediate transition to PQC for National Security Systems.",
+   "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+  },
+  {
+   "date": "2026-12-01",
+   "company": "all",
+   "type": "statement",
+   "summary": "UK NCSC: recent lattice research is theoretical and no threat to ML-KEM/ML-DSA; migration advice and 2031 high-priority target unchanged.",
+   "url": "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"
+  }
  ]
 }
