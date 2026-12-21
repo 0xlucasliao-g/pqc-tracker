@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "Web2 Post-Quantum Readiness Tracker",
-  "last_updated": "2026-12-20",
+  "last_updated": "2026-12-21",
   "schema_version": 1,
   "description": "Independent tracker of post-quantum cryptography research and deployment across major technology companies, mapped to the web2 cryptographic lifecycle.",
   "selection": "Companies chosen for the scale of the traffic, devices, keys or payments they secure, across nine segments. A company appears only in layers where public evidence exists or where an explicit gap is notable.",
@@ -412,7 +412,7 @@
     }
    ],
    "probe_hosts": [],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "firefox",
@@ -438,7 +438,7 @@
     }
    ],
    "probe_hosts": [],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "edge",
@@ -498,7 +498,7 @@
     "www.apple.com",
     "www.icloud.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "aws",
@@ -671,7 +671,7 @@
    "probe_hosts": [
     "www.alibabacloud.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "cloudflare",
@@ -717,7 +717,7 @@
    "probe_hosts": [
     "www.akamai.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "fastly",
@@ -740,7 +740,7 @@
    "probe_hosts": [
     "www.fastly.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "windows",
@@ -824,7 +824,7 @@
    "probe_hosts": [
     "www.samsung.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "openssl",
@@ -858,7 +858,7 @@
     "www.openssl.org",
     "www.openssh.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "signal",
@@ -881,7 +881,7 @@
    "probe_hosts": [
     "signal.org"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "meta",
@@ -900,7 +900,7 @@
     "www.whatsapp.com",
     "www.facebook.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "zoom",
@@ -923,7 +923,7 @@
    "probe_hosts": [
     "zoom.us"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "letsencrypt",
@@ -1030,7 +1030,7 @@
    "probe_hosts": [
     "cpl.thalesgroup.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "entrust",
@@ -1048,7 +1048,7 @@
    "probe_hosts": [
     "www.entrust.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "utimaco",
@@ -1066,7 +1066,7 @@
    "probe_hosts": [
     "utimaco.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "visa",
@@ -1095,7 +1095,7 @@
     "www.visa.com",
     "developer.visa.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "mastercard",
@@ -1114,7 +1114,7 @@
     "www.mastercard.com",
     "developer.mastercard.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "paypal",
@@ -1138,7 +1138,7 @@
     "www.paypal.com",
     "api-m.paypal.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "stripe",
@@ -1181,7 +1181,7 @@
    "probe_hosts": [
     "www.swift.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "id": "intel",
@@ -1245,7 +1245,7 @@
    "probe_hosts": [
     "www.infineon.com"
    ],
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   }
  ],
  "rows": [
@@ -1269,7 +1269,7 @@
     "https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/browsers-and-post-quantum-cryptography/4579454"
    ],
    "id": "chrome-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "chrome",
@@ -1296,7 +1296,7 @@
     "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
    ],
    "id": "chrome-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "chrome",
@@ -1318,7 +1318,7 @@
     "https://www.xda-developers.com/google-rushed-replace-cryptographic-signing-key-chrome-before-nsa/"
    ],
    "id": "chrome-codesign",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "chrome",
@@ -1337,7 +1337,7 @@
     "https://arxiv.org/abs/quant-ph/9605043"
    ],
    "id": "chrome-hash",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "firefox",
@@ -1361,7 +1361,7 @@
     "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/"
    ],
    "id": "firefox-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "firefox",
@@ -1386,7 +1386,7 @@
     "https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/Hz2eddjL68c"
    ],
    "id": "firefox-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "firefox",
@@ -1405,7 +1405,7 @@
     "https://arxiv.org/abs/quant-ph/9605043"
    ],
    "id": "firefox-hash",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "edge",
@@ -1476,7 +1476,7 @@
     "https://developer.apple.com/videos/play/wwdc2025/314/"
    ],
    "id": "apple-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "apple",
@@ -1501,7 +1501,7 @@
     "https://raw.githubusercontent.com/apple/apple-root-program/main/policy.md"
    ],
    "id": "apple-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "apple",
@@ -1523,7 +1523,7 @@
     "https://support.apple.com/guide/security/quantum-secure-cryptography-apple-devices-secc7c82e533/web"
    ],
    "id": "apple-e2ee",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "apple",
@@ -1547,7 +1547,7 @@
     "https://developer.apple.com/videos/play/wwdc2025/314/"
    ],
    "id": "apple-kms",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "apple",
@@ -1567,7 +1567,7 @@
     "https://support.apple.com/guide/security/quantum-secure-cryptography-apple-devices-secc7c82e533/web"
    ],
    "id": "apple-codesign",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "aws",
@@ -1612,7 +1612,7 @@
     "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/"
    ],
    "id": "aws-kex-2",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "aws",
@@ -1633,7 +1633,7 @@
     "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/"
    ],
    "id": "aws-kex-3",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "aws",
@@ -1679,7 +1679,7 @@
     "https://aws.amazon.com/blogs/security/how-to-create-post-quantum-signatures-using-aws-kms-and-ml-dsa/"
    ],
    "id": "aws-codesign",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "aws",
@@ -1704,7 +1704,7 @@
     "https://aws.amazon.com/blogs/security/using-ml-kem-keys-in-aws-kms-to-replace-rsa-encryption/"
    ],
    "id": "aws-kms",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "aws",
@@ -1747,7 +1747,7 @@
     "https://arxiv.org/abs/quant-ph/9605043"
    ],
    "id": "aws-rest",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "gcp",
@@ -1768,7 +1768,7 @@
     "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap"
    ],
    "id": "gcp-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "gcp",
@@ -1789,7 +1789,7 @@
     "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap"
    ],
    "id": "gcp-kex-2",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "gcp",
@@ -1838,7 +1838,7 @@
     "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap"
    ],
    "id": "gcp-codesign",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "gcp",
@@ -1885,7 +1885,7 @@
     "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap"
    ],
    "id": "gcp-vpn",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "gcp",
@@ -1908,7 +1908,7 @@
     "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap"
    ],
    "id": "gcp-rot",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "azure",
@@ -2180,7 +2180,7 @@
     "https://www.alibabacloud.com/help/en/edge-security-acceleration/esa/user-guide/post-quantum-encryption"
    ],
    "id": "alibaba-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "alibaba",
@@ -2204,7 +2204,7 @@
     "https://www.alibabacloud.com/help/en/kms/cloud-hardware-security-module/product-overview/gvsm-post-quantum-cipher-machine-beta"
    ],
    "id": "alibaba-kms",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "cloudflare",
@@ -2276,7 +2276,7 @@
     "https://blog.cloudflare.com/pq-your-domain/"
    ],
    "id": "cloudflare-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "cloudflare",
@@ -2297,7 +2297,7 @@
     "https://blog.cloudflare.com/project-quantum-leap"
    ],
    "id": "cloudflare-vpn",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "akamai",
@@ -2318,7 +2318,7 @@
     "https://www.akamai.com/blog/security/post-quantum-readiness-akamai-deployment"
    ],
    "id": "akamai-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "akamai",
@@ -2340,7 +2340,7 @@
     "https://www.akamai.com/blog/security/post-quantum-readiness-akamai-deployment"
    ],
    "id": "akamai-kex-2",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "akamai",
@@ -2363,7 +2363,7 @@
     "https://www.akamai.com/blog/security/post-quantum-readiness-akamai-deployment"
    ],
    "id": "akamai-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "fastly",
@@ -2385,7 +2385,7 @@
     "https://www.fastly.com/blog/post-quantum-key-exchange-origins"
    ],
    "id": "fastly-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "fastly",
@@ -2427,7 +2427,7 @@
     "https://www.fastly.com/blog/future-proofing-tls-encryption-against-quantum-threats"
    ],
    "id": "fastly-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "windows",
@@ -2632,7 +2632,7 @@
     "https://news.samsung.com/global/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet"
    ],
    "id": "samsung-rest",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "samsung",
@@ -2654,7 +2654,7 @@
     "https://news.samsung.com/global/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet"
    ],
    "id": "samsung-rot",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "openssl",
@@ -2676,7 +2676,7 @@
     "https://docs.openssl.org/3.5/man3/SSL_CONF_cmd/"
    ],
    "id": "openssl-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "openssl",
@@ -2697,7 +2697,7 @@
     "https://www.openssh.org/pq.html"
    ],
    "id": "openssl-vpn",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "openssl",
@@ -2724,7 +2724,7 @@
     "https://github.com/openssh/openssh-portable/commit/acb35033def774efcce941b470adba3a8aed7bda"
    ],
    "id": "openssl-vpn-2",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "openssl",
@@ -2742,12 +2742,13 @@
     "ml-dsa",
     "slh-dsa"
    ],
-   "notes": "",
+   "notes": "Open Quantum Safe (Linux Foundation PQCA) released liboqs 0.17.0 (17 Dec 2026), integrating with OpenSSL >= 3 via oqs-provider and with OQS-OpenSSH to enable all eight NIST Round 3 additional-signature ('on-ramp') candidates by default (FAEST, MQOM v3, SDitH, MAYO, QR-UOV, SNOVA, UOV, SQIsign) alongside mlkem-native/mldsa-native v2.0.0, ML-DSA external-μ and HQC v5.1.0 with AVX2 backends for algorithm diversity beyond structured lattices.",
    "sources": [
-    "https://openssl.foundation/news/the-features-of-3-5-hybrid-ml-kem"
+    "https://openssl.foundation/news/the-features-of-3-5-hybrid-ml-kem",
+    "https://pqca.org/blog/2026/liboqs-0-17-0-every-round-3-on-ramp-signature-ready-to-test/"
    ],
    "id": "openssl-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "openssl",
@@ -2770,7 +2771,7 @@
     "https://docs.kernel.org/7.0/admin-guide/module-signing.html"
    ],
    "id": "openssl-codesign",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "signal",
@@ -2793,7 +2794,7 @@
     "https://signal.org/docs/specifications/pqxdh/"
    ],
    "id": "signal-e2ee",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "signal",
@@ -2812,7 +2813,7 @@
     "https://signal.org/blog/spqr/"
    ],
    "id": "signal-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "meta",
@@ -2855,7 +2856,7 @@
     "https://engineering.fb.com/2026/04/16/security/post-quantum-cryptography-migration-at-meta-framework-lessons-and-takeaways/"
    ],
    "id": "meta-kex",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "zoom",
@@ -2877,7 +2878,7 @@
     "https://news.zoom.com/post-quantum-e2ee/"
    ],
    "id": "zoom-e2ee",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "letsencrypt",
@@ -3067,7 +3068,7 @@
     "https://data-protection-updates.gemalto.com/2026/02/05/luna-hsm-v7-9-1-software-firmware-v7-9-2-and-uc-v10-9-2-now-available/"
    ],
    "id": "thales-kms",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "entrust",
@@ -3092,7 +3093,7 @@
     "https://www.entrust.com/company/newsroom/entrust-nshield-hsms-achieve-validation-from-nist-cryptographic-algorithm-validation-program"
    ],
    "id": "entrust-kms",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "utimaco",
@@ -3165,7 +3166,7 @@
     "https://fintechnews.sg/143315/payments/visa-post-quantum-cryptography/"
    ],
    "id": "visa-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "visa",
@@ -3184,7 +3185,7 @@
     "https://www.emvco.com/news-publications/quantum-computing-and-emv-chip-whats-the-threat/"
    ],
    "id": "visa-rest",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "mastercard",
@@ -3228,7 +3229,7 @@
     "https://www.mastercard.com/global/en/news-and-trends/Insights/2025/post-quantum-cryptography-white-paper.html"
    ],
    "id": "mastercard-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "paypal",
@@ -3270,7 +3271,7 @@
     "https://www.finextra.com/newsarticle/44060/hsbc-and-paypal-tackle-quantum-safe-cryptography-in-payments"
    ],
    "id": "paypal-certs",
-   "last_checked": "2026-12-13",
+   "last_checked": "2026-12-21",
    "unconfirmed": true,
    "unconfirmed_reason": "The only source is a Finextra news article (29 Apr 2024) about an EPAA working group; PayPal itself has published no PQ certificate or signature plan."
   },
@@ -3337,7 +3338,7 @@
     "https://www.swift.com/interfaces-and-integration/release-79"
    ],
    "id": "swift-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "intel",
@@ -3382,7 +3383,7 @@
     "https://community.intel.com/t/post-quantum-signatures-for-sgx-tdx-dcap-attestation-planned-and-when/144115"
    ],
    "id": "intel-certs",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "intel",
@@ -3405,7 +3406,7 @@
     "https://www.intel.com/content/www/us/en/developer/articles/release-notes/cryptography/2026.html"
    ],
    "id": "intel-kms",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "nxp",
@@ -3451,7 +3452,7 @@
     "https://www.infineon.com/products/security-smart-card-solutions/optiga-embedded-security-solutions/optiga-tpm"
    ],
    "id": "infineon-rot",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   },
   {
    "company": "infineon",
@@ -3473,7 +3474,7 @@
     "https://www.infineon.com/technology/post-quantum-cryptography"
    ],
    "id": "infineon-kms",
-   "last_checked": "2026-12-13"
+   "last_checked": "2026-12-21"
   }
  ],
  "standards": [
@@ -3713,6 +3714,22 @@
    "extra_sources": [
     "https://www.ncsc.gov.ie/pdfs/Gov-NCSC-National-Roadmap-PQC-DIGITAL.pdf"
    ]
+  },
+  {
+   "date": "2026-12-18",
+   "body": "ANSSI (France)",
+   "title": "Advisory on elliptic curves and the post-quantum transition",
+   "text": "Following its early-December advisory and rapid advances in AI-assisted cryptanalysis, ANSSI reiterates its call to accelerate the PQC transition, maintain hybridization and deploy hybrid PQ key exchange in internet protocols as soon as possible. As an immediate interim precaution—especially for electronic certificates where PQ integration is not yet mature—ANSSI recommends migrating to elliptic curves of at least 384 bits or RSA keys of at least 3072 bits (using the largest practical parameter sizes) and will update its main cryptographic guides accordingly.",
+   "kind": "statement",
+   "url": "https://cyber.gouv.fr/actualites/courbes-elliptiques-et-transition-post-quantique/"
+  },
+  {
+   "date": "2026-12-18",
+   "body": "BSI (Germany)",
+   "title": "Update on the impact of advanced AI models on cryptography",
+   "text": "Citing unvalidated AI-assisted cryptanalysis targeting ECC that, if confirmed and further optimized, could lower 256-bit and 384-bit curve security below TR-02102-1's 120-bit target (with no acute practical threat today), BSI published updated TR-02102 application notes. It reiterates a swift move to quantum-safe cryptography and advises, where immediate PQC migration is not feasible, promptly replacing 256-bit elliptic curves with curves of at least 384 bits on a risk-prioritized basis without delaying PQC.",
+   "kind": "statement",
+   "url": "https://www.bsi.bund.de/DE/Service-Navi/Presse/Alle-Meldungen-News/Meldungen/2026/KI-Modelle_Kryptografie_261215.html"
   },
   {
    "date": "2027-01-01",

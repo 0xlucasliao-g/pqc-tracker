@@ -1,6 +1,27 @@
 {
  "entries": [
   {
+   "date": "2026-12-21",
+   "company": "all",
+   "type": "statement",
+   "summary": "ANSSI (France, 18 Dec 2026): issued a follow-up advisory on elliptic curves and the post-quantum transition. Citing rapid progress in AI-assisted cryptanalysis, ANSSI reiterates its call to accelerate PQC migration, keep hybridization and adopt hybrid PQ key exchange in internet protocols as soon as possible, and as an immediate interim step—particularly for certificates where PQ is not yet mature—recommends elliptic curves of at least 384 bits or RSA keys of at least 3072 bits.",
+   "url": "https://cyber.gouv.fr/actualites/courbes-elliptiques-et-transition-post-quantique/"
+  },
+  {
+   "date": "2026-12-21",
+   "company": "all",
+   "type": "statement",
+   "summary": "BSI (Germany, 18 Dec 2026): updated its assessment of advanced AI models on cryptography and published updated TR-02102 application notes. While seeing no acute practical threat today, BSI notes that unvalidated AI-assisted cryptanalysis targeting ECC could, if confirmed and further optimized, push 256-bit and 384-bit curves below TR-02102-1's 120-bit target; it reiterates a swift PQC transition and advises promptly replacing 256-bit elliptic curves with curves of at least 384 bits as an interim measure without delaying PQC.",
+   "url": "https://www.bsi.bund.de/DE/Service-Navi/Presse/Alle-Meldungen-News/Meldungen/2026/KI-Modelle_Kryptografie_261215.html"
+  },
+  {
+   "date": "2026-12-21",
+   "company": "openssl",
+   "type": "implementation",
+   "summary": "Open Quantum Safe / PQCA (17 Dec 2026): released liboqs 0.17.0 (integrating with OpenSSL >= 3 via oqs-provider and OQS-OpenSSH), adding all eight NIST Round 3 additional-signature ('on-ramp') candidates enabled by default (FAEST, MQOM v3, SDitH, MAYO, QR-UOV, SNOVA, UOV, SQIsign) plus mlkem-native/mldsa-native v2.0.0, ML-DSA external-μ and HQC v5.1.0 with AVX2 backends for algorithm diversity beyond structured lattices. openssl-certs updated; status unchanged (Available (opt-in)).",
+   "url": "https://pqca.org/blog/2026/liboqs-0-17-0-every-round-3-on-ramp-signature-ready-to-test/"
+  },
+  {
    "date": "2026-12-20",
    "company": "stripe",
    "type": "probe",
