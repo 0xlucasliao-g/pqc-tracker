@@ -1,6 +1,118 @@
 {
   "entries": [
     {
+      "date": "2026-12-21",
+      "chain": "zcash",
+      "type": "proposal",
+      "summary": "zcash/zips PR #1540 merged on 20 Dec 2026 00:24 UTC (08:24 SGT), adding draft-alchemydc-emergency-shielded-pool-freeze (Emergency Freeze of Shielded Pools, Draft, ZIP Unassigned): a reserve soft fork that rejects any transaction with a component in a frozen Sapling, Orchard or Ironwood pool from that pool's freeze height if discrete-logarithm attacks become imminent, generalizing ZIP 257 to all shielded pools without changing network behavior unless activated. Status stays unchanged.",
+      "url": "https://github.com/zcash/zips/pull/1540"
+    },
+    {
+      "date": "2026-12-21",
+      "chain": "solana",
+      "type": "proposal",
+      "summary": "Three open post-quantum SIMDs were submitted on 20 Dec 2026 UTC in solana-improvement-documents: SIMD-0781 (PR #781) proposes PQ witness separation, byte-weighted signature fees and a Merkle-committed prunable witness plane; SIMD-0782 (PR #782) specifies a validator-side Q-Day emergency cutover protocol, two-stage DoS-safe recovery signature verification (TxV2 scheme 0xFE) and pq-key-registry v2; and SIMD-0784 (PR #784) raises the TxV1/TxV2 serialized size limit from 8,192 B to 12,288 B to fit multi-signer ML-DSA-44 transactions under SIMD-0759. Status stays Proposed.",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/781"
+    },
+    {
+      "date": "2026-12-21",
+      "chain": "dogecoin",
+      "type": "proposal",
+      "summary": "Dogecoin's post-quantum opcode work from Discussion #4123 has been formalized into three open DIP pull requests in dogecoin/dips (updated 20 Dec 2026 UTC): PR #12 specifies OP_CHECKSIGPQVERIFY (redefining OP_NOP9 for ML-DSA-44, ML-DSA-87 or SLH-DSA-SHA2-128s), PR #14 specifies 80-byte OP_RETURN claims for hash-locked P2PKH/P2SH outputs to mitigate spend-time exposure, and PR #15 (opened 19 Dec 2026 UTC) specifies hardened PQ wallet key derivation and addresses under \"Dogecoin PQ seed\". Status stays Proposed.",
+      "url": "https://github.com/dogecoin/dips/pull/15"
+    },
+    {
+      "date": "2026-12-21",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "Two open post-quantum consensus-specs PRs advanced on 19 Dec 2026 UTC: PR #6040 proposes allowing a one-time validator XMSS signing key rotation under PQ Orbit via execution request type 0x0b without exiting or moving stake, and PR #6037 preserves PQ registrations for exiting validators and builders in Heze until the Izar fork transition. Separately, pq.ethereum.org reported on 19 Dec 2026 that leanVM aligned pruned leanXMSS key generation with the specification's size parameter. Status stays Proposed.",
+      "url": "https://github.com/ethereum/consensus-specs/pull/6040"
+    },
+    {
+      "date": "2026-12-20",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "EIP-8141 (Frame Transaction, Draft) merged two updates on 19 Dec 2026 UTC (20 Dec SGT): EIPs PR #12919 (17:57 UTC) cuts protocol-verifier proof floor pricing from 64 to 48 gas per byte so PQ signature frames such as leanSPHINCS are not penalized as arbitrary calldata, and EIPs PR #12882 (21:53 UTC) makes the transaction hash independent of proof bytes (keccak(0x06 || rlp(elided tx))), removing witness_hash. Status stays Proposed.",
+      "url": "https://github.com/ethereum/EIPs/pull/12882"
+    },
+    {
+      "date": "2026-12-20",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "EIP-8565 (VOUCH Instruction for ecRecover, Draft) was merged on 18 Dec 2026 13:55 UTC (EIPs PR #12965), letting accounts migrated away from ECDSA under EIP-8151 vouch for a single signature in transient storage across EIP-8141 frames; separately, EIP-8483 was updated on 18 Dec 2026 UTC to use a standalone leanXMSS verifier and a fixed block-level access list allowance. Status stays Proposed.",
+      "url": "https://eips.ethereum.org/EIPS/eip-8565"
+    },
+    {
+      "date": "2026-12-20",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "At the PQ-CL #11 post-quantum consensus breakout on 18 Dec 2026, Ethereum developers agreed to pause attester slashings from Glamsterdam until Izar while keeping proposer slashings in effect (awaiting formal confirmation), updating Informational Draft EIP-8560 so a quantum-recovered BLS aggregate key cannot slash up to 131,072 validators before Izar. Status stays Proposed.",
+      "url": "https://eips.ethereum.org/EIPS/eip-8560"
+    },
+    {
+      "date": "2026-12-20",
+      "chain": "all",
+      "type": "context",
+      "summary": "Alice & Bob, CISPA and Université Paris-Saclay published 'Shor Cuts: Factoring RSA-2048 with Fewer Logical Qubits and Fewer Shots' (arXiv:2612.28634, 17 Dec 2026): three improvements to Shor's algorithm cut Toffoli count by up to 20% at the same qubit count, save ~100 logical qubits at the same Toffoli count, or push the trade-off down to ~1,200 logical qubits (at under 4x Toffoli gates) for RSA-2048. This is a logical-level resource estimate targeting RSA rather than elliptic curves directly; no such fault-tolerant machine exists.",
+      "url": "https://arxiv.org/abs/2612.28634"
+    },
+    {
+      "date": "2026-12-19",
+      "chain": "tron",
+      "type": "proposal",
+      "summary": "TIP-899 (Draft) was updated on 18 Dec 2026 14:09 UTC (22:09 SGT) to add stateless hash-based SLH-DSA (FIPS 205) alongside FN-DSA-512 and ML-DSA-44: SLH-DSA-SHA2-128s (7,856-byte signatures) for transactions and TVM verification (adding a sixth precompile VerifySlhDsaSha2128s at 0x0200001b, 30,000 energy), and SLH-DSA-SHA2-128f (17,088-byte signatures) for Super Representative block production and fast-forward relay handshakes, both gated by governance proposal ALLOW_SLH_DSA (1002) and off by default. The companion java-tron PR #7150 remains open; status stays Proposed.",
+      "url": "https://github.com/tronprotocol/tips/issues/899#issuecomment-7842807369"
+    },
+    {
+      "date": "2026-12-19",
+      "chain": "bitcoin",
+      "type": "proposal",
+      "summary": "Pieter Wuille and co-authors published Waystone on Delving Bitcoin on 17 Dec 2026 22:16 UTC (18 Dec 06:16 SGT), revising their 8 Dec design by dropping Tripwire and expected disabling. It proposes a P2MR output type (as in BIP-360, bc1z addresses) with a key-type prefix byte supporting secp521r1 (P-521 Schnorr), SHRINCS (BIP-363), and explicit hybrids, plus optional additive secp256k1 variants (no standalone secp256k1). No BIP PR yet; statuses stay unchanged.",
+      "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789"
+    },
+    {
+      "date": "2026-12-19",
+      "chain": "ethereum",
+      "type": "plan",
+      "summary": "At ACDE #251 on 17 Dec 2026, core developers scheduled EIP-7851 (SETSELFDELEGATE) and EIP-8151 (ecRecover limit) for Hegotá account migration, declined EIP-8298 (SETCODEFROM) and EIP-8148, and targeted 29 Dec 2026 for a Hegotá specification freeze (noting it cannot be guaranteed). Separately on 17 Dec 2026 (00:04:48 UTC), orb-devnet-0 launched testing PQ Orbit from genesis and is producing blocks and finalizing epochs (pq.ethereum.org). Statuses stay Proposed.",
+      "url": "https://pq.ethereum.org/updates/"
+    },
+    {
+      "date": "2026-12-19",
+      "chain": "tempo",
+      "type": "proposal",
+      "summary": "tempo PR #10008 merged into the tip/1199 branch on 18 Dec 2026 21:32 UTC (19 Dec 05:32 SGT), folding the switch from ML-DSA-65 to SLH-DSA-SHAKE-128s validator identities with WOTS+C one-time voting-key trees directly into TIP-1199. The parent TIP-1199 PR (#9857) remains open with no fork scheduled; statuses stay Proposed.",
+      "url": "https://github.com/tempoxyz/tempo/pull/10008"
+    },
+    {
+      "date": "2026-12-19",
+      "chain": "zcash",
+      "type": "proposal",
+      "summary": "ZIP 48 Revision 1 (Status: Draft) was merged into the ZIPs repository on 18 Dec 2026 00:22 UTC (08:22 SGT) via zips PR #1542, specifying k-of-n post-quantum transparent threshold multisig wallets (2 to 20 cosigners) for ZIP 273 / Bonsai outputs. zips PR #1589 (marking NU8 ZIPs Final/Active) remains open; statuses stay unchanged.",
+      "url": "https://github.com/zcash/zips/pull/1542"
+    },
+    {
+      "date": "2026-12-18",
+      "chain": "zcash",
+      "type": "status-change",
+      "summary": "Zcash transparent key generation and addresses move from Proposed to Confirmed solution: NU8 activated on Mainnet at block 3,685,000 on 17 Dec 2026 03:33:10 UTC (11:33:10 SGT) under ZIP 280 and Zebra 8.0.0, deploying ZIP 273 (Post-Quantum Transparent Protocol, UA receiver 0x04), ZIP 274 (Bonsai hash-based signatures) and ZIP 333 (PQ transparent key derivation) at protocol level and closing Sapling to new funds. Combined transparent/shielded signing stays Proposed because shielded spend-auth (RedJubjub / RedPallas) remains in research. zips PR #1589 (opened 17 Dec 2026 UTC) is open to mark the NU8 ZIPs Final/Active.",
+      "url": "https://zips.z.cash/zip-0280"
+    },
+    {
+      "date": "2026-12-18",
+      "chain": "bnb",
+      "type": "implementation",
+      "summary": "BEP-736 Hooke update (BEPs PR #743, merged 17 Dec 2026 05:41 UTC; header still Status: Draft) and its BSC client implementation (bnb-chain/bsc PR #3927, merged 17 Dec 2026 07:11 UTC) both landed: CIRCL-backed verification precompiles for ML-DSA-65 at 0x71 (9,000 gas) and SLH-DSA-SHA2-128s at 0x72 (30,000 gas), reconciling the earlier address mismatch. Hooke is scheduled on BSC Chapel testnet for 21 Dec 2026 06:30 UTC (14:30 SGT), with no mainnet activation time yet; status stays Proposed.",
+      "url": "https://github.com/bnb-chain/bsc/pull/3927"
+    },
+    {
+      "date": "2026-12-18",
+      "chain": "solana",
+      "type": "proposal",
+      "summary": "SIMD-0759 Typed Transaction Signers (header status: Idea) merged into the SIMDs repository on 17 Dec 2026 16:24 UTC (PR #759): specifies a v2 transaction format with typed signers starting with ML-DSA-44 so PQ accounts no longer depend on an Ed25519 fee payer. Status stays Proposed.",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0759-typed-transaction-signers.md"
+    },
+    {
       "date": "2026-12-17",
       "chain": "tempo",
       "type": "status-change",
