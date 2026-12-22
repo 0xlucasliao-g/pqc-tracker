@@ -1,6 +1,20 @@
 {
  "entries": [
   {
+   "date": "2026-12-22",
+   "company": "stripe",
+   "type": "status-change",
+   "summary": "TLS probe (22 Dec 2026): dashboard.stripe.com flipped from Refused to Accepted on X25519MLKEM768, and both api.stripe.com and dashboard.stripe.com now negotiate X25519MLKEM768 by default alongside checkout.stripe.com (verified across three consecutive handshakes per host), lifting the live probe count from 43/47 to 44/47. Moved stripe-kex from Proposed to Partially deployed (capped below Default on until Stripe confirms full API and Dashboard rollout completion on its PQC page, targeted by 31 Dec 2026).",
+   "url": "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
+  },
+  {
+   "date": "2026-12-22",
+   "company": "openssl",
+   "type": "implementation",
+   "summary": "OpenSSL Corporation (announced 20 Nov 2026; NIST CMVP Certificate #5586 issued 13 Nov 2026): OpenSSL FIPS Provider 3.5.9 completed FIPS 140-3 validation including ML-KEM (FIPS 203), ML-DSA (FIPS 204) and SLH-DSA (FIPS 205). Added primary source and notes to openssl-kex and openssl-certs; statuses unchanged.",
+   "url": "https://openssl-corporation.org/blog/fips-provider-3-5-9-validated-post-quantum-included.html"
+  },
+  {
    "date": "2026-12-21",
    "company": "all",
    "type": "statement",

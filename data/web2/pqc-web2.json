@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "Web2 Post-Quantum Readiness Tracker",
-  "last_updated": "2026-12-21",
+  "last_updated": "2026-12-22",
   "schema_version": 1,
   "description": "Independent tracker of post-quantum cryptography research and deployment across major technology companies, mapped to the web2 cryptographic lifecycle.",
   "selection": "Companies chosen for the scale of the traffic, devices, keys or payments they secure, across nine segments. A company appears only in layers where public evidence exists or where an explicit gap is notable.",
@@ -556,7 +556,7 @@
     "www.googleapis.com",
     "cloud.google.com"
    ],
-   "last_checked": "2026-12-14"
+   "last_checked": "2026-12-22"
   },
   {
    "id": "azure",
@@ -858,7 +858,7 @@
     "www.openssl.org",
     "www.openssh.com"
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "id": "signal",
@@ -1144,7 +1144,7 @@
    "id": "stripe",
    "name": "Stripe",
    "segment": "payments",
-   "summary": "Expanding hybrid PQ key exchange across its edge (Dashboard and API) with a 31 Dec 2026 target; live probes (20 Dec 2026) show checkout.stripe.com negotiating X25519MLKEM768 by default, while both api.stripe.com and dashboard.stripe.com now intermittently accept X25519MLKEM768 across edge nodes (preferring X25519 when offered with classical). Four-phase roadmap through 2031 covers internal systems (2027), partners/vendors and signatures/certificates (2031).",
+   "summary": "Expanding hybrid PQ key exchange across its edge (Dashboard and API) with a 31 Dec 2026 target; live probes (22 Dec 2026) now show all three probed hosts (api.stripe.com, dashboard.stripe.com and checkout.stripe.com) negotiating X25519MLKEM768 by default, while Stripe's Post-Quantum Readiness page (last updated 15 Dec 2026) still targets full completion by 31 Dec 2026. Four-phase roadmap through 2031 covers internal systems (2027), partners/vendors and signatures/certificates (2031).",
    "roadmap": "Phase 1: edge PQ KEX by 31 Dec 2026; Phase 2: internal & crypto systems in 2027; Phases 3-4: partners/vendors & signatures/certs by 2031",
    "headline": [
     {
@@ -1158,7 +1158,7 @@
     "dashboard.stripe.com",
     "checkout.stripe.com"
    ],
-   "last_checked": "2026-12-20"
+   "last_checked": "2026-12-22"
   },
   {
    "id": "swift",
@@ -1816,7 +1816,7 @@
     "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap"
    ],
    "id": "gcp-certs",
-   "last_checked": "2026-12-14"
+   "last_checked": "2026-12-22"
   },
   {
    "company": "gcp",
@@ -2251,7 +2251,7 @@
     "https://blog.cloudflare.com/pq-your-domain/"
    ],
    "id": "cloudflare-kex-2",
-   "last_checked": "2026-12-14"
+   "last_checked": "2026-12-22"
   },
   {
    "company": "cloudflare",
@@ -2670,13 +2670,14 @@
    "pq_algorithms": [
     "ml-kem"
    ],
-   "notes": "Reaches servers as distros ship 3.5+.",
+   "notes": "Reaches servers as distros ship 3.5+. OpenSSL FIPS Provider 3.5.9 completed FIPS 140-3 validation (NIST CMVP Certificate #5586, issued 13 Nov 2026, announced 20 Nov 2026) with ML-KEM (FIPS 203), ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) approved.",
    "sources": [
     "https://openssl.foundation/news/the-features-of-3-5-hybrid-ml-kem",
-    "https://docs.openssl.org/3.5/man3/SSL_CONF_cmd/"
+    "https://docs.openssl.org/3.5/man3/SSL_CONF_cmd/",
+    "https://openssl-corporation.org/blog/fips-provider-3-5-9-validated-post-quantum-included.html"
    ],
    "id": "openssl-kex",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "company": "openssl",
@@ -2742,13 +2743,14 @@
     "ml-dsa",
     "slh-dsa"
    ],
-   "notes": "Open Quantum Safe (Linux Foundation PQCA) released liboqs 0.17.0 (17 Dec 2026), integrating with OpenSSL >= 3 via oqs-provider and with OQS-OpenSSH to enable all eight NIST Round 3 additional-signature ('on-ramp') candidates by default (FAEST, MQOM v3, SDitH, MAYO, QR-UOV, SNOVA, UOV, SQIsign) alongside mlkem-native/mldsa-native v2.0.0, ML-DSA external-μ and HQC v5.1.0 with AVX2 backends for algorithm diversity beyond structured lattices.",
+   "notes": "Open Quantum Safe (Linux Foundation PQCA) released liboqs 0.17.0 (17 Dec 2026), integrating with OpenSSL >= 3 via oqs-provider and with OQS-OpenSSH to enable all eight NIST Round 3 additional-signature ('on-ramp') candidates by default (FAEST, MQOM v3, SDitH, MAYO, QR-UOV, SNOVA, UOV, SQIsign) alongside mlkem-native/mldsa-native v2.0.0, ML-DSA external-μ and HQC v5.1.0 with AVX2 backends for algorithm diversity beyond structured lattices. OpenSSL FIPS Provider 3.5.9 also holds FIPS 140-3 validation (NIST CMVP Certificate #5586, issued 13 Nov 2026, announced 20 Nov 2026) covering ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) alongside ML-KEM (FIPS 203).",
    "sources": [
     "https://openssl.foundation/news/the-features-of-3-5-hybrid-ml-kem",
-    "https://pqca.org/blog/2026/liboqs-0-17-0-every-round-3-on-ramp-signature-ready-to-test/"
+    "https://pqca.org/blog/2026/liboqs-0-17-0-every-round-3-on-ramp-signature-ready-to-test/",
+    "https://openssl-corporation.org/blog/fips-provider-3-5-9-validated-post-quantum-included.html"
    ],
    "id": "openssl-certs",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "company": "openssl",
@@ -3283,9 +3285,9 @@
     "ecdh"
    ],
    "vulnerability": "shor",
-   "status": "Proposed",
+   "status": "Partially deployed",
    "proposed": "Hybrid PQ key exchange by 31 Dec 2026",
-   "solution": "checkout.stripe.com negotiates X25519MLKEM768 by default; both api.stripe.com and dashboard.stripe.com now intermittently accept X25519MLKEM768 across edge nodes (preferring X25519 when offered with classical; 20 Dec 2026 probe)",
+   "solution": "Live probes (22 Dec 2026) show checkout.stripe.com, api.stripe.com and dashboard.stripe.com all negotiating X25519MLKEM768 by default; Stripe's PQC page still targets full API and Dashboard rollout completion by 31 Dec 2026",
    "pq_algorithms": [
     "ml-kem"
    ],
@@ -3296,7 +3298,7 @@
     "https://stripe.com/pqc"
    ],
    "id": "stripe-kex",
-   "last_checked": "2026-12-20"
+   "last_checked": "2026-12-22"
   },
   {
    "company": "swift",
