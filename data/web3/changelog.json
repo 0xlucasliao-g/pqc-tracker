@@ -1,6 +1,62 @@
 {
   "entries": [
     {
+      "date": "2026-12-23",
+      "chain": "bnb",
+      "type": "implementation",
+      "summary": "Hooke activated on BSC Chapel testnet on 21 Dec 2026 at 06:30 UTC (14:30 SGT): ML-DSA-65 (0x71) and SLH-DSA-SHA2-128s (0x72) verification precompiles are live on testnet, not on mainnet; no exact mainnet activation time has been set. Status stays Proposed.",
+      "url": "https://github.com/bnb-chain/bsc/releases/tag/v1.8.3"
+    },
+    {
+      "date": "2026-12-23",
+      "chain": "ethereum",
+      "type": "status-change",
+      "summary": "Light clients, bridges & ZK moves from In research to Proposed: EIP-8566 PQ Light Client Verification (EIPs PR #13007) and consensus-specs PRs #6054/#6055 opened on 22 Dec 2026 UTC, all open. They cover light clients only, not the pairing precompiles or ZK verifiers.",
+      "url": "https://github.com/ethereum/EIPs/pull/13007"
+    },
+    {
+      "date": "2026-12-23",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "leanSPHINCS was split into a standalone scheme EIP (EIPs PR #13011) and protocol verifier EIP (PR #13013), both open and unnumbered.",
+      "url": "https://github.com/ethereum/EIPs/pull/13013"
+    },
+    {
+      "date": "2026-12-23",
+      "chain": "solana",
+      "type": "correction",
+      "summary": "SIMD-0781, 0782, 0784 and 0788 PRs were closed unmerged by their author on 22 Dec 2026 UTC and moved to Discussions #785, #786, #787 and #789 to gather community feedback first.",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/discussions/789"
+    },
+    {
+      "date": "2026-12-23",
+      "chain": "zcash",
+      "type": "plan",
+      "summary": "Zcash organisations proposed a 12 Jan 2027 soft fork to pause Sapling withdrawals until Quantum Recovery goes live. It needs community polling and miner agreement.",
+      "url": "https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414"
+    },
+    {
+      "date": "2026-12-23",
+      "chain": "zcash",
+      "type": "proposal",
+      "summary": "Draft ZIP for shared authorization of post-quantum transparent inputs merged (zips PR #1586, 22 Dec 2026 UTC); not activated.",
+      "url": "https://github.com/zcash/zips/pull/1586"
+    },
+    {
+      "date": "2026-12-23",
+      "chain": "bitcoin",
+      "type": "proposal",
+      "summary": "Two Delving Bitcoin design posts: Waycover (a stricter P2MR wallet default) and Bitcoin Quantum Parachute (registering backup PQ keys). Neither is a BIP.",
+      "url": "https://delvingbitcoin.org/t/waycover-a-stricter-p2mr-wallet-default-for-the-next-few-years/3967"
+    },
+    {
+      "date": "2026-12-23",
+      "chain": "bitcoin",
+      "type": "proposal",
+      "summary": "bips PR #2437 (open) adds optional ML-KEM-768 encryption to BIP 77 payjoin messaging; it does not change on-chain signatures.",
+      "url": "https://github.com/bitcoin/bips/pull/2437"
+    },
+    {
       "date": "2026-12-22",
       "chain": "hyperliquid",
       "type": "status",
