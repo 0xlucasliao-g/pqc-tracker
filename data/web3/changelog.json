@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "date": "2026-12-22",
+      "chain": "hyperliquid",
+      "type": "status",
+      "summary": "Hyperliquid published primary developer docs on 20 Dec 2026 for its testnet-only /core write endpoint supporting opt-in hybrid SLH-DSA-SHA2-128s (FIPS 205) signatures alongside secp256k1 ECDSA, with an official Rust example (hyperliquid-dex/slh-auth-example). Moves keygen, signing and mempool from In research to Proposed and removes the Unconfirmed flag on those rows. Covers master/signing addresses on HyperCore testnet only; API wallets, multi-sig (pending feedback), CoreWriter, HyperEVM and mainnet are not covered yet.",
+      "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/core-endpoint"
+    },
+    {
+      "date": "2026-12-22",
+      "chain": "tempo",
+      "type": "proposal",
+      "summary": "TIP-1190 (PR #9756, SLH-DSA-SHAKE-128s as key type 0x06 and shared PQ rules) and TIP-1193 (PR #9795, FIPS 204 ML-DSA-65 as key type 0x0a) were merged into tempoxyz/tempo main on 21 Dec 2026 UTC (22 Dec SGT) with status Scheduled for protocol version T15, alongside PR #9827 parallelizing SLH-DSA signature recovery during block import. Status stays Proposed (not yet live on mainnet).",
+      "url": "https://github.com/tempoxyz/tempo/pull/9756"
+    },
+    {
+      "date": "2026-12-22",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "Two open consensus-specs PRs were filed on 21 Dec 2026 UTC: PR #6043 adds EIP-8560 to Gloas (disabling attester slashings until Izar as BLS-break protection) and PR #6044 adds EIP-8558 (Post-Quantum Orbit Consensus, XMSS signatures in blocks) to Izar. Separately, consensus-specs merged the Heze PQ registration and fork test suite (PRs #6027-#6035), and EIPs PR #12932 updated EIP-8141 to verify 40-byte leanSPHINCS messages without padding. Status stays unchanged.",
+      "url": "https://github.com/ethereum/consensus-specs/pull/6043"
+    },
+    {
+      "date": "2026-12-22",
+      "chain": "solana",
+      "type": "proposal",
+      "summary": "SIMD-0788 (PR #788, opened 21 Dec 2026 UTC) proposes a native FIPS 202 sol_shake256 syscall cutting on-chain verification compute units by 57-71% for FN-DSA-512, 37-54% for ML-DSA-44 and bringing SLH-DSA-SHAKE-128s/128f within a 1.4M CU transaction. Status stays unchanged.",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/788"
+    },
+    {
+      "date": "2026-12-22",
+      "chain": "bitcoin",
+      "type": "proposal",
+      "summary": "bitcoin/bips PR #2434 (opened 21 Dec 2026 UTC, superseding closed PR #2423 after bitcoin-dev discussion) proposes a draft BIP for a Post-Quantum Migration Safety Envelope (MSE-1) specifying migration predicates, receipts and conformance vectors. Status stays unchanged.",
+      "url": "https://github.com/bitcoin/bips/pull/2434"
+    },
+    {
+      "date": "2026-12-22",
+      "chain": "tron",
+      "type": "proposal",
+      "summary": "TIP-899's java-tron PR #7150 was updated on 21 Dec 2026 UTC to consolidate SLH-DSA activation into a single two-bit-mask governance parameter ALLOW_SLH_DSA (1002: 0=disabled, 1=native only, 2=TVM only, 3=both), and open discussion tronprotocol/tips#959 proposed a Post-Quantum Cross-Chain Bridge Shield verifying SLH-DSA-SHA2-128s batch roots via precompile 0x0200001b. Status stays unchanged.",
+      "url": "https://github.com/tronprotocol/java-tron/pull/7150"
+    },
+    {
       "date": "2026-12-21",
       "chain": "zcash",
       "type": "proposal",
