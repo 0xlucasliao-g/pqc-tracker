@@ -1,5 +1,5 @@
 {
- "probed_at": "2026-12-22T01:12Z",
+ "probed_at": "2026-12-23T01:13Z",
  "tool": "tools/probe_tls.py (OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026))",
  "method": "Handshake offering only X25519MLKEM768 (support test) plus one offering X25519MLKEM768:X25519:P-256 (default pick).",
  "results": [

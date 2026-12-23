@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "Web2 Post-Quantum Readiness Tracker",
-  "last_updated": "2026-12-22",
+  "last_updated": "2026-12-23",
   "schema_version": 1,
   "description": "Independent tracker of post-quantum cryptography research and deployment across major technology companies, mapped to the web2 cryptographic lifecycle.",
   "selection": "Companies chosen for the scale of the traffic, devices, keys or payments they secure, across nine segments. A company appears only in layers where public evidence exists or where an explicit gap is notable.",
@@ -887,9 +887,14 @@
    "id": "meta",
    "name": "Meta (WhatsApp, Messenger)",
    "segment": "messaging",
-   "summary": "Meta has deployed PQ protection across significant portions of internal traffic and co-authored HQC. WhatsApp end-to-end encryption is still Curve25519 Signal-protocol based; [unconfirmed] Meta told EFF (3 Dec 2026) it is rolling out PQ protections for WhatsApp, but no design or date is public.",
-   "roadmap": "No public WhatsApp PQ date",
+   "summary": "Meta plans to complete its planned mitigations for the transition from classical-only public-key cryptography to vetted post-quantum protection by the end of 2027, focusing on critical systems and products immediately (21 Dec 2026). The connection between WhatsApp apps and Meta's messaging servers already uses hybrid post-quantum protection at the transport layer, and Meta has begun rolling out hybrid post-quantum protection in WhatsApp end-to-end encryption, starting with one-to-one messages on mobile and web, with more surfaces and platforms to follow in the first half of 2027. Meta has deployed PQ protection across significant portions of internal traffic and co-authored HQC, and new asymmetric keys created in its internal key store now select a reviewed hybrid by default.",
+   "roadmap": "End of 2027: planned mitigations complete; H1 2027: more WhatsApp E2EE surfaces and platforms",
    "headline": [
+    {
+     "label": "Accelerating Meta's migration to PQC (21 Dec 2026)",
+     "url": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/",
+     "status": "End-2027 target"
+    },
     {
      "label": "PQC migration at Meta (Apr 2026)",
      "url": "https://engineering.fb.com/2026/04/16/security/post-quantum-cryptography-migration-at-meta-framework-lessons-and-takeaways/",
@@ -900,7 +905,7 @@
     "www.whatsapp.com",
     "www.facebook.com"
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-23"
   },
   {
    "id": "zoom",
@@ -1199,7 +1204,7 @@
    "probe_hosts": [
     "www.intel.com"
    ],
-   "last_checked": "2026-12-15"
+   "last_checked": "2026-12-23"
   },
   {
    "id": "nxp",
@@ -2825,19 +2830,20 @@
     "ecdh"
    ],
    "vulnerability": "shor",
-   "status": "In research",
-   "proposed": "-",
-   "solution": "-",
+   "status": "Partially deployed",
+   "proposed": "Hybrid post-quantum protection (algorithm not named by Meta)",
+   "solution": "Rollout begun for one-to-one messages on mobile and web; more surfaces and platforms to follow in H1 2027",
    "pq_algorithms": [],
-   "notes": "Still Curve25519 Signal-protocol based. [unconfirmed] Meta told EFF (3 Dec 2026, by email) it is in the process of rolling out post-quantum protections for WhatsApp; no scheme, design or date published by Meta itself. Third-party analysis cited. [unconfirmed] WABetaInfo (9 Dec 2026) found a post-quantum encryption indicator under development in WhatsApp beta for Android 2.26.49.2; not yet available to testers and not announced by Meta.",
+   "notes": "Meta (Engineering at Meta, 21 Dec 2026) says it has begun rolling out hybrid post-quantum protection in WhatsApp's end-to-end encryption, starting with one-to-one messages on mobile and web, with more surfaces and platforms to follow in the first half of 2027, as part of completing its planned mitigations by the end of 2027. Meta does not name the algorithm or protocol used for WhatsApp E2EE in that post; it describes its overall direction as NIST-standardized PQC through reviewed hybrid implementations (ML-KEM for key establishment, ML-DSA for signatures). Messenger is not mentioned. This primary statement supersedes the earlier secondary reports: [unconfirmed] Meta told EFF (3 Dec 2026, by email) it was rolling out post-quantum protections for WhatsApp, and [unconfirmed] WABetaInfo (9 Dec 2026) found a post-quantum encryption indicator under development in WhatsApp beta for Android 2.26.49.2.",
    "sources": [
+    "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/",
     "https://engineering.fb.com/2026/04/16/security/post-quantum-cryptography-migration-at-meta-framework-lessons-and-takeaways/",
     "https://qdaycountdown.com/is-whatsapp-quantum-safe/",
     "https://www.eff.org/deeplinks/2026/12/what-weeks-cryptography-news-means-you",
     "https://wabetainfo.com/whatsapp-is-testing-post-quantum-encryption-on-android/"
    ],
    "id": "meta-e2ee",
-   "last_checked": "2026-12-16"
+   "last_checked": "2026-12-23"
   },
   {
    "company": "meta",
@@ -2853,12 +2859,52 @@
    "pq_algorithms": [
     "ml-kem"
    ],
-   "notes": "",
+   "notes": "Meta (21 Dec 2026) set an end-2027 target to complete its planned mitigations, focusing on critical systems and products immediately; internal key store now selects a reviewed hybrid by default for new asymmetric keys (see meta-kms).",
    "sources": [
-    "https://engineering.fb.com/2026/04/16/security/post-quantum-cryptography-migration-at-meta-framework-lessons-and-takeaways/"
+    "https://engineering.fb.com/2026/04/16/security/post-quantum-cryptography-migration-at-meta-framework-lessons-and-takeaways/",
+    "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/"
    ],
    "id": "meta-kex",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-23"
+  },
+  {
+   "company": "meta",
+   "layer": "kex",
+   "component": "WhatsApp app-to-messaging-server transport",
+   "vulnerable": [
+    "ecdh"
+   ],
+   "vulnerability": "shor",
+   "status": "Default on",
+   "proposed": "Hybrid post-quantum transport protection (algorithm not named by Meta)",
+   "solution": "Connection between WhatsApp apps and Meta's messaging servers already uses hybrid post-quantum protection at the transport layer",
+   "pq_algorithms": [],
+   "notes": "Meta (Engineering at Meta, 21 Dec 2026): 'the connection between our apps and our messaging servers on WhatsApp already uses hybrid post-quantum protection at the transport layer, safeguarding against store now, decrypt later (SNDL) attacks.' Meta does not name the key-exchange algorithm or say when it was enabled; its stated direction is NIST-standardized PQC in reviewed hybrid implementations (ML-KEM for key establishment).",
+   "sources": [
+    "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/"
+   ],
+   "id": "meta-kex-2",
+   "last_checked": "2026-12-23"
+  },
+  {
+   "company": "meta",
+   "layer": "kms",
+   "component": "Internal key store defaults for new asymmetric keys",
+   "vulnerable": [
+    "rsa",
+    "ecdsa"
+   ],
+   "vulnerability": "shor",
+   "status": "Default on",
+   "proposed": "Reviewed hybrid (post-quantum + classical)",
+   "solution": "Standard setup selects a reviewed hybrid by default when teams create a new asymmetric key for public-key encryption or signing",
+   "pq_algorithms": [],
+   "notes": "Meta (Engineering at Meta, 21 Dec 2026): teams don't have to opt in or choose an algorithm themselves. Applies to Meta's internal key store; the specific hybrid algorithms are not named. Where systems cannot yet switch to hybrid PQC, Meta says it is moving some from smaller curves such as P-256 to larger ones such as P-384 as an interim, not long-term, step.",
+   "sources": [
+    "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/"
+   ],
+   "id": "meta-kms",
+   "last_checked": "2026-12-23"
   },
   {
    "company": "zoom",
@@ -3732,6 +3778,17 @@
    "text": "Citing unvalidated AI-assisted cryptanalysis targeting ECC that, if confirmed and further optimized, could lower 256-bit and 384-bit curve security below TR-02102-1's 120-bit target (with no acute practical threat today), BSI published updated TR-02102 application notes. It reiterates a swift move to quantum-safe cryptography and advises, where immediate PQC migration is not feasible, promptly replacing 256-bit elliptic curves with curves of at least 384 bits on a risk-prioritized basis without delaying PQC.",
    "kind": "statement",
    "url": "https://www.bsi.bund.de/DE/Service-Navi/Presse/Alle-Meldungen-News/Meldungen/2026/KI-Modelle_Kryptografie_261215.html"
+  },
+  {
+   "date": "2026-12-22",
+   "body": "US House Intelligence / Financial Services Committees",
+   "title": "Letter urging financial services leaders to transition to PQC immediately",
+   "text": "The Chairs and Ranking Members of the House Permanent Select Committee on Intelligence and the House Financial Services Committee (Rick Crawford, Jim Himes, French Hill and Maxine Waters) wrote to financial services leaders urging them to immediately transition to post-quantum cryptography, calling it a 'no-fail mission' and offering US government support; no deadline or algorithm is specified. Copied to industry bodies including SWIFT, Nacha, the Blockchain Association and the Bank Policy Institute.",
+   "kind": "statement",
+   "url": "https://financialservices.house.gov/news/documentsingle.aspx?DocumentID=411285",
+   "extra_sources": [
+    "https://financialservices.house.gov/UploadedFiles/2026_12_22_house_letter_to_financial_services_leaders.pdf"
+   ]
   },
   {
    "date": "2027-01-01",
