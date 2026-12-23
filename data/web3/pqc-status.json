@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Post-Quantum Readiness Tracker",
-    "last_updated": "2026-12-23",
+    "last_updated": "2026-12-24",
     "schema_version": 1,
     "description": "Cryptographic inventory of major blockchains across the transaction lifecycle, with quantum exposure and post-quantum migration status.",
     "chain_selection": {
@@ -652,7 +652,7 @@
           "status": "Roadmap"
         }
       ],
-      "last_checked": "2026-12-23"
+      "last_checked": "2026-12-24"
     },
     {
       "id": "bnb",
@@ -718,7 +718,7 @@
       "mcap_bn": 40.5,
       "inclusion": "Top 10 by market cap; also requested",
       "consensus": "Alpenglow (BLS12-381 votes) with Proof of History",
-      "summary": "Core developers target PQ asset security on mainnet by 31 Mar 2027 via a recovery-key native program (register backup keys under Falcon-512 / ML-DSA-44 / SLH-DSA), and Quantumglow (hash-based 'Ax' signatures replacing BLS12-381 in consensus) by end of 2027. A PQ prototype cluster has run since Oct 2026 (~18.5k TPS). Opt-in, app-level Winternitz (WOTS) vaults are live on mainnet. No SIMD number found yet for the recovery-key program or Quantumglow; SIMD-0759 (Typed Transaction Signers, merged 17 Dec 2026 UTC with header status: Idea) proposes a v2 transaction format with ML-DSA-44 transaction signers. On 9 Dec 2026 the Solana Foundation formed a Post-Quantum Working Group with 60 initial members (including Anza, Firedancer, Coinbase, Mastercard, Stripe and Ledger) to coordinate the migration with core developers. The Foundation's 14 Dec 2026 update keeps the 31 Mar 2027 target, reports a Squads Falcon-512 signing implementation on mainnet (opt-in multisig, tested 2-of-3 with ML-DSA-44 and Falcon-512 signers) and cites SIMD-0742 (v1 transaction limit 4,096 to 8,192 bytes, Draft) as making room for PQ signatures. On 16 Dec 2026 (UTC) Ashwin Sekar and Charlie Li opened SIMD-0772 (Post-Quantum Consensus Safety, Draft, PR open): an opt-in ML-DSA-44 finality signal on top of Alpenglow, separate from Quantumglow.",
+      "summary": "Core developers target PQ asset security on mainnet by 31 Mar 2027 via a recovery-key native program (register backup keys under Falcon-512 / ML-DSA-44 / SLH-DSA), and Quantumglow (hash-based 'Ax' signatures replacing BLS12-381 in consensus) by end of 2027. A PQ prototype cluster has run since Oct 2026 (~18.5k TPS). Opt-in, app-level Winternitz (WOTS) vaults are live on mainnet. No SIMD number found yet for the recovery-key program or Quantumglow; SIMD-0759 (Typed Transaction Signers, merged 17 Dec 2026 UTC with header status: Idea) proposes a v2 transaction format with ML-DSA-44 transaction signers. On 9 Dec 2026 the Solana Foundation formed a Post-Quantum Working Group with 60 initial members (including Anza, Firedancer, Coinbase, Mastercard, Stripe and Ledger) to coordinate the migration with core developers. The Foundation's 14 Dec 2026 update keeps the 31 Mar 2027 target, reports a Squads Falcon-512 signing implementation on mainnet (opt-in multisig, tested 2-of-3 with ML-DSA-44 and Falcon-512 signers) and cites SIMD-0742 (v1 transaction limit 4,096 to 8,192 bytes, Draft) as making room for PQ signatures. On 16 Dec 2026 (UTC) Ashwin Sekar and Charlie Li opened SIMD-0772 (Post-Quantum Consensus Safety, merged as a Draft on 23 Dec 2026 UTC): an opt-in ML-DSA-44 finality signal on top of Alpenglow, separate from Quantumglow.",
       "headline_proposals": [
         {
           "label": "Solana is going post-quantum (Mar 2027 target)",
@@ -741,7 +741,7 @@
           "status": "Live (opt-in)"
         }
       ],
-      "last_checked": "2026-12-23"
+      "last_checked": "2026-12-24"
     },
     {
       "id": "tron",
@@ -797,7 +797,7 @@
           "status": "Draft text (PR)"
         }
       ],
-      "last_checked": "2026-12-23"
+      "last_checked": "2026-12-24"
     },
     {
       "id": "hyperliquid",
@@ -1299,6 +1299,11 @@
           "label": "Standalone leanSPHINCS scheme EIP (EIPs PR #13011) and LEANSPHINCS_VERIFIER protocol verifier EIP for EIP-8141 (EIPs PR #13013); both opened 22 Dec 2026 UTC, unnumbered, open",
           "url": "https://github.com/ethereum/EIPs/pull/13013",
           "status": "Draft (open PR)"
+        },
+        {
+          "label": "EIP-8571 Minimal Ethereum Keystore: a per-chain contract holding account keys so an account can move to post-quantum keys and keep its address (EIPs PR #13015, merged as a draft 23 Dec 2026 UTC; work in progress)",
+          "url": "https://eips.ethereum.org/EIPS/eip-8571",
+          "status": "Draft (merged)"
         }
       ],
       "confirmed_solution": "None",
@@ -1319,9 +1324,10 @@
         "https://forkcast.org/calls/acde/251/",
         "https://pq.ethereum.org/updates/",
         "https://github.com/ethereum/EIPs/pull/13013",
-        "https://github.com/ethereum/EIPs/pull/13011"
+        "https://github.com/ethereum/EIPs/pull/13011",
+        "https://eips.ethereum.org/EIPS/eip-8571"
       ],
-      "last_checked": "2026-12-23",
+      "last_checked": "2026-12-24",
       "chain": "ethereum",
       "id": "ethereum-keygen-10"
     },
@@ -1393,6 +1399,11 @@
           "label": "Standalone leanSPHINCS scheme EIP (EIPs PR #13011) and LEANSPHINCS_VERIFIER protocol verifier EIP for EIP-8141 (EIPs PR #13013); both opened 22 Dec 2026 UTC, unnumbered, open",
           "url": "https://github.com/ethereum/EIPs/pull/13013",
           "status": "Draft (open PR)"
+        },
+        {
+          "label": "EIP-8571 Minimal Ethereum Keystore: a per-chain contract holding account keys so an account can move to post-quantum keys and keep its address (EIPs PR #13015, merged as a draft 23 Dec 2026 UTC; work in progress)",
+          "url": "https://eips.ethereum.org/EIPS/eip-8571",
+          "status": "Draft (merged)"
         }
       ],
       "confirmed_solution": "None",
@@ -1414,9 +1425,10 @@
         "https://pq.ethereum.org/updates/",
         "https://github.com/ethereum/EIPs/pull/12932",
         "https://github.com/ethereum/EIPs/pull/13013",
-        "https://github.com/ethereum/EIPs/pull/13011"
+        "https://github.com/ethereum/EIPs/pull/13011",
+        "https://eips.ethereum.org/EIPS/eip-8571"
       ],
-      "last_checked": "2026-12-23",
+      "last_checked": "2026-12-24",
       "chain": "ethereum",
       "id": "ethereum-signing-11"
     },
@@ -1628,9 +1640,9 @@
           "status": "Roadmap (fork timing set, design not chosen)"
         },
         {
-          "label": "EIP-8560 Temporarily Disable Attester Slashings (Informational): soft-fork rule pausing attester slashings from Glamsterdam until Izar while keeping proposer slashings active, agreed at PQ-CL #11 on 18 Dec 2026 (awaiting formal confirmation)",
+          "label": "EIP-8560 Temporarily Disable Attester Slashings (Informational): rejects attester slashings until Izar so a broken BLS key cannot be used to slash validators; mainnet activation at epoch 501248 (7 Jan 2027 06:27:35 UTC), ahead of Gloas (EIPs PR #13022, merged 23 Dec 2026 UTC). Listing in Glamsterdam (EIP-7773) is still an open PR (#13023)",
           "url": "https://eips.ethereum.org/EIPS/eip-8560",
-          "status": "Draft"
+          "status": "Last Call"
         },
         {
           "label": "consensus-specs PR #6040: PQ Orbit one-time validator XMSS signing key rotation via execution request type 0x0b without exiting or moving stake (opened 19 Dec 2026 UTC; open)",
@@ -1643,14 +1655,14 @@
           "status": "Open PR"
         },
         {
-          "label": "consensus-specs PR #6043 (opened 21 Dec 2026 UTC, open): adds EIP-8560 to Gloas, invalidating blocks with attester slashings and ignoring attester slashings on gossip until Izar to prevent a broken BLS key from slashing up to 131,072 validators",
+          "label": "consensus-specs PR #6043 (opened 21 Dec 2026 UTC, merged 22 Dec 2026 UTC): adds EIP-8560 to Gloas, invalidating blocks with attester slashings and ignoring attester slashings on gossip until Izar to prevent a broken BLS key from slashing up to 131,072 validators",
           "url": "https://github.com/ethereum/consensus-specs/pull/6043",
-          "status": "Open PR"
+          "status": "Merged"
         },
         {
-          "label": "consensus-specs PR #6044 (opened 21 Dec 2026 UTC, open): adds EIP-8558 (Post-Quantum Orbit Consensus, Draft) to Izar to carry XMSS signatures directly in blocks",
+          "label": "consensus-specs PR #6044 (opened 21 Dec 2026 UTC, merged 22 Dec 2026 UTC): adds EIP-8558 (Post-Quantum Orbit Consensus, Draft) to Izar to carry XMSS signatures directly in blocks",
           "url": "https://github.com/ethereum/consensus-specs/pull/6044",
-          "status": "Open PR"
+          "status": "Merged"
         }
       ],
       "confirmed_solution": "None",
@@ -1672,9 +1684,11 @@
         "https://github.com/ethereum/consensus-specs/pull/6037",
         "https://github.com/ethereum/consensus-specs/pull/6043",
         "https://github.com/ethereum/consensus-specs/pull/6044",
-        "https://github.com/ethereum/consensus-specs/pull/6034"
+        "https://github.com/ethereum/consensus-specs/pull/6034",
+        "https://eips.ethereum.org/EIPS/eip-8560",
+        "https://github.com/ethereum/EIPs/pull/13022"
       ],
-      "last_checked": "2026-12-22",
+      "last_checked": "2026-12-24",
       "chain": "ethereum",
       "id": "ethereum-consensus-17"
     },
@@ -1768,7 +1782,7 @@
           "status": "Research"
         },
         {
-          "label": "EIP-8566 PQ Light Client Verification: light-client data and rules for PQ Orbit (EIP-8558), confirming heads from XMSS signatures, with optional epoch proofs (EIPs PR #13007, opened 22 Dec 2026 UTC, open)",
+          "label": "EIP-8576 PQ Light Client Verification: light-client data and rules for PQ Orbit (EIP-8558), confirming heads from XMSS signatures, with optional epoch proofs (EIPs PR #13007, opened 22 Dec 2026 UTC, open)",
           "url": "https://github.com/ethereum/EIPs/pull/13007",
           "status": "Draft (open PR)"
         },
@@ -1780,7 +1794,7 @@
       ],
       "confirmed_solution": "None",
       "partial_mitigations": [],
-      "notes": "Rollups and bridges verifying Groth16/PLONK proofs on L1 need their own migration. On 6 Dec 2026 the Ethereum Foundation said BN254 should be treated as insecure even against classical (non-quantum) attackers; L1 and ordinary wallets are not at risk, but Tornado Cash users were told to withdraw and rollups, bridges and apps using BN254 proofs should re-examine their defence in depth. On 22 Dec 2026 UTC a draft design for post-quantum light clients was opened (EIP-8566, unmerged). It covers light clients only: the BN254/BLS12-381 precompiles and pairing-based verifiers still have no concrete replacement.",
+      "notes": "Rollups and bridges verifying Groth16/PLONK proofs on L1 need their own migration. On 6 Dec 2026 the Ethereum Foundation said BN254 should be treated as insecure even against classical (non-quantum) attackers; L1 and ordinary wallets are not at risk, but Tornado Cash users were told to withdraw and rollups, bridges and apps using BN254 proofs should re-examine their defence in depth. On 22 Dec 2026 UTC a draft design for post-quantum light clients was opened (EIP-8576, numbered EIP-8566 when opened; unmerged). It covers light clients only: the BN254/BLS12-381 precompiles and pairing-based verifiers still have no concrete replacement.",
       "sources": [
         "https://eips.ethereum.org/EIPS/eip-2537",
         "https://ethereum.org/roadmap/security/quantum-resistance/",
@@ -1789,7 +1803,7 @@
         "https://github.com/ethereum/consensus-specs/pull/6055",
         "https://github.com/ethereum/consensus-specs/pull/6054"
       ],
-      "last_checked": "2026-12-23",
+      "last_checked": "2026-12-24",
       "chain": "ethereum",
       "id": "ethereum-bridges-21"
     },
@@ -2495,6 +2509,11 @@
           "label": "SIMD-0788 (PR #788, opened 21 Dec 2026 UTC): native FIPS 202 sol_shake256 syscall cutting on-chain verification CU by 57-71% for FN-DSA-512, 37-54% for ML-DSA-44 and bringing SLH-DSA-SHAKE-128s/128f under 1.4M CU; closed unmerged by its author on 22 Dec 2026 UTC and moved to Discussion #789",
           "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/788",
           "status": "Closed (moved to discussion)"
+        },
+        {
+          "label": "SIMD-0791 Increase TxV1/TxV2 Size Limit to 12 KiB (PR #791, opened 23 Dec 2026 UTC): leaves room for an ML-DSA-44 typed signature; succeeds the size increase in the closed SIMD-0784 PR",
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/791",
+          "status": "Draft (open PR)"
         }
       ],
       "confirmed_solution": "None",
@@ -2525,7 +2544,7 @@
         "https://github.com/solana-foundation/solana-improvement-documents/discussions/787",
         "https://github.com/solana-foundation/solana-improvement-documents/discussions/789"
       ],
-      "last_checked": "2026-12-23",
+      "last_checked": "2026-12-24",
       "chain": "solana",
       "id": "solana-signing-44"
     },
@@ -2641,8 +2660,8 @@
         },
         {
           "label": "SIMD-0772 Post-Quantum Consensus Safety (Status: Draft): opt-in PQ finality signal for Alpenglow; validators register ML-DSA-44 keys on vote accounts and broadcast ML-DSA-44 finalization votes, with at least 60% of admitted stake in two epochs required; safety only, no liveness guarantee; three feature gates (PR #772 opened 16 Dec 2026 22:08 UTC, open, unmerged)",
-          "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/772",
-          "status": "Draft (open PR)"
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0772-post-quantum-consensus-safety.md",
+          "status": "Draft (merged)"
         }
       ],
       "confirmed_solution": "None",
@@ -2653,7 +2672,7 @@
         "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era",
         "https://github.com/solana-foundation/solana-improvement-documents/pull/772"
       ],
-      "last_checked": "2026-12-22",
+      "last_checked": "2026-12-24",
       "chain": "solana",
       "id": "solana-consensus-49"
     },
@@ -2673,18 +2692,18 @@
         },
         {
           "label": "SIMD-0772 Post-Quantum Consensus Safety (Status: Draft): opt-in PQ finality signal for Alpenglow; validators register ML-DSA-44 keys on vote accounts and broadcast ML-DSA-44 finalization votes, with at least 60% of admitted stake in two epochs required; safety only, no liveness guarantee; three feature gates (PR #772 opened 16 Dec 2026 22:08 UTC, open, unmerged)",
-          "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/772",
-          "status": "Draft (open PR)"
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0772-post-quantum-consensus-safety.md",
+          "status": "Draft (merged)"
         }
       ],
       "confirmed_solution": "None",
       "partial_mitigations": [],
-      "notes": "SIMD-0772 (open PR, 16 Dec 2026 UTC) would add a separate ML-DSA-44 post-quantum finality signal that exchanges and off-ramps could check before crediting deposits; Alpenglow BLS certificates stay in place.",
+      "notes": "SIMD-0772 (opened 16 Dec and merged as a Draft on 23 Dec 2026 UTC) would add a separate ML-DSA-44 post-quantum finality signal that exchanges and off-ramps could check before crediting deposits; Alpenglow BLS certificates stay in place.",
       "sources": [
         "https://solana.com/news/solana-is-going-post-quantum",
         "https://github.com/solana-foundation/solana-improvement-documents/pull/772"
       ],
-      "last_checked": "2026-12-22",
+      "last_checked": "2026-12-24",
       "chain": "solana",
       "id": "solana-finality-50"
     },
@@ -3102,6 +3121,11 @@
           "label": "zips PR #1589: update released NU8 ZIPs (ZIP 273, 274, 280, 333, etc.) to Final/Active status (opened 17 Dec 2026 UTC, open)",
           "url": "https://github.com/zcash/zips/pull/1589",
           "status": "Open PR"
+        },
+        {
+          "label": "ZIPs 48 and 316: post-quantum transparent viewing keys and delegated address issuance (zips PR #1590, merged 22 Dec 2026 UTC)",
+          "url": "https://github.com/zcash/zips/pull/1590",
+          "status": "Draft (merged)"
         }
       ],
       "confirmed_solution": "NU8 activated on Zcash Mainnet at block 3,685,000 on 17 Dec 2026 03:33:10 UTC (11:33:10 SGT), deploying ZIP 273 (Post-Quantum Transparent Protocol, UA receiver type 0x04), ZIP 274 (Bonsai hash-based signatures) and ZIP 333 (PQ transparent key and address derivation) at protocol level.",
@@ -3129,9 +3153,10 @@
         "https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0",
         "https://blockchair.com/zcash/block/3685000",
         "https://github.com/zcash/zips/pull/1589",
-        "https://zips.z.cash/zip-0048"
+        "https://zips.z.cash/zip-0048",
+        "https://github.com/zcash/zips/pull/1590"
       ],
-      "last_checked": "2026-12-22",
+      "last_checked": "2026-12-24",
       "chain": "zcash",
       "id": "zcash-keygen-63"
     },
@@ -3242,7 +3267,7 @@
           "status": "Live (transparent only)"
         }
       ],
-      "notes": "Transparent: NU8 activated on Mainnet at block 3,685,000 (17 Dec 2026 03:33:10 UTC / 11:33:10 SGT) under ZIP 280 and Zebra 8.0.0, deploying ZIP 273 and ZIP 274 (Bonsai) post-quantum transparent signatures at protocol level (zips PR #1589 is open to mark the NU8 ZIPs Final/Active). Shielded spend-auth (RedJubjub / RedPallas): still in Epoch research with no spec yet, so this combined signing row stays Proposed. On 20 Dec 2026 (00:24 UTC), zcash/zips PR #1540 merged the draft Emergency Freeze of Shielded Pools ZIP covering Sapling, Orchard and Ironwood as a reserve contingency.",
+      "notes": "Transparent: NU8 activated on Mainnet at block 3,685,000 (17 Dec 2026 03:33:10 UTC / 11:33:10 SGT) under ZIP 280 and Zebra 8.0.0, deploying ZIP 273 and ZIP 274 (Bonsai) post-quantum transparent signatures at protocol level (zips PR #1589 is open to mark the NU8 ZIPs Final/Active). Shielded spend-auth (RedJubjub / RedPallas): still in Epoch research with no spec yet, so this combined signing row stays Proposed. On 20 Dec 2026 (00:24 UTC), zcash/zips PR #1540 merged the draft Emergency Freeze of Shielded Pools ZIP covering Sapling, Orchard and Ironwood as a reserve contingency. On 23 Dec 2026 the Zcash Foundation recommended not building anything new on FROST (elliptic-curve threshold signing) and asked holders to move funds out of FROST multisigs, noting the first planned post-quantum upgrade is not expected to include a way to spend funds held under FROST keys.",
       "sources": [
         "https://zips.z.cash/zip-2005",
         "https://zec.guide/is-zcash-quantum-safe",
@@ -3262,9 +3287,10 @@
         "https://blockchair.com/zcash/block/3685000",
         "https://github.com/zcash/zips/pull/1589",
         "https://github.com/zcash/zips/pull/1540",
-        "https://github.com/zcash/zips/pull/1586"
+        "https://github.com/zcash/zips/pull/1586",
+        "https://forum.zcashcommunity.com/t/frost-on-zcash-stop-new-deployments-and-move-funds-out-of-frost-multisigs/60479"
       ],
-      "last_checked": "2026-12-23",
+      "last_checked": "2026-12-24",
       "chain": "zcash",
       "id": "zcash-signing-65"
     },

@@ -1,6 +1,55 @@
 {
   "entries": [
     {
+      "date": "2026-12-24",
+      "chain": "ethereum",
+      "type": "plan",
+      "summary": "EIP-8560 (disable attester slashings until Izar, protection against a BLS break) moved to Last Call and set its mainnet activation at epoch 501248 (7 Jan 2027 06:27:35 UTC), ahead of Gloas. Its consensus-specs PR #6043, and PR #6044 for EIP-8558, are merged.",
+      "url": "https://github.com/ethereum/EIPs/pull/13022"
+    },
+    {
+      "date": "2026-12-24",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "EIP-8571 Minimal Ethereum Keystore merged as a work-in-progress draft, aimed at moving accounts to post-quantum keys without changing address.",
+      "url": "https://github.com/ethereum/EIPs/pull/13015"
+    },
+    {
+      "date": "2026-12-24",
+      "chain": "ethereum",
+      "type": "correction",
+      "summary": "The draft PQ light client EIP is now numbered EIP-8576 (opened as EIP-8566); still unmerged.",
+      "url": "https://github.com/ethereum/EIPs/pull/13007"
+    },
+    {
+      "date": "2026-12-24",
+      "chain": "solana",
+      "type": "proposal",
+      "summary": "SIMD-0772 (opt-in ML-DSA-44 post-quantum finality signal for Alpenglow) merged as a Draft. Not activated; status unchanged.",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/772"
+    },
+    {
+      "date": "2026-12-24",
+      "chain": "solana",
+      "type": "proposal",
+      "summary": "SIMD-0791 proposes raising the v1/v2 transaction size limit to 12 KiB, leaving room for ML-DSA-44 signatures.",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/791"
+    },
+    {
+      "date": "2026-12-24",
+      "chain": "zcash",
+      "type": "statement",
+      "summary": "Zcash Foundation recommends against new FROST deployments and asks holders to move funds out of FROST multisigs.",
+      "url": "https://forum.zcashcommunity.com/t/frost-on-zcash-stop-new-deployments-and-move-funds-out-of-frost-multisigs/60479"
+    },
+    {
+      "date": "2026-12-24",
+      "chain": "zcash",
+      "type": "proposal",
+      "summary": "zips PR #1590 merged: draft support for post-quantum transparent viewing keys and delegated address issuance (ZIPs 48 and 316).",
+      "url": "https://github.com/zcash/zips/pull/1590"
+    },
+    {
       "date": "2026-12-23",
       "chain": "bnb",
       "type": "implementation",
