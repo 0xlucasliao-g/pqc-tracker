@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Post-Quantum Readiness Tracker",
-    "last_updated": "2026-12-24",
+    "last_updated": "2026-12-25",
     "schema_version": 1,
     "description": "Cryptographic inventory of major blockchains across the transaction lifecycle, with quantum exposure and post-quantum migration status.",
     "chain_selection": {
@@ -604,7 +604,7 @@
           "status": "Numbered draft (open PR)"
         }
       ],
-      "last_checked": "2026-12-23"
+      "last_checked": "2026-12-25"
     },
     {
       "id": "ethereum",
@@ -614,7 +614,7 @@
       "mcap_bn": 194.8,
       "inclusion": "Top 10 by market cap",
       "consensus": "Gasper (LMD-GHOST + Casper FFG) proof-of-stake",
-      "summary": "Most developed roadmap. The EF's post-quantum plan (pq.ethereum.org, updated 11 Dec 2026) now targets a post-quantum L1 in H1 2027, replacing the December 2028 target first put forward at Devcon: Hegotá (opt-in PQ accounts, frame transactions) on mainnet in Q1 2027, then Izar in Q1/Q2 2027 with a PQ consensus layer via PQ Gasper (leanVM-aggregated XMSS attestations, EIP-8530) or PQ Orbit (no leanVM); the choice between them is still open, and at ACDE #251 on 17 Dec 2026 core developers scheduled EIP-7851 (SETSELFDELEGATE) and EIP-8151 (ecRecover limit) for Hegotá account migration, declined EIP-8298 and EIP-8148, and targeted 29 Dec 2026 for a Hegotá specification freeze (noting it cannot be guaranteed). Strawmap milestones: PQ key registry (I*, EIP-8483), PQ signature precompiles (J*, EIP-8051/8052/8355), PQ attestations with leanVM STARK aggregation (L*, EIP-8530 replaces BLS with XMSS, created 3 Dec 2026), then PQ aggregation and PQ blobs (M*). EIP-8141 (Frame Transaction, Draft) now specifies a native leanSPHINCS verifier for PQ transaction authentication (merged 5 Dec 2026), and the SLH-DSA precompile proposal first opened as EIP-8800 was merged as Draft EIP-8538 on 16 Dec 2026 (SHA2-128s/192s/256s precompiles). EIP-8559 (leanXMSS signing-protection interchange) was also merged as a Draft on 16 Dec 2026. All EIPs are Draft; multi-client PQ devnets are running, [unconfirmed] with three parallel leanXMSS devnets reportedly targeted for 8 Dec 2026 (secondary report of an X post). On 8 Dec 2026 the EF declared \"war mode\" (PQAI #2): it favours shipping Hegotá on mainnet in Q1 2027 for execution-layer PQ security, is exploring paths to a PQ consensus layer in Q1 2027 (proposal expected on All Core Devs), and expects leanSPHINCS and leanXMSS parameters to be frozen within days. On 10 Dec 2026 ACDC #193 declined FOCIL for Hegotá and scheduled validator PQ key registration (EIP-8483) and EIP-8365 (as recorded on pq.ethereum.org; the Hegotá meta EIP-8081 is not yet updated). EIP-8483 now specifies 144-bit single-tree leanXMSS keys, and EIP-8051 was revised to cover only ML-DSA-65 and ML-DSA-87. Ethlabs proposed pq-orbit, a minimal Gasper change aiming at a PQ consensus layer by Q1 2027 without waiting for leanVM aggregation; it was merged as Draft EIP-8558 on 15 Dec 2026 but not adopted. On 17 Dec 2026 (00:04:48 UTC), orb-devnet-0 launched testing PQ Orbit from genesis and is producing blocks and finalizing epochs (pq.ethereum.org). On 18 Dec 2026 UTC, EIP-8565 (VOUCH Instruction for ecRecover, Draft) was merged so accounts migrated under EIP-8151 can vouch for single signatures across EIP-8141 frames, and the PQ-CL #11 breakout agreed to pause attester slashings from Glamsterdam until Izar via Draft EIP-8560 (awaiting formal confirmation); on 19 Dec 2026 UTC, EIP-8141 merged lower protocol-verifier proof floor pricing (48 gas/byte) and proof-independent transaction hashes.",
+      "summary": "Most developed roadmap. The EF's post-quantum plan (pq.ethereum.org, updated 11 Dec 2026) now targets a post-quantum L1 in H1 2027, replacing the December 2028 target first put forward at Devcon: Hegotá (opt-in PQ accounts, frame transactions) on mainnet in Q1 2027, then Izar in Q1/Q2 2027 with a PQ consensus layer via PQ Gasper (leanVM-aggregated XMSS attestations, EIP-8530) or PQ Orbit (no leanVM); the choice between them is still open, and at ACDE #251 on 17 Dec 2026 core developers scheduled EIP-7851 (SETSELFDELEGATE) and EIP-8151 (ecRecover limit) for Hegotá account migration, declined EIP-8298 and EIP-8148, and targeted 29 Dec 2026 for a Hegotá specification freeze (noting it cannot be guaranteed). Strawmap milestones: PQ key registry (I*, EIP-8483), PQ signature precompiles (J*, EIP-8051/8052/8355), PQ attestations with leanVM STARK aggregation (L*, EIP-8530 replaces BLS with XMSS, created 3 Dec 2026), then PQ aggregation and PQ blobs (M*). EIP-8141 (Frame Transaction, Draft) now specifies a native leanSPHINCS verifier for PQ transaction authentication (merged 5 Dec 2026), and the SLH-DSA precompile proposal first opened as EIP-8800 was merged as Draft EIP-8538 on 16 Dec 2026 (SHA2-128s/192s/256s precompiles). EIP-8559 (leanXMSS signing-protection interchange) was also merged as a Draft on 16 Dec 2026. All EIPs are Draft; multi-client PQ devnets are running, [unconfirmed] with three parallel leanXMSS devnets reportedly targeted for 8 Dec 2026 (secondary report of an X post). On 8 Dec 2026 the EF declared \"war mode\" (PQAI #2): it favours shipping Hegotá on mainnet in Q1 2027 for execution-layer PQ security, is exploring paths to a PQ consensus layer in Q1 2027 (proposal expected on All Core Devs), and expects leanSPHINCS and leanXMSS parameters to be frozen within days. On 10 Dec 2026 ACDC #193 declined FOCIL for Hegotá and scheduled validator PQ key registration (EIP-8483) and EIP-8365 (as recorded on pq.ethereum.org; the Hegotá meta EIP-8081 is not yet updated). EIP-8483 now specifies 144-bit single-tree leanXMSS keys, and EIP-8051 was revised to cover only ML-DSA-65 and ML-DSA-87. Ethlabs proposed pq-orbit, a minimal Gasper change aiming at a PQ consensus layer by Q1 2027 without waiting for leanVM aggregation; it was merged as Draft EIP-8558 on 15 Dec 2026 but not adopted. On 17 Dec 2026 (00:04:48 UTC), orb-devnet-0 launched testing PQ Orbit from genesis and is producing blocks and finalizing epochs (pq.ethereum.org). On 18 Dec 2026 UTC, EIP-8565 (VOUCH Instruction for ecRecover, Draft) was merged so accounts migrated under EIP-8151 can vouch for single signatures across EIP-8141 frames, and the PQ-CL #11 breakout agreed to pause attester slashings from Glamsterdam until Izar via Draft EIP-8560 (awaiting formal confirmation); on 19 Dec 2026 UTC, EIP-8141 merged lower protocol-verifier proof floor pricing (48 gas/byte) and proof-independent transaction hashes. ACDC #194 (22 Dec 2026) scheduled PQ Orbit (EIP-8558) as the headliner of the Izar fork; final parameters and the activation date remain open.",
       "headline_proposals": [
         {
           "label": "EIP-8530 Post-Quantum Consensus Signatures (XMSS + STARK)",
@@ -652,7 +652,7 @@
           "status": "Roadmap"
         }
       ],
-      "last_checked": "2026-12-24"
+      "last_checked": "2026-12-25"
     },
     {
       "id": "bnb",
@@ -662,7 +662,7 @@
       "mcap_bn": 67.5,
       "inclusion": "Top 10 by market cap",
       "consensus": "Parlia (PoSA) with BLS fast finality (BEP-126)",
-      "summary": "BEP-713 (Draft, Information) inventories 11 quantum-vulnerable components in 4 phases: Phase 0 PQ verification precompiles (BEP-736, header Status: Draft, updated on 17 Dec 2026 UTC via BEPs PR #743 to ML-DSA-65 at 0x71 for 9,000 gas and SLH-DSA-SHA2-128s at 0x72 for 30,000 gas for the Hooke hard fork; implemented in bnb-chain/bsc PR #3927, merged 17 Dec 2026 UTC, with Hooke activated on BSC Chapel testnet on 21 Dec 2026 06:30 UTC / 14:30 SGT and no exact mainnet activation time yet), Phase 1 transport (BEP-708 hybrid RLPx key exchange, Draft PR, no hard fork), Phase 2 accounts and validator keys, Phase 3 pairing family (research-gated). BEP-707 is the family-level umbrella.",
+      "summary": "BEP-713 (Draft, Information) inventories 11 quantum-vulnerable components in 4 phases: Phase 0 PQ verification precompiles (BEP-736, header Status: Draft, updated on 17 Dec 2026 UTC via BEPs PR #743 to ML-DSA-65 at 0x71 for 9,000 gas and SLH-DSA-SHA2-128s at 0x72 for 30,000 gas for the Hooke hard fork; implemented in bnb-chain/bsc PR #3927, merged 17 Dec 2026 UTC, with Hooke activated on BSC Chapel testnet on 21 Dec 2026 06:30 UTC / 14:30 SGT and no exact mainnet activation time yet), Phase 1 transport (BEP-708 hybrid RLPx key exchange, Draft PR, no hard fork), Phase 2 accounts and validator keys, Phase 3 pairing family (research-gated). BEP-707 is the family-level umbrella. On 24 Dec 2026 BNB Chain published testnet findings for an end-to-end PQ transaction flow and said it will not rush to mainnet.",
       "headline_proposals": [
         {
           "label": "BEP-713 PQC Migration Roadmap for BSC",
@@ -685,7 +685,7 @@
           "status": "Draft (PR)"
         }
       ],
-      "last_checked": "2026-12-23"
+      "last_checked": "2026-12-25"
     },
     {
       "id": "xrpl",
@@ -741,7 +741,7 @@
           "status": "Live (opt-in)"
         }
       ],
-      "last_checked": "2026-12-24"
+      "last_checked": "2026-12-25"
     },
     {
       "id": "tron",
@@ -797,7 +797,7 @@
           "status": "Draft text (PR)"
         }
       ],
-      "last_checked": "2026-12-24"
+      "last_checked": "2026-12-25"
     },
     {
       "id": "hyperliquid",
@@ -1026,9 +1026,9 @@
           "status": "Closed (not merged)"
         },
         {
-          "label": "bitcoin/bips PR #2410: unnumbered draft \"Hybrid ML-DSA-44 Bind for Existing Keys\" (an existing secp256k1 key binds an ML-DSA-44 key, then spends need both signatures; defines no output type, witness encoding, sighash or activation; opened 11 Dec 2026 UTC, open)",
+          "label": "bitcoin/bips PR #2410: unnumbered draft \"Hybrid ML-DSA-44 Bind for Existing Keys\" (an existing secp256k1 key binds an ML-DSA-44 key, then spends need both signatures; defines no output type, witness encoding, sighash or activation; opened 11 Dec 2026 UTC); closed unmerged on 16 Dec 2026 UTC",
           "url": "https://github.com/bitcoin/bips/pull/2410",
-          "status": "Open PR"
+          "status": "Closed PR"
         },
         {
           "label": "Hashcover: P2MR (BIP-360) plus an opt-in SHRINCS signature opcode and nothing else; draft BIP and implementations in the bitcoin-hashcover GitHub org (Delving Bitcoin, 11 Dec 2026 UTC; no bips PR)",
@@ -1066,7 +1066,7 @@
         "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
         "https://delvingbitcoin.org/t/waycover-a-stricter-p2mr-wallet-default-for-the-next-few-years/3967"
       ],
-      "last_checked": "2026-12-23",
+      "last_checked": "2026-12-25",
       "chain": "bitcoin",
       "id": "bitcoin-signing-1"
     },
@@ -1304,6 +1304,11 @@
           "label": "EIP-8571 Minimal Ethereum Keystore: a per-chain contract holding account keys so an account can move to post-quantum keys and keep its address (EIPs PR #13015, merged as a draft 23 Dec 2026 UTC; work in progress)",
           "url": "https://eips.ethereum.org/EIPS/eip-8571",
           "status": "Draft (merged)"
+        },
+        {
+          "label": "Codeless Post-Quantum EOAs: post-quantum keys for new EOAs and key rotation for existing ones without changing address (EIPs PR #13034, opened 24 Dec 2026 UTC; unnumbered)",
+          "url": "https://github.com/ethereum/EIPs/pull/13034",
+          "status": "Draft (open PR)"
         }
       ],
       "confirmed_solution": "None",
@@ -1325,9 +1330,10 @@
         "https://pq.ethereum.org/updates/",
         "https://github.com/ethereum/EIPs/pull/13013",
         "https://github.com/ethereum/EIPs/pull/13011",
-        "https://eips.ethereum.org/EIPS/eip-8571"
+        "https://eips.ethereum.org/EIPS/eip-8571",
+        "https://github.com/ethereum/EIPs/pull/13034"
       ],
-      "last_checked": "2026-12-24",
+      "last_checked": "2026-12-25",
       "chain": "ethereum",
       "id": "ethereum-keygen-10"
     },
@@ -1645,14 +1651,14 @@
           "status": "Last Call"
         },
         {
-          "label": "consensus-specs PR #6040: PQ Orbit one-time validator XMSS signing key rotation via execution request type 0x0b without exiting or moving stake (opened 19 Dec 2026 UTC; open)",
+          "label": "consensus-specs PR #6040: PQ Orbit one-time validator XMSS signing key rotation via execution request type 0x0b without exiting or moving stake (opened 19 Dec 2026 UTC); closed as stale on 24 Dec 2026 UTC",
           "url": "https://github.com/ethereum/consensus-specs/pull/6040",
-          "status": "Open PR"
+          "status": "Closed PR"
         },
         {
-          "label": "consensus-specs PR #6037: Preserve PQ registrations for exiting validators and builders in Heze until the Izar fork transition (updated 19 Dec 2026 UTC; open)",
+          "label": "consensus-specs PR #6037: Preserve PQ registrations for exiting validators and builders in Heze until the Izar fork transition (updated 19 Dec 2026 UTC); closed unmerged on 22 Dec 2026 UTC",
           "url": "https://github.com/ethereum/consensus-specs/pull/6037",
-          "status": "Open PR"
+          "status": "Closed PR"
         },
         {
           "label": "consensus-specs PR #6043 (opened 21 Dec 2026 UTC, merged 22 Dec 2026 UTC): adds EIP-8560 to Gloas, invalidating blocks with attester slashings and ignoring attester slashings on gossip until Izar to prevent a broken BLS key from slashing up to 131,072 validators",
@@ -1663,11 +1669,21 @@
           "label": "consensus-specs PR #6044 (opened 21 Dec 2026 UTC, merged 22 Dec 2026 UTC): adds EIP-8558 (Post-Quantum Orbit Consensus, Draft) to Izar to carry XMSS signatures directly in blocks",
           "url": "https://github.com/ethereum/consensus-specs/pull/6044",
           "status": "Merged"
+        },
+        {
+          "label": "ACDC #194 (22 Dec 2026): PQ Orbit scheduled for inclusion as the Izar headliner",
+          "url": "https://forkcast.org/calls/acdc/194/",
+          "status": "Scheduled for Izar"
+        },
+        {
+          "label": "EIP-8581 Post-Quantum Validator Key Rotation: replace a validator XMSS key and VRF root without exiting (EIPs PR #13024, opened 24 Dec 2026 UTC; unmerged)",
+          "url": "https://github.com/ethereum/EIPs/pull/13024",
+          "status": "Draft (open PR)"
         }
       ],
       "confirmed_solution": "None",
       "partial_mitigations": [],
-      "notes": "Weekly multi-client PQ interop devnets; leanVM aggregation in development. [unconfirmed] EF developer binji (X, 5 Dec 2026, reported by Block Beacon Chain) said three parallel leanXMSS devnets are targeted for 8 Dec 2026 (182 nodes, 65,536 validators, eight CL clients); devnets only. Vitalik Buterin (X, 6 Dec 2026, reported by The Block) said BLS12-381 is \"no longer comfortably safe\" and that researchers are refining even-more-accelerated plans for a bare-bones PQ consensus transition; no new spec or date published. EF PQAI #2 (8 Dec 2026): EF favours Hegotá on mainnet in Q1 2027 for execution-layer PQ security; consensus-layer PQ paths for Q1 2027 being explored, proposal expected on ACD; leanSPHINCS/leanXMSS parameters to be frozen within days; hegota-devnet-0 running. On 10 Dec 2026 Ethlabs proposed pq-orbit (cap the number of attesters per epoch so leanXMSS signatures can replace BLS without leanVM aggregation), targeting a PQ consensus layer in Q1 2027; ACD has not adopted it. ACDC #193 scheduled EIP-8483 PQ key registration for Hegotá; the consensus signature switch itself is not yet scheduled. The EF plan page (updated 11 Dec 2026) places the first PQ consensus fork, Izar, in Q1/Q2 2027 with an overall PQ L1 target of H1 2027; it says ACDC #193 left PQ Gasper and PQ Orbit both open. pq-devnet-4 replaced pq-devnet-3 on 12 Dec 2026 with the same 65,536 validators (pq.ethereum.org updates). EIP-8558 (PQ Orbit) was merged as a Draft EIP on 15 Dec 2026 UTC (EIPs PR #12904); merging does not choose it over PQ Gasper, and Izar's design is still open. On 17 Dec 2026 (00:04:48 UTC), orb-devnet-0 launched testing PQ Orbit from genesis and is producing blocks and finalizing epochs (pq.ethereum.org). On 19 Dec 2026 UTC, consensus-specs PR #6040 (open) proposed one-time validator XMSS signing key rotation under PQ Orbit via execution request 0x0b without exiting, while PR #6037 (open) preserves PQ registrations for exiting validators and builders in Heze until the Izar fork transition. On 21 Dec 2026 UTC, consensus-specs merged the Heze PQ registration and fork test suite (PRs #6027-#6035).",
+      "notes": "Weekly multi-client PQ interop devnets; leanVM aggregation in development. [unconfirmed] EF developer binji (X, 5 Dec 2026, reported by Block Beacon Chain) said three parallel leanXMSS devnets are targeted for 8 Dec 2026 (182 nodes, 65,536 validators, eight CL clients); devnets only. Vitalik Buterin (X, 6 Dec 2026, reported by The Block) said BLS12-381 is \"no longer comfortably safe\" and that researchers are refining even-more-accelerated plans for a bare-bones PQ consensus transition; no new spec or date published. EF PQAI #2 (8 Dec 2026): EF favours Hegotá on mainnet in Q1 2027 for execution-layer PQ security; consensus-layer PQ paths for Q1 2027 being explored, proposal expected on ACD; leanSPHINCS/leanXMSS parameters to be frozen within days; hegota-devnet-0 running. On 10 Dec 2026 Ethlabs proposed pq-orbit (cap the number of attesters per epoch so leanXMSS signatures can replace BLS without leanVM aggregation), targeting a PQ consensus layer in Q1 2027; ACD has not adopted it. ACDC #193 scheduled EIP-8483 PQ key registration for Hegotá; the consensus signature switch itself is not yet scheduled. The EF plan page (updated 11 Dec 2026) places the first PQ consensus fork, Izar, in Q1/Q2 2027 with an overall PQ L1 target of H1 2027; it says ACDC #193 left PQ Gasper and PQ Orbit both open. pq-devnet-4 replaced pq-devnet-3 on 12 Dec 2026 with the same 65,536 validators (pq.ethereum.org updates). EIP-8558 (PQ Orbit) was merged as a Draft EIP on 15 Dec 2026 UTC (EIPs PR #12904); merging alone did not choose it over PQ Gasper. On 17 Dec 2026 (00:04:48 UTC), orb-devnet-0 launched testing PQ Orbit from genesis and is producing blocks and finalizing epochs (pq.ethereum.org). On 19 Dec 2026 UTC, consensus-specs PR #6040 (open) proposed one-time validator XMSS signing key rotation under PQ Orbit via execution request 0x0b without exiting, while PR #6037 (open) preserves PQ registrations for exiting validators and builders in Heze until the Izar fork transition. On 21 Dec 2026 UTC, consensus-specs merged the Heze PQ registration and fork test suite (PRs #6027-#6035). ACDC #194 (22 Dec 2026) scheduled PQ Orbit (EIP-8558) as the headliner of the Izar fork; final parameters and the activation date remain open.",
       "sources": [
         "https://eips.ethereum.org/EIPS/eip-8530",
         "https://leanroadmap.org/",
@@ -1686,9 +1702,11 @@
         "https://github.com/ethereum/consensus-specs/pull/6044",
         "https://github.com/ethereum/consensus-specs/pull/6034",
         "https://eips.ethereum.org/EIPS/eip-8560",
-        "https://github.com/ethereum/EIPs/pull/13022"
+        "https://github.com/ethereum/EIPs/pull/13022",
+        "https://forkcast.org/calls/acdc/194/",
+        "https://github.com/ethereum/EIPs/pull/13024"
       ],
-      "last_checked": "2026-12-24",
+      "last_checked": "2026-12-25",
       "chain": "ethereum",
       "id": "ethereum-consensus-17"
     },
@@ -1709,13 +1727,14 @@
       ],
       "confirmed_solution": "None",
       "partial_mitigations": [],
-      "notes": "Planned to follow the consensus switch: the EF plan page (updated 11 Dec 2026) targets Izar (PQ Gasper or PQ Orbit, not chosen) in Q1/Q2 2027.",
+      "notes": "Planned to follow the consensus switch: the EF plan page (updated 11 Dec 2026) targets Izar in Q1/Q2 2027 (the Gasper or Orbit choice was still open in that version of the plan). ACDC #194 (22 Dec 2026) scheduled PQ Orbit (EIP-8558) as the headliner of the Izar fork; final parameters and the activation date remain open.",
       "sources": [
         "https://eips.ethereum.org/EIPS/eip-8530",
         "https://pq.ethereum.org/",
-        "https://pq.ethereum.org/plan/"
+        "https://pq.ethereum.org/plan/",
+        "https://forkcast.org/calls/acdc/194/"
       ],
-      "last_checked": "2026-12-22",
+      "last_checked": "2026-12-25",
       "chain": "ethereum",
       "id": "ethereum-finality-18"
     },
@@ -1787,14 +1806,14 @@
           "status": "Draft (open PR)"
         },
         {
-          "label": "consensus-specs PRs #6054 (core_root commitment) and #6055 (PQ Orbit light client replacing the sync committee); opened 22 Dec 2026 UTC, open",
+          "label": "consensus-specs PRs #6054 (core_root commitment) and #6055 (PQ Orbit light client); opened 22 Dec 2026 UTC, closed unmerged 24 Dec 2026 UTC",
           "url": "https://github.com/ethereum/consensus-specs/pull/6055",
-          "status": "Open PR"
+          "status": "Closed PR"
         }
       ],
       "confirmed_solution": "None",
       "partial_mitigations": [],
-      "notes": "Rollups and bridges verifying Groth16/PLONK proofs on L1 need their own migration. On 6 Dec 2026 the Ethereum Foundation said BN254 should be treated as insecure even against classical (non-quantum) attackers; L1 and ordinary wallets are not at risk, but Tornado Cash users were told to withdraw and rollups, bridges and apps using BN254 proofs should re-examine their defence in depth. On 22 Dec 2026 UTC a draft design for post-quantum light clients was opened (EIP-8576, numbered EIP-8566 when opened; unmerged). It covers light clients only: the BN254/BLS12-381 precompiles and pairing-based verifiers still have no concrete replacement.",
+      "notes": "Rollups and bridges verifying Groth16/PLONK proofs on L1 need their own migration. On 6 Dec 2026 the Ethereum Foundation said BN254 should be treated as insecure even against classical (non-quantum) attackers; L1 and ordinary wallets are not at risk, but Tornado Cash users were told to withdraw and rollups, bridges and apps using BN254 proofs should re-examine their defence in depth. On 22 Dec 2026 UTC a draft design for post-quantum light clients was opened (EIP-8576, numbered EIP-8566 when opened; unmerged). It covers light clients only: the BN254/BLS12-381 precompiles and pairing-based verifiers still have no concrete replacement. On 24 Dec 2026 UTC consensus-specs PRs #6054 and #6055 were closed unmerged after the PQ specs moved into the Izar spec; a maintainer asked for new PRs and said EIP-8576 is unlikely to make it into Izar.",
       "sources": [
         "https://eips.ethereum.org/EIPS/eip-2537",
         "https://ethereum.org/roadmap/security/quantum-resistance/",
@@ -1803,7 +1822,7 @@
         "https://github.com/ethereum/consensus-specs/pull/6055",
         "https://github.com/ethereum/consensus-specs/pull/6054"
       ],
-      "last_checked": "2026-12-24",
+      "last_checked": "2026-12-25",
       "chain": "ethereum",
       "id": "ethereum-bridges-21"
     },
@@ -1908,9 +1927,14 @@
           "label": "BNB Chain ERC-4337 post-quantum wallet demo (ML-DSA-44 via 0x71 or SLH-DSA-SHA2-128s via 0x72, blog 11 Dec 2026); needs a local BSC node with the PtolemyPQ precompiles active, not mainnet",
           "url": "https://www.bnbchain.org/en/blog/bsc-post-quantum-wallet-demo-how-a-quantum-safe-transfer-works",
           "status": "Demo (local node)"
+        },
+        {
+          "label": "End-to-end PQ transaction flow on BSC Chapel testnet (ML-DSA-65 and SLH-DSA-SHA2-128s via ERC-4337 smart accounts; blog 24 Dec 2026)",
+          "url": "https://www.bnbchain.org/en/blog/building-post-quantum-security-on-bsc-what-weve-learned-on-testnet",
+          "status": "Testnet"
         }
       ],
-      "notes": "Hooke activated on BSC Chapel testnet on 21 Dec 2026 at 06:30 UTC (14:30 SGT): ML-DSA-65 (0x71) and SLH-DSA-SHA2-128s (0x72) verification precompiles are live on testnet, not on mainnet; no exact mainnet activation time has been set.",
+      "notes": "Hooke activated on BSC Chapel testnet on 21 Dec 2026 at 06:30 UTC (14:30 SGT): ML-DSA-65 (0x71) and SLH-DSA-SHA2-128s (0x72) verification precompiles are live on testnet, not on mainnet; no exact mainnet activation time has been set. BNB Chain's 24 Dec 2026 blog reports demo gas of 240,870 (ML-DSA-65) and 345,950 (SLH-DSA-SHA2-128s) and estimates, at an 80M gas limit, about 700 and 500 TPS against about 8,000 for ECDSA (estimates, not stress tests). Signatures will stay opt-in after Hooke mainnet.",
       "sources": [
         "https://github.com/bnb-chain/BEPs/pull/713",
         "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md",
@@ -1920,9 +1944,10 @@
         "https://github.com/bnb-chain/bsc/pull/3927",
         "https://github.com/bnb-chain/bsc/releases/tag/v1.8.3",
         "https://docs.bnbchain.org/announce/hooke-bsc/",
-        "https://x.com/BNBCHAIN/status/2134909204146352510"
+        "https://x.com/BNBCHAIN/status/2134909204146352510",
+        "https://www.bnbchain.org/en/blog/building-post-quantum-security-on-bsc-what-weve-learned-on-testnet"
       ],
-      "last_checked": "2026-12-23",
+      "last_checked": "2026-12-25",
       "chain": "bnb",
       "id": "bnb-signing-23"
     },
@@ -2662,6 +2687,11 @@
           "label": "SIMD-0772 Post-Quantum Consensus Safety (Status: Draft): opt-in PQ finality signal for Alpenglow; validators register ML-DSA-44 keys on vote accounts and broadcast ML-DSA-44 finalization votes, with at least 60% of admitted stake in two epochs required; safety only, no liveness guarantee; three feature gates (PR #772 opened 16 Dec 2026 22:08 UTC, open, unmerged)",
           "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0772-post-quantum-consensus-safety.md",
           "status": "Draft (merged)"
+        },
+        {
+          "label": "Agave PR #17677: vote-program support for SIMD-0772 behind a feature flag (draft, opened 23 Dec 2026 UTC)",
+          "url": "https://github.com/anza-xyz/agave/pull/17677",
+          "status": "Draft PR (open)"
         }
       ],
       "confirmed_solution": "None",
@@ -2670,9 +2700,10 @@
       "sources": [
         "https://solana.com/news/solana-is-going-post-quantum",
         "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era",
-        "https://github.com/solana-foundation/solana-improvement-documents/pull/772"
+        "https://github.com/solana-foundation/solana-improvement-documents/pull/772",
+        "https://github.com/anza-xyz/agave/pull/17677"
       ],
-      "last_checked": "2026-12-24",
+      "last_checked": "2026-12-25",
       "chain": "solana",
       "id": "solana-consensus-49"
     },
@@ -3312,6 +3343,11 @@
           "label": "Proposed coordinated soft fork on 12 Jan 2027 to pause Sapling withdrawals until Quantum Recovery goes live (targeted January on mainnet); precaution against improving attacks on BLS12-381; needs community polling and miner agreement",
           "url": "https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414",
           "status": "Forum proposal"
+        },
+        {
+          "label": "Zcash Foundation on-chain miner sentiment poll on the Sapling withdrawal pause: blocks 3,722,500 (about 28 Dec 2026 00:00 UTC) to 3,753,600",
+          "url": "https://forum.zcashcommunity.com/t/miner-sentiment-poll-pausing-sapling-withdrawals/60513",
+          "status": "Poll announced"
         }
       ],
       "confirmed_solution": "None",
@@ -3322,13 +3358,14 @@
           "status": "Live"
         }
       ],
-      "notes": "Forged proofs could create hidden coins; outflow is capped by the ZIP 209 turnstile. On 22 Dec 2026 UTC several Zcash organisations proposed temporarily pausing Sapling withdrawals from 12 Jan 2027 until Quantum Recovery is live; they report no active attack and say known attacks are out of reach today.",
+      "notes": "Forged proofs could create hidden coins; outflow is capped by the ZIP 209 turnstile. On 22 Dec 2026 UTC several Zcash organisations proposed temporarily pausing Sapling withdrawals from 12 Jan 2027 until Quantum Recovery is live; they report no active attack and say known attacks are out of reach today. On 24 Dec 2026 the Zcash Foundation announced a miner sentiment poll on the pause, alongside a ZCAP poll that runs until 23:59 UTC on 5 Jan 2027.",
       "sources": [
         "https://shieldedlabs.net/epoch-future-proof-cryptography-for-zcash/",
         "https://zips.z.cash/zip-0209",
-        "https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414"
+        "https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414",
+        "https://forum.zcashcommunity.com/t/miner-sentiment-poll-pausing-sapling-withdrawals/60513"
       ],
-      "last_checked": "2026-12-23",
+      "last_checked": "2026-12-25",
       "chain": "zcash",
       "id": "zcash-signing-66"
     },

@@ -1,6 +1,62 @@
 {
   "entries": [
     {
+      "date": "2026-12-25",
+      "chain": "bnb",
+      "type": "statement",
+      "summary": "BNB Chain published testnet findings for post-quantum transactions on BSC: an end-to-end ERC-4337 flow, with estimates of about 700 TPS (ML-DSA-65) and 500 TPS (SLH-DSA-SHA2-128s) against about 8,000 for ECDSA at an 80M gas limit. Signatures stay opt-in; status unchanged.",
+      "url": "https://www.bnbchain.org/en/blog/building-post-quantum-security-on-bsc-what-weve-learned-on-testnet"
+    },
+    {
+      "date": "2026-12-25",
+      "chain": "ethereum",
+      "type": "correction",
+      "summary": "ACDC #194 (22 Dec 2026) scheduled PQ Orbit as the Izar headliner; earlier entries described the Izar consensus design as still open.",
+      "url": "https://forkcast.org/calls/acdc/194/"
+    },
+    {
+      "date": "2026-12-25",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "Codeless Post-Quantum EOAs draft opened (EIPs PR #13034, unmerged).",
+      "url": "https://github.com/ethereum/EIPs/pull/13034"
+    },
+    {
+      "date": "2026-12-25",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "EIP-8581 Post-Quantum Validator Key Rotation draft opened (EIPs PR #13024, unmerged).",
+      "url": "https://github.com/ethereum/EIPs/pull/13024"
+    },
+    {
+      "date": "2026-12-25",
+      "chain": "ethereum",
+      "type": "correction",
+      "summary": "consensus-specs PRs #6054/#6055 (PQ light client) closed unmerged after PQ specs moved into the Izar spec; #6040 and #6037 are also closed.",
+      "url": "https://github.com/ethereum/consensus-specs/pull/6055"
+    },
+    {
+      "date": "2026-12-25",
+      "chain": "solana",
+      "type": "implementation",
+      "summary": "Agave draft PR #17677 adds vote-program support for SIMD-0772 behind a feature flag.",
+      "url": "https://github.com/anza-xyz/agave/pull/17677"
+    },
+    {
+      "date": "2026-12-25",
+      "chain": "zcash",
+      "type": "plan",
+      "summary": "Zcash Foundation announced a miner sentiment poll on pausing Sapling withdrawals, alongside the ZCAP poll that closes on 5 Jan 2027.",
+      "url": "https://forum.zcashcommunity.com/t/miner-sentiment-poll-pausing-sapling-withdrawals/60513"
+    },
+    {
+      "date": "2026-12-25",
+      "chain": "bitcoin",
+      "type": "correction",
+      "summary": "bips PR #2410 (hybrid ML-DSA-44 bind draft) was closed unmerged on 16 Dec 2026 UTC.",
+      "url": "https://github.com/bitcoin/bips/pull/2410"
+    },
+    {
       "date": "2026-12-24",
       "chain": "ethereum",
       "type": "plan",
