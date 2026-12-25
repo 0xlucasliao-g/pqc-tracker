@@ -1,6 +1,20 @@
 {
   "entries": [
     {
+      "date": "2026-12-26",
+      "chain": "zcash",
+      "type": "proposal",
+      "summary": "Draft ZIP PR #1627 (unmerged, not yet ready for review) proposes hybrid Pallas ECDH + FIPS 203 ML-KEM-1024 note encryption for Ironwood inside the 1,600-byte opaque action payloads of PR #1605, targeting harvest-now, decrypt-later confidentiality without extra consensus changes.",
+      "url": "https://github.com/zcash/zips/pull/1627"
+    },
+    {
+      "date": "2026-12-26",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "consensus-specs PR #6104 (open) proposes disabling legacy validator deposits after the Izar upgrade and letting exited validators that missed the pre-fork deadline submit a late XMSS public-key registration.",
+      "url": "https://github.com/ethereum/consensus-specs/pull/6104"
+    },
+    {
       "date": "2026-12-25",
       "chain": "bnb",
       "type": "statement",
