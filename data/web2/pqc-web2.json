@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "Web2 Post-Quantum Readiness Tracker",
-  "last_updated": "2026-12-24",
+  "last_updated": "2026-12-25",
   "schema_version": 1,
   "description": "Independent tracker of post-quantum cryptography research and deployment across major technology companies, mapped to the web2 cryptographic lifecycle.",
   "selection": "Companies chosen for the scale of the traffic, devices, keys or payments they secure, across nine segments. A company appears only in layers where public evidence exists or where an explicit gap is notable.",
@@ -591,7 +591,7 @@
    "id": "oracle",
    "name": "Oracle (OCI & Java)",
    "segment": "cloud",
-   "summary": "Oracle JDK 27 (Sep 2026) enables X25519MLKEM768 by default in JSSE (JEP 527), backported to JDK 25.0.5; ML-KEM/ML-DSA APIs backported to JDK 21 and 17 (Oct 2026). On 16 Dec 2026 Oracle said it is accelerating PQC plans across product roadmaps including OCI after the NSA advisory, detailing Oracle Linux 9.7/10.1 (PQC enabled by default in 10.1 with OpenSSL 3.5), Database 19c RU 19.32 and 26ai ML-KEM TLS 1.3, Jipher 20/20.1 FIPS 140-3, and Data Safe Cryptographic Posture Assessment. OCI-specific PQ endpoint/KMS status remains undocumented.",
+   "summary": "Oracle JDK 27 (Sep 2026) enables X25519MLKEM768 by default in JSSE (JEP 527), backported to JDK 25.0.5; ML-KEM/ML-DSA APIs backported to JDK 21 and 17 (Oct 2026). On 16 Dec 2026 Oracle said it is accelerating PQC plans across product roadmaps including OCI after the NSA advisory, detailing Oracle Linux 9.7/10.1 (PQC enabled by default in 10.1 with OpenSSL 3.5), Database 19c RU 19.32 and 26ai ML-KEM TLS 1.3, Jipher 20/20.1 FIPS 140-3, and Data Safe Cryptographic Posture Assessment. OCI-specific PQ endpoint/KMS status remains undocumented, except that Autonomous AI Database Serverless documentation (24 Dec 2026) says the service supports TLS 1.3 connections with the hybrid and ml-kem key-exchange groups once clients are configured.",
    "roadmap": "Hybrid TLS for JDK 21/17 in the January 2027 CPU; JDK 11/8 'in the second half'; ML-DSA TLS authentication in JDK 28; no OCI-wide date",
    "headline": [
     {
@@ -619,7 +619,7 @@
     "www.oracle.com",
     "cloud.oracle.com"
    ],
-   "last_checked": "2026-12-19"
+   "last_checked": "2026-12-25"
   },
   {
    "id": "ibm",
@@ -648,7 +648,7 @@
     "www.ibm.com",
     "cloud.ibm.com"
    ],
-   "last_checked": "2026-12-17"
+   "last_checked": "2026-12-25"
   },
   {
    "id": "alibaba",
@@ -2089,12 +2089,34 @@
    "pq_algorithms": [
     "ml-kem"
    ],
-   "notes": "No OCI documentation of PQ TLS on service APIs found; probe covers www/cloud.oracle.com only.",
+   "notes": "No OCI-wide documentation of PQ TLS on service APIs found; probe covers www/cloud.oracle.com only. One OCI database service is documented separately: Autonomous AI Database Serverless (row oracle-kex-3).",
    "sources": [
-    "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
+    "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json",
+    "https://docs.oracle.com/en/cloud/paas/autonomous-database/serverless/adbsb/connect-prepare-oci-pqc.html"
    ],
    "id": "oracle-kex-2",
-   "last_checked": "2026-12-19"
+   "last_checked": "2026-12-25"
+  },
+  {
+   "company": "oracle",
+   "layer": "kex",
+   "component": "Autonomous AI Database Serverless connections (Oracle Client 19c OCI)",
+   "vulnerable": [
+    "ecdh"
+   ],
+   "vulnerability": "shor",
+   "status": "Available (opt-in)",
+   "proposed": "TLS 1.3 with the hybrid and ml-kem key-exchange groups",
+   "solution": "Service-side TLS 1.3 with hybrid / ML-KEM key exchange; clients must switch to the Next-Generation cryptographic provider and configure TLS 1.3 and the key-exchange groups",
+   "pq_algorithms": [
+    "ml-kem"
+   ],
+   "notes": "Oracle documentation published 24 Dec 2026: Oracle Database 19c clients using the Oracle Call Interface (Oracle Database Client and Instant Client 19.32 or later) can use post-quantum ML-KEM key exchange for TLS 1.3 connections when the Next-Generation cryptographic provider is enabled. For Autonomous AI Database, the customer configures the client; the service manages the database and listener configuration and supports TLS 1.3 connections with the hybrid and ml-kem key-exchange groups. The documented sqlnet.ora example sets TLS_VERSION=(1.3) and TLS_KEY_EXCHANGE_GROUPS=(hybrid,ml-kem); the service still supports TLS 1.2 for client compatibility, and ML-KEM is available only when TLS 1.3 is negotiated. Other drivers and runtimes have different requirements. Not stated to be on by default, so recorded as opt-in.",
+   "sources": [
+    "https://docs.oracle.com/en/cloud/paas/autonomous-database/serverless/adbsb/connect-prepare-oci-pqc.html"
+   ],
+   "id": "oracle-kex-3",
+   "last_checked": "2026-12-25"
   },
   {
    "company": "ibm",
@@ -2116,7 +2138,7 @@
     "https://newsroom.ibm.com/blog-ibm-advances-post-quantum-protections-for-clients"
    ],
    "id": "ibm-kex",
-   "last_checked": "2026-12-17"
+   "last_checked": "2026-12-25"
   },
   {
    "company": "ibm",
@@ -2142,7 +2164,7 @@
     "https://newsroom.ibm.com/2026-12-07-ibm-accelerates-efforts-to-help-businesses-and-governments-transition-to-post-quantum-cryptography"
    ],
    "id": "ibm-kms",
-   "last_checked": "2026-12-17"
+   "last_checked": "2026-12-25"
   },
   {
    "company": "ibm",
@@ -2165,7 +2187,7 @@
     "https://www.ibm.com/products/cloud/quantum-safe"
    ],
    "id": "ibm-rot",
-   "last_checked": "2026-12-17"
+   "last_checked": "2026-12-25"
   },
   {
    "company": "alibaba",
@@ -3792,6 +3814,14 @@
    "extra_sources": [
     "https://financialservices.house.gov/UploadedFiles/2026_12_22_house_letter_to_financial_services_leaders.pdf"
    ]
+  },
+  {
+   "date": "2026-12-23",
+   "body": "IOSCO",
+   "title": "Statement on the transition to post-quantum cryptography",
+   "text": "The Board of the International Organization of Securities Commissions (IOSCO) called on market participants to accelerate their plans for a timely, risk-based transition to post-quantum cryptography, warning that delay could expose sensitive information, raise migration cost and put critical market systems at risk. It notes that preparation across the financial sector remains on average at the initial stages, says some blockchain-based assets may face additional migration challenges, and encourages a phased strategy covering governance and inventories, risk-based prioritisation, procurement, testing, cryptographic agility and board oversight. It sets no deadline and names no algorithm, and says IOSCO will continue to treat quantum preparedness as a priority matter for 2027.",
+   "kind": "statement",
+   "url": "https://www.iosco.org/library/pubdocs/pdf/IOSCOPD836.pdf"
   },
   {
    "date": "2027-01-01",
