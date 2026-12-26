@@ -1,11 +1,16 @@
 {
  "meta": {
   "title": "Web2 Post-Quantum Readiness Tracker",
-  "last_updated": "2026-12-25",
+  "last_updated": "2026-12-26",
   "schema_version": 1,
   "description": "Independent tracker of post-quantum cryptography research and deployment across major technology companies, mapped to the web2 cryptographic lifecycle.",
   "selection": "Companies chosen for the scale of the traffic, devices, keys or payments they secure, across nine segments. A company appears only in layers where public evidence exists or where an explicit gap is notable.",
   "context": [
+   {
+    "date": "2026-12-25",
+    "text": "Japan's Prime Minister orders a government PQC roadmap this fiscal year and migration of high-priority systems by 2031; the Digital Agency opens a PQC task force.",
+    "url": "https://www.kantei.go.jp/jp/105/actions/202612/25security.html"
+   },
    {
     "date": "2026-12-11",
     "text": "Firefox will distrust publicly trusted chains with P-256 CA keys on 15 Mar 2027, completing the set of major browsers, and aims to support MTCs in Q1 2027; Sectigo moves public ECC issuance to P-384 CAs from 14 Dec and promises MTCs in Feb 2027, subject to Chrome approval.",
@@ -30,11 +35,6 @@
     "date": "2026-12-03",
     "text": "NIST remains confident in ML-KEM/ML-DSA/SLH-DSA but will publish a more aggressive deprecation timeline for RSA and elliptic curves.",
     "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security"
-   },
-   {
-    "date": "2026-12-02",
-    "text": "NSA advises immediate transition to PQC for National Security Systems after AI-assisted cryptanalysis disclosures (joint NSA/CISA/ONCD statement).",
-    "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
    }
   ]
  },
@@ -970,7 +970,7 @@
    "probe_hosts": [
     "www.digicert.com"
    ],
-   "last_checked": "2026-12-18"
+   "last_checked": "2026-12-26"
   },
   {
    "id": "sectigo",
@@ -1017,7 +1017,7 @@
     "www.okta.com",
     "login.okta.com"
    ],
-   "last_checked": "2026-12-18"
+   "last_checked": "2026-12-26"
   },
   {
    "id": "thales",
@@ -1227,7 +1227,7 @@
    "probe_hosts": [
     "www.nxp.com"
    ],
-   "last_checked": "2026-12-18"
+   "last_checked": "2026-12-26"
   },
   {
    "id": "infineon",
@@ -1662,7 +1662,7 @@
     "https://aws.amazon.com/blogs/security/accelerating-pqc-migration-on-aws/"
    ],
    "id": "aws-certs",
-   "last_checked": "2026-12-18"
+   "last_checked": "2026-12-26"
   },
   {
    "company": "aws",
@@ -1733,7 +1733,7 @@
     "https://aws.amazon.com/blogs/security/accelerating-pqc-migration-on-aws/"
    ],
    "id": "aws-vpn",
-   "last_checked": "2026-12-18"
+   "last_checked": "2026-12-26"
   },
   {
    "company": "aws",
@@ -3022,7 +3022,7 @@
     "https://www.digicert.com/campaigns/mtc-early-access-program"
    ],
    "id": "digicert-certs",
-   "last_checked": "2026-12-18"
+   "last_checked": "2026-12-26"
   },
   {
    "company": "sectigo",
@@ -3093,7 +3093,7 @@
     "https://www.okta.com/blog/identity-security/post-quantum-cryptography-readiness/"
    ],
    "id": "okta-kex",
-   "last_checked": "2026-12-18"
+   "last_checked": "2026-12-26"
   },
   {
    "company": "okta",
@@ -3117,7 +3117,7 @@
     "https://www.okta.com/blog/identity-security/post-quantum-cryptography-readiness/"
    ],
    "id": "okta-certs",
-   "last_checked": "2026-12-18"
+   "last_checked": "2026-12-26"
   },
   {
    "company": "thales",
@@ -3502,7 +3502,7 @@
     "https://www.nxp.com/company/about-nxp/smarter-world-blog/BL-PQC-MIGRATION-ACCELERATING-YOU-PREPARED"
    ],
    "id": "nxp-rot",
-   "last_checked": "2026-12-18"
+   "last_checked": "2026-12-26"
   },
   {
    "company": "infineon",
@@ -3816,12 +3816,28 @@
    ]
   },
   {
+   "date": "2026-12-22",
+   "body": "Nacha (US)",
+   "title": "Quantum Payments FAQs",
+   "text": "Nacha's Payments Innovation Alliance published FAQs with five immediate steps for payments organisations to accelerate PQC readiness; it is guidance and sets no deadline.",
+   "kind": "statement",
+   "url": "https://www.nacha.org/news/nachas-payments-innovation-alliance-releases-new-resource-urging-payments-industry-accelerate"
+  },
+  {
    "date": "2026-12-23",
    "body": "IOSCO",
    "title": "Statement on the transition to post-quantum cryptography",
    "text": "The Board of the International Organization of Securities Commissions (IOSCO) called on market participants to accelerate their plans for a timely, risk-based transition to post-quantum cryptography, warning that delay could expose sensitive information, raise migration cost and put critical market systems at risk. It notes that preparation across the financial sector remains on average at the initial stages, says some blockchain-based assets may face additional migration challenges, and encourages a phased strategy covering governance and inventories, risk-based prioritisation, procurement, testing, cryptographic agility and board oversight. It sets no deadline and names no algorithm, and says IOSCO will continue to treat quantum preparedness as a priority matter for 2027.",
    "kind": "statement",
    "url": "https://www.iosco.org/library/pubdocs/pdf/IOSCOPD836.pdf"
+  },
+  {
+   "date": "2026-12-25",
+   "body": "Japan (Prime Minister / Cybersecurity Strategic Headquarters)",
+   "title": "Government PQC migration of high-priority systems by 2031",
+   "text": "Prime Minister Takaichi instructed ministers to draw up a PQC migration roadmap for government bodies within this fiscal year, move high-priority information systems by 2031 (considering earlier dates for security-critical ones), name responsible officials and start identifying priority systems and cryptography use. The Digital Agency set up a PQC task force the same day.",
+   "kind": "statement",
+   "url": "https://www.kantei.go.jp/jp/105/actions/202612/25security.html"
   },
   {
    "date": "2027-01-01",
@@ -3900,6 +3916,14 @@
    "text": "CNSA 2.0 algorithms are mandated for use, unless otherwise noted, to achieve full quantum resistance for National Security Systems (CNSSP 15).",
    "kind": "deadline",
    "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF"
+  },
+  {
+   "date": "2031-12-31",
+   "body": "Japan",
+   "title": "High-priority government information systems on PQC",
+   "text": "Target given by the Prime Minister on 25 Dec 2026: migrate high-priority government information systems by 2031 (calendar or fiscal year not specified). The December 2025 Cybersecurity Strategy aims for government-wide migration by 2035 in principle.",
+   "kind": "deadline",
+   "url": "https://www.kantei.go.jp/jp/105/actions/202612/25security.html"
   },
   {
    "date": "2035-12-31",

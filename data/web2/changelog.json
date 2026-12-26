@@ -1,6 +1,27 @@
 {
  "entries": [
   {
+   "date": "2026-12-26",
+   "company": "all",
+   "type": "plan",
+   "summary": "Japan (25 Dec 2026): the Prime Minister instructed ministers to draw up a government PQC migration roadmap within this fiscal year and to migrate high-priority information systems by 2031, considering earlier dates for security-critical ones. Added to the standards timeline.",
+   "url": "https://www.kantei.go.jp/jp/105/actions/202612/25security.html"
+  },
+  {
+   "date": "2026-12-26",
+   "company": "all",
+   "type": "statement",
+   "summary": "Japan's Digital Agency (25 Dec 2026) set up a task force on cryptographic security and PQC migration covering the government systems it manages and the My Number Card.",
+   "url": "https://www.digital.go.jp/press/2b413c2c-c76c-4b3c-a3e9-41b22beb1f1d"
+  },
+  {
+   "date": "2026-12-26",
+   "company": "all",
+   "type": "statement",
+   "summary": "Nacha (22 Dec 2026, missed by earlier scans): its Payments Innovation Alliance published Quantum Payments FAQs with five immediate steps for payments organisations to accelerate PQC readiness. Added to the standards timeline.",
+   "url": "https://www.nacha.org/news/nachas-payments-innovation-alliance-releases-new-resource-urging-payments-industry-accelerate"
+  },
+  {
    "date": "2026-12-25",
    "company": "oracle",
    "type": "implementation",
