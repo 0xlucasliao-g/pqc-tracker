@@ -1,6 +1,34 @@
 {
   "entries": [
     {
+      "date": "2026-12-27",
+      "chain": "zcash",
+      "type": "proposal",
+      "summary": "zcash/zips draft PR #1627 (hybrid Pallas ECDH + ML-KEM-1024 note encryption for Ironwood) was closed unmerged by its author on 26 Dec 2026 (14:08 UTC / 22:08 SGT), who said it was opened for visibility and would be reopened when ready for review. Status unchanged (In research).",
+      "url": "https://github.com/zcash/zips/pull/1627"
+    },
+    {
+      "date": "2026-12-27",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "EIPs PR #12998 (hegota-devnet-2 updates to EIP-8483) merged on 26 Dec 2026 (22:24 UTC / 27 Dec 06:24 SGT): removes the registration fee, so the PQ material registration contract charges no fee, and splits the proof-of-possession domain into separate validator and builder domains. EIP-8483 remains Draft.",
+      "url": "https://github.com/ethereum/EIPs/pull/12998"
+    },
+    {
+      "date": "2026-12-27",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "EIPs PR #13041 (open, unnumbered) adds a draft Core EIP, Application Code for Keyed Accounts, letting EIP-8141 accounts that moved to post-quantum keys run application code when called while the default code keeps authenticating them.",
+      "url": "https://github.com/ethereum/EIPs/pull/13041"
+    },
+    {
+      "date": "2026-12-27",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "consensus-specs PR #6102 (opened 25 Dec 2026 12:38 UTC / 20:38 SGT, open) adds the EIP-8576 PQ light client as an optional feature on top of Izar, replacing closed PR #6055; it states it changes nothing in the core protocol.",
+      "url": "https://github.com/ethereum/consensus-specs/pull/6102"
+    },
+    {
       "date": "2026-12-26",
       "chain": "zcash",
       "type": "proposal",
