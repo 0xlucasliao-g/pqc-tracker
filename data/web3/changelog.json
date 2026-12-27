@@ -1,6 +1,209 @@
 {
   "entries": [
     {
+      "date": "2026-12-27",
+      "chain": "zcash",
+      "type": "proposal",
+      "summary": "zcash/zips draft PR #1627 (hybrid Pallas ECDH + ML-KEM-1024 note encryption for Ironwood) was closed unmerged by its author on 26 Dec 2026 (14:08 UTC / 22:08 SGT), who said it was opened for visibility and would be reopened when ready for review. Status unchanged (In research).",
+      "url": "https://github.com/zcash/zips/pull/1627"
+    },
+    {
+      "date": "2026-12-27",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "EIPs PR #12998 (hegota-devnet-2 updates to EIP-8483) merged on 26 Dec 2026 (22:24 UTC / 27 Dec 06:24 SGT): removes the registration fee, so the PQ material registration contract charges no fee, and splits the proof-of-possession domain into separate validator and builder domains. EIP-8483 remains Draft.",
+      "url": "https://github.com/ethereum/EIPs/pull/12998"
+    },
+    {
+      "date": "2026-12-27",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "EIPs PR #13041 (open, unnumbered) adds a draft Core EIP, Application Code for Keyed Accounts, letting EIP-8141 accounts that moved to post-quantum keys run application code when called while the default code keeps authenticating them.",
+      "url": "https://github.com/ethereum/EIPs/pull/13041"
+    },
+    {
+      "date": "2026-12-27",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "consensus-specs PR #6102 (opened 25 Dec 2026 12:38 UTC / 20:38 SGT, open) adds the EIP-8576 PQ light client as an optional feature on top of Izar, replacing closed PR #6055; it states it changes nothing in the core protocol.",
+      "url": "https://github.com/ethereum/consensus-specs/pull/6102"
+    },
+    {
+      "date": "2026-12-26",
+      "chain": "zcash",
+      "type": "proposal",
+      "summary": "Draft ZIP PR #1627 (unmerged, not yet ready for review) proposes hybrid Pallas ECDH + FIPS 203 ML-KEM-1024 note encryption for Ironwood inside the 1,600-byte opaque action payloads of PR #1605, targeting harvest-now, decrypt-later confidentiality without extra consensus changes.",
+      "url": "https://github.com/zcash/zips/pull/1627"
+    },
+    {
+      "date": "2026-12-26",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "consensus-specs PR #6104 (open) proposes disabling legacy validator deposits after the Izar upgrade and letting exited validators that missed the pre-fork deadline submit a late XMSS public-key registration.",
+      "url": "https://github.com/ethereum/consensus-specs/pull/6104"
+    },
+    {
+      "date": "2026-12-25",
+      "chain": "bnb",
+      "type": "statement",
+      "summary": "BNB Chain published testnet findings for post-quantum transactions on BSC: an end-to-end ERC-4337 flow, with estimates of about 700 TPS (ML-DSA-65) and 500 TPS (SLH-DSA-SHA2-128s) against about 8,000 for ECDSA at an 80M gas limit. Signatures stay opt-in; status unchanged.",
+      "url": "https://www.bnbchain.org/en/blog/building-post-quantum-security-on-bsc-what-weve-learned-on-testnet"
+    },
+    {
+      "date": "2026-12-25",
+      "chain": "ethereum",
+      "type": "correction",
+      "summary": "ACDC #194 (22 Dec 2026) scheduled PQ Orbit as the Izar headliner; earlier entries described the Izar consensus design as still open.",
+      "url": "https://forkcast.org/calls/acdc/194/"
+    },
+    {
+      "date": "2026-12-25",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "Codeless Post-Quantum EOAs draft opened (EIPs PR #13034, unmerged).",
+      "url": "https://github.com/ethereum/EIPs/pull/13034"
+    },
+    {
+      "date": "2026-12-25",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "EIP-8581 Post-Quantum Validator Key Rotation draft opened (EIPs PR #13024, unmerged).",
+      "url": "https://github.com/ethereum/EIPs/pull/13024"
+    },
+    {
+      "date": "2026-12-25",
+      "chain": "ethereum",
+      "type": "correction",
+      "summary": "consensus-specs PRs #6054/#6055 (PQ light client) closed unmerged after PQ specs moved into the Izar spec; #6040 and #6037 are also closed.",
+      "url": "https://github.com/ethereum/consensus-specs/pull/6055"
+    },
+    {
+      "date": "2026-12-25",
+      "chain": "solana",
+      "type": "implementation",
+      "summary": "Agave draft PR #17677 adds vote-program support for SIMD-0772 behind a feature flag.",
+      "url": "https://github.com/anza-xyz/agave/pull/17677"
+    },
+    {
+      "date": "2026-12-25",
+      "chain": "zcash",
+      "type": "plan",
+      "summary": "Zcash Foundation announced a miner sentiment poll on pausing Sapling withdrawals, alongside the ZCAP poll that closes on 5 Jan 2027.",
+      "url": "https://forum.zcashcommunity.com/t/miner-sentiment-poll-pausing-sapling-withdrawals/60513"
+    },
+    {
+      "date": "2026-12-25",
+      "chain": "bitcoin",
+      "type": "correction",
+      "summary": "bips PR #2410 (hybrid ML-DSA-44 bind draft) was closed unmerged on 16 Dec 2026 UTC.",
+      "url": "https://github.com/bitcoin/bips/pull/2410"
+    },
+    {
+      "date": "2026-12-24",
+      "chain": "ethereum",
+      "type": "plan",
+      "summary": "EIP-8560 (disable attester slashings until Izar, protection against a BLS break) moved to Last Call and set its mainnet activation at epoch 501248 (7 Jan 2027 06:27:35 UTC), ahead of Gloas. Its consensus-specs PR #6043, and PR #6044 for EIP-8558, are merged.",
+      "url": "https://github.com/ethereum/EIPs/pull/13022"
+    },
+    {
+      "date": "2026-12-24",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "EIP-8571 Minimal Ethereum Keystore merged as a work-in-progress draft, aimed at moving accounts to post-quantum keys without changing address.",
+      "url": "https://github.com/ethereum/EIPs/pull/13015"
+    },
+    {
+      "date": "2026-12-24",
+      "chain": "ethereum",
+      "type": "correction",
+      "summary": "The draft PQ light client EIP is now numbered EIP-8576 (opened as EIP-8566); still unmerged.",
+      "url": "https://github.com/ethereum/EIPs/pull/13007"
+    },
+    {
+      "date": "2026-12-24",
+      "chain": "solana",
+      "type": "proposal",
+      "summary": "SIMD-0772 (opt-in ML-DSA-44 post-quantum finality signal for Alpenglow) merged as a Draft. Not activated; status unchanged.",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/772"
+    },
+    {
+      "date": "2026-12-24",
+      "chain": "solana",
+      "type": "proposal",
+      "summary": "SIMD-0791 proposes raising the v1/v2 transaction size limit to 12 KiB, leaving room for ML-DSA-44 signatures.",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/791"
+    },
+    {
+      "date": "2026-12-24",
+      "chain": "zcash",
+      "type": "statement",
+      "summary": "Zcash Foundation recommends against new FROST deployments and asks holders to move funds out of FROST multisigs.",
+      "url": "https://forum.zcashcommunity.com/t/frost-on-zcash-stop-new-deployments-and-move-funds-out-of-frost-multisigs/60479"
+    },
+    {
+      "date": "2026-12-24",
+      "chain": "zcash",
+      "type": "proposal",
+      "summary": "zips PR #1590 merged: draft support for post-quantum transparent viewing keys and delegated address issuance (ZIPs 48 and 316).",
+      "url": "https://github.com/zcash/zips/pull/1590"
+    },
+    {
+      "date": "2026-12-23",
+      "chain": "bnb",
+      "type": "implementation",
+      "summary": "Hooke activated on BSC Chapel testnet on 21 Dec 2026 at 06:30 UTC (14:30 SGT): ML-DSA-65 (0x71) and SLH-DSA-SHA2-128s (0x72) verification precompiles are live on testnet, not on mainnet; no exact mainnet activation time has been set. Status stays Proposed.",
+      "url": "https://github.com/bnb-chain/bsc/releases/tag/v1.8.3"
+    },
+    {
+      "date": "2026-12-23",
+      "chain": "ethereum",
+      "type": "status-change",
+      "summary": "Light clients, bridges & ZK moves from In research to Proposed: EIP-8566 PQ Light Client Verification (EIPs PR #13007) and consensus-specs PRs #6054/#6055 opened on 22 Dec 2026 UTC, all open. They cover light clients only, not the pairing precompiles or ZK verifiers.",
+      "url": "https://github.com/ethereum/EIPs/pull/13007"
+    },
+    {
+      "date": "2026-12-23",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "leanSPHINCS was split into a standalone scheme EIP (EIPs PR #13011) and protocol verifier EIP (PR #13013), both open and unnumbered.",
+      "url": "https://github.com/ethereum/EIPs/pull/13013"
+    },
+    {
+      "date": "2026-12-23",
+      "chain": "solana",
+      "type": "correction",
+      "summary": "SIMD-0781, 0782, 0784 and 0788 PRs were closed unmerged by their author on 22 Dec 2026 UTC and moved to Discussions #785, #786, #787 and #789 to gather community feedback first.",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/discussions/789"
+    },
+    {
+      "date": "2026-12-23",
+      "chain": "zcash",
+      "type": "plan",
+      "summary": "Zcash organisations proposed a 12 Jan 2027 soft fork to pause Sapling withdrawals until Quantum Recovery goes live. It needs community polling and miner agreement.",
+      "url": "https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414"
+    },
+    {
+      "date": "2026-12-23",
+      "chain": "zcash",
+      "type": "proposal",
+      "summary": "Draft ZIP for shared authorization of post-quantum transparent inputs merged (zips PR #1586, 22 Dec 2026 UTC); not activated.",
+      "url": "https://github.com/zcash/zips/pull/1586"
+    },
+    {
+      "date": "2026-12-23",
+      "chain": "bitcoin",
+      "type": "proposal",
+      "summary": "Two Delving Bitcoin design posts: Waycover (a stricter P2MR wallet default) and Bitcoin Quantum Parachute (registering backup PQ keys). Neither is a BIP.",
+      "url": "https://delvingbitcoin.org/t/waycover-a-stricter-p2mr-wallet-default-for-the-next-few-years/3967"
+    },
+    {
+      "date": "2026-12-23",
+      "chain": "bitcoin",
+      "type": "proposal",
+      "summary": "bips PR #2437 (open) adds optional ML-KEM-768 encryption to BIP 77 payjoin messaging; it does not change on-chain signatures.",
+      "url": "https://github.com/bitcoin/bips/pull/2437"
+    },
+    {
       "date": "2026-12-22",
       "chain": "hyperliquid",
       "type": "status",
