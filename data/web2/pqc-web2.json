@@ -1,11 +1,16 @@
 {
  "meta": {
   "title": "Web2 Post-Quantum Readiness Tracker",
-  "last_updated": "2026-12-22",
+  "last_updated": "2026-12-27",
   "schema_version": 1,
   "description": "Independent tracker of post-quantum cryptography research and deployment across major technology companies, mapped to the web2 cryptographic lifecycle.",
   "selection": "Companies chosen for the scale of the traffic, devices, keys or payments they secure, across nine segments. A company appears only in layers where public evidence exists or where an explicit gap is notable.",
   "context": [
+   {
+    "date": "2026-12-25",
+    "text": "Japan's Prime Minister orders a government PQC roadmap this fiscal year and migration of high-priority systems by 2031; the Digital Agency opens a PQC task force.",
+    "url": "https://www.kantei.go.jp/jp/105/actions/202612/25security.html"
+   },
    {
     "date": "2026-12-11",
     "text": "Firefox will distrust publicly trusted chains with P-256 CA keys on 15 Mar 2027, completing the set of major browsers, and aims to support MTCs in Q1 2027; Sectigo moves public ECC issuance to P-384 CAs from 14 Dec and promises MTCs in Feb 2027, subject to Chrome approval.",
@@ -30,11 +35,6 @@
     "date": "2026-12-03",
     "text": "NIST remains confident in ML-KEM/ML-DSA/SLH-DSA but will publish a more aggressive deprecation timeline for RSA and elliptic curves.",
     "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security"
-   },
-   {
-    "date": "2026-12-02",
-    "text": "NSA advises immediate transition to PQC for National Security Systems after AI-assisted cryptanalysis disclosures (joint NSA/CISA/ONCD statement).",
-    "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
    }
   ]
  },
@@ -464,7 +464,7 @@
     }
    ],
    "probe_hosts": [],
-   "last_checked": "2026-12-19"
+   "last_checked": "2026-12-27"
   },
   {
    "id": "apple",
@@ -527,7 +527,7 @@
     "kms.us-east-1.amazonaws.com",
     "aws.amazon.com"
    ],
-   "last_checked": "2026-12-18"
+   "last_checked": "2026-12-24"
   },
   {
    "id": "gcp",
@@ -585,13 +585,13 @@
     "management.azure.com",
     "azure.microsoft.com"
    ],
-   "last_checked": "2026-12-19"
+   "last_checked": "2026-12-27"
   },
   {
    "id": "oracle",
    "name": "Oracle (OCI & Java)",
    "segment": "cloud",
-   "summary": "Oracle JDK 27 (Sep 2026) enables X25519MLKEM768 by default in JSSE (JEP 527), backported to JDK 25.0.5; ML-KEM/ML-DSA APIs backported to JDK 21 and 17 (Oct 2026). On 16 Dec 2026 Oracle said it is accelerating PQC plans across product roadmaps including OCI after the NSA advisory, detailing Oracle Linux 9.7/10.1 (PQC enabled by default in 10.1 with OpenSSL 3.5), Database 19c RU 19.32 and 26ai ML-KEM TLS 1.3, Jipher 20/20.1 FIPS 140-3, and Data Safe Cryptographic Posture Assessment. OCI-specific PQ endpoint/KMS status remains undocumented.",
+   "summary": "Oracle JDK 27 (Sep 2026) enables X25519MLKEM768 by default in JSSE (JEP 527), backported to JDK 25.0.5; ML-KEM/ML-DSA APIs backported to JDK 21 and 17 (Oct 2026). On 16 Dec 2026 Oracle said it is accelerating PQC plans across product roadmaps including OCI after the NSA advisory, detailing Oracle Linux 9.7/10.1 (PQC enabled by default in 10.1 with OpenSSL 3.5), Database 19c RU 19.32 and 26ai ML-KEM TLS 1.3, Jipher 20/20.1 FIPS 140-3, and Data Safe Cryptographic Posture Assessment. OCI-specific PQ endpoint/KMS status remains undocumented, except that Autonomous AI Database Serverless documentation (24 Dec 2026) says the service supports TLS 1.3 connections with the hybrid and ml-kem key-exchange groups once clients are configured.",
    "roadmap": "Hybrid TLS for JDK 21/17 in the January 2027 CPU; JDK 11/8 'in the second half'; ML-DSA TLS authentication in JDK 28; no OCI-wide date",
    "headline": [
     {
@@ -619,7 +619,7 @@
     "www.oracle.com",
     "cloud.oracle.com"
    ],
-   "last_checked": "2026-12-19"
+   "last_checked": "2026-12-25"
   },
   {
    "id": "ibm",
@@ -648,7 +648,7 @@
     "www.ibm.com",
     "cloud.ibm.com"
    ],
-   "last_checked": "2026-12-17"
+   "last_checked": "2026-12-25"
   },
   {
    "id": "alibaba",
@@ -694,7 +694,7 @@
    "probe_hosts": [
     "www.cloudflare.com"
    ],
-   "last_checked": "2026-12-16"
+   "last_checked": "2026-12-24"
   },
   {
    "id": "akamai",
@@ -723,8 +723,8 @@
    "id": "fastly",
    "name": "Fastly",
    "segment": "cdn",
-   "summary": "TLS 1.3 client-to-edge connections receive hybrid ML-KEM key exchange automatically. Edge-to-origin hybrid ML-KEM is default on Compute and opt-in for delivery services; Fastly's status page says the delivery default flips to TLS 1.3 with post-quantum key exchange as early as 11 Dec 2026. MTCs are a future plan.",
-   "roadmap": "Origin PQ key exchange default for delivery services as early as 11 Dec 2026 (status page notice); MTC support planned (no date)",
+   "summary": "TLS 1.3 client-to-edge connections receive hybrid ML-KEM key exchange automatically. Edge-to-origin hybrid ML-KEM is default on Compute. For delivery services, Fastly began gradually rolling out a TLS 1.3 + post-quantum default on 11 Dec 2026, but says it will not apply to all connections before 2027; services can opt in now. MTCs are a future plan.",
+   "roadmap": "Origin PQ key exchange default for delivery services rolling out gradually, not complete before 2027 (no firm date); MTC support planned (no date)",
    "headline": [
     {
      "label": "Future-proofing TLS against quantum threats",
@@ -740,7 +740,7 @@
    "probe_hosts": [
     "www.fastly.com"
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-24"
   },
   {
    "id": "windows",
@@ -773,7 +773,7 @@
    "probe_hosts": [
     "www.microsoft.com"
    ],
-   "last_checked": "2026-12-19"
+   "last_checked": "2026-12-27"
   },
   {
    "id": "android",
@@ -801,7 +801,7 @@
    "probe_hosts": [
     "developer.android.com"
    ],
-   "last_checked": "2026-12-16"
+   "last_checked": "2026-12-24"
   },
   {
    "id": "samsung",
@@ -858,7 +858,7 @@
     "www.openssl.org",
     "www.openssh.com"
    ],
-   "last_checked": "2026-12-22"
+   "last_checked": "2026-12-24"
   },
   {
    "id": "signal",
@@ -887,9 +887,14 @@
    "id": "meta",
    "name": "Meta (WhatsApp, Messenger)",
    "segment": "messaging",
-   "summary": "Meta has deployed PQ protection across significant portions of internal traffic and co-authored HQC. WhatsApp end-to-end encryption is still Curve25519 Signal-protocol based; [unconfirmed] Meta told EFF (3 Dec 2026) it is rolling out PQ protections for WhatsApp, but no design or date is public.",
-   "roadmap": "No public WhatsApp PQ date",
+   "summary": "Meta plans to complete its planned mitigations for the transition from classical-only public-key cryptography to vetted post-quantum protection by the end of 2027, focusing on critical systems and products immediately (21 Dec 2026). The connection between WhatsApp apps and Meta's messaging servers already uses hybrid post-quantum protection at the transport layer, and Meta has begun rolling out hybrid post-quantum protection in WhatsApp end-to-end encryption, starting with one-to-one messages on mobile and web, with more surfaces and platforms to follow in the first half of 2027. Meta has deployed PQ protection across significant portions of internal traffic and co-authored HQC, and new asymmetric keys created in its internal key store now select a reviewed hybrid by default.",
+   "roadmap": "End of 2027: planned mitigations complete; H1 2027: more WhatsApp E2EE surfaces and platforms",
    "headline": [
+    {
+     "label": "Accelerating Meta's migration to PQC (21 Dec 2026)",
+     "url": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/",
+     "status": "End-2027 target"
+    },
     {
      "label": "PQC migration at Meta (Apr 2026)",
      "url": "https://engineering.fb.com/2026/04/16/security/post-quantum-cryptography-migration-at-meta-framework-lessons-and-takeaways/",
@@ -900,7 +905,7 @@
     "www.whatsapp.com",
     "www.facebook.com"
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-23"
   },
   {
    "id": "zoom",
@@ -965,7 +970,7 @@
    "probe_hosts": [
     "www.digicert.com"
    ],
-   "last_checked": "2026-12-18"
+   "last_checked": "2026-12-26"
   },
   {
    "id": "sectigo",
@@ -1012,7 +1017,7 @@
     "www.okta.com",
     "login.okta.com"
    ],
-   "last_checked": "2026-12-18"
+   "last_checked": "2026-12-26"
   },
   {
    "id": "thales",
@@ -1199,7 +1204,7 @@
    "probe_hosts": [
     "www.intel.com"
    ],
-   "last_checked": "2026-12-15"
+   "last_checked": "2026-12-23"
   },
   {
    "id": "nxp",
@@ -1222,7 +1227,7 @@
    "probe_hosts": [
     "www.nxp.com"
    ],
-   "last_checked": "2026-12-18"
+   "last_checked": "2026-12-26"
   },
   {
    "id": "infineon",
@@ -1428,7 +1433,7 @@
     "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/"
    ],
    "id": "edge-kex",
-   "last_checked": "2026-12-19"
+   "last_checked": "2026-12-27"
   },
   {
    "company": "edge",
@@ -1453,7 +1458,7 @@
     "https://raw.githubusercontent.com/TrustedRootProgram/Program-Requirements/main/Announcements.md"
    ],
    "id": "edge-certs",
-   "last_checked": "2026-12-19"
+   "last_checked": "2026-12-27"
   },
   {
    "company": "apple",
@@ -1583,15 +1588,16 @@
    "pq_algorithms": [
     "ml-kem"
    ],
-   "notes": "Customers must update SDK/TLS clients to advertise ML-KEM. AWS Security Blog (16 Dec 2026): 90% of AWS services already support PQ key exchange on public endpoints, targeting completion across all public service TLS endpoints and all protocols by Mar 2027; TLS key-exchange logging added to CloudTrail and ELB connection logs.",
+   "notes": "Customers must update SDK/TLS clients to advertise ML-KEM. AWS Security Blog (16 Dec 2026): 90% of AWS services already support PQ key exchange on public endpoints, targeting completion across all public service TLS endpoints and all protocols by Mar 2027; TLS key-exchange logging added to CloudTrail and ELB connection logs. Amazon SES (22 Dec 2026) added hybrid ML-KEM for TLS 1.3 on its API, SMTP sending, email receiving, feedback and Mail Manager ingress endpoints, in all commercial and GovCloud (US) Regions where SES is offered, including FIPS endpoints; clients must offer ML-KEM.",
    "sources": [
     "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/",
     "https://docs.aws.amazon.com/kms/latest/developerguide/pqtls.html",
     "https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/",
-    "https://aws.amazon.com/blogs/security/accelerating-pqc-migration-on-aws/"
+    "https://aws.amazon.com/blogs/security/accelerating-pqc-migration-on-aws/",
+    "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-supports-post-quantum-tls/"
    ],
    "id": "aws-kex",
-   "last_checked": "2026-12-18"
+   "last_checked": "2026-12-24"
   },
   {
    "company": "aws",
@@ -1656,7 +1662,7 @@
     "https://aws.amazon.com/blogs/security/accelerating-pqc-migration-on-aws/"
    ],
    "id": "aws-certs",
-   "last_checked": "2026-12-18"
+   "last_checked": "2026-12-26"
   },
   {
    "company": "aws",
@@ -1727,7 +1733,7 @@
     "https://aws.amazon.com/blogs/security/accelerating-pqc-migration-on-aws/"
    ],
    "id": "aws-vpn",
-   "last_checked": "2026-12-18"
+   "last_checked": "2026-12-26"
   },
   {
    "company": "aws",
@@ -1864,7 +1870,7 @@
     "https://docs.cloud.google.com/kms/docs/release-notes"
    ],
    "id": "gcp-kms",
-   "last_checked": "2026-12-16"
+   "last_checked": "2026-12-24"
   },
   {
    "company": "gcp",
@@ -1930,7 +1936,7 @@
     "https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/azure-front-door-now-supports-post-quantum-resilient-hybrid-tls-1-3/4571081"
    ],
    "id": "azure-kex",
-   "last_checked": "2026-12-19"
+   "last_checked": "2026-12-27"
   },
   {
    "company": "azure",
@@ -1951,7 +1957,7 @@
     "https://github.com/Azure/azure-rest-api-specs/commit/f1ae9f733365d5dec144d336fbe8e059d6ada1c6"
    ],
    "id": "azure-kms",
-   "last_checked": "2026-12-19"
+   "last_checked": "2026-12-27"
   },
   {
    "company": "azure",
@@ -1975,7 +1981,7 @@
     "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/"
    ],
    "id": "azure-certs",
-   "last_checked": "2026-12-19"
+   "last_checked": "2026-12-27"
   },
   {
    "company": "azure",
@@ -1995,7 +2001,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "azure-kex-2",
-   "last_checked": "2026-12-19"
+   "last_checked": "2026-12-27"
   },
   {
    "company": "oracle",
@@ -2019,7 +2025,7 @@
     "https://blogs.oracle.com/security/post-quantum-cryptography-at-oracle-accelerating-our-path-together"
    ],
    "id": "oracle-kex",
-   "last_checked": "2026-12-19"
+   "last_checked": "2026-12-27"
   },
   {
    "company": "oracle",
@@ -2044,7 +2050,7 @@
     "https://blogs.oracle.com/security/post-quantum-cryptography-at-oracle-accelerating-our-path-together"
    ],
    "id": "oracle-kms",
-   "last_checked": "2026-12-19"
+   "last_checked": "2026-12-27"
   },
   {
    "company": "oracle",
@@ -2067,7 +2073,7 @@
     "https://blogs.oracle.com/security/post-quantum-cryptography-strategy"
    ],
    "id": "oracle-certs",
-   "last_checked": "2026-12-19"
+   "last_checked": "2026-12-27"
   },
   {
    "company": "oracle",
@@ -2083,12 +2089,34 @@
    "pq_algorithms": [
     "ml-kem"
    ],
-   "notes": "No OCI documentation of PQ TLS on service APIs found; probe covers www/cloud.oracle.com only.",
+   "notes": "No OCI-wide documentation of PQ TLS on service APIs found; probe covers www/cloud.oracle.com only. One OCI database service is documented separately: Autonomous AI Database Serverless (row oracle-kex-3).",
    "sources": [
-    "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
+    "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json",
+    "https://docs.oracle.com/en/cloud/paas/autonomous-database/serverless/adbsb/connect-prepare-oci-pqc.html"
    ],
    "id": "oracle-kex-2",
-   "last_checked": "2026-12-19"
+   "last_checked": "2026-12-25"
+  },
+  {
+   "company": "oracle",
+   "layer": "kex",
+   "component": "Autonomous AI Database Serverless connections (Oracle Client 19c OCI)",
+   "vulnerable": [
+    "ecdh"
+   ],
+   "vulnerability": "shor",
+   "status": "Available (opt-in)",
+   "proposed": "TLS 1.3 with the hybrid and ml-kem key-exchange groups",
+   "solution": "Service-side TLS 1.3 with hybrid / ML-KEM key exchange; clients must switch to the Next-Generation cryptographic provider and configure TLS 1.3 and the key-exchange groups",
+   "pq_algorithms": [
+    "ml-kem"
+   ],
+   "notes": "Oracle documentation published 24 Dec 2026: Oracle Database 19c clients using the Oracle Call Interface (Oracle Database Client and Instant Client 19.32 or later) can use post-quantum ML-KEM key exchange for TLS 1.3 connections when the Next-Generation cryptographic provider is enabled. For Autonomous AI Database, the customer configures the client; the service manages the database and listener configuration and supports TLS 1.3 connections with the hybrid and ml-kem key-exchange groups. The documented sqlnet.ora example sets TLS_VERSION=(1.3) and TLS_KEY_EXCHANGE_GROUPS=(hybrid,ml-kem); the service still supports TLS 1.2 for client compatibility, and ML-KEM is available only when TLS 1.3 is negotiated. Other drivers and runtimes have different requirements. Not stated to be on by default, so recorded as opt-in.",
+   "sources": [
+    "https://docs.oracle.com/en/cloud/paas/autonomous-database/serverless/adbsb/connect-prepare-oci-pqc.html"
+   ],
+   "id": "oracle-kex-3",
+   "last_checked": "2026-12-25"
   },
   {
    "company": "ibm",
@@ -2110,7 +2138,7 @@
     "https://newsroom.ibm.com/blog-ibm-advances-post-quantum-protections-for-clients"
    ],
    "id": "ibm-kex",
-   "last_checked": "2026-12-17"
+   "last_checked": "2026-12-25"
   },
   {
    "company": "ibm",
@@ -2136,7 +2164,7 @@
     "https://newsroom.ibm.com/2026-12-07-ibm-accelerates-efforts-to-help-businesses-and-governments-transition-to-post-quantum-cryptography"
    ],
    "id": "ibm-kms",
-   "last_checked": "2026-12-17"
+   "last_checked": "2026-12-25"
   },
   {
    "company": "ibm",
@@ -2159,7 +2187,7 @@
     "https://www.ibm.com/products/cloud/quantum-safe"
    ],
    "id": "ibm-rot",
-   "last_checked": "2026-12-17"
+   "last_checked": "2026-12-25"
   },
   {
    "company": "alibaba",
@@ -2228,7 +2256,7 @@
     "https://developers.cloudflare.com/changelog/post/2026-12-15-tls-client-key-exchange-group/"
    ],
    "id": "cloudflare-kex",
-   "last_checked": "2026-12-16"
+   "last_checked": "2026-12-24"
   },
   {
    "company": "cloudflare",
@@ -2397,17 +2425,18 @@
    "vulnerability": "shor",
    "status": "Partially deployed",
    "proposed": "X25519MLKEM768 to origins (ssl_enable_pq_kex)",
-   "solution": "Default on for Compute services; opt-in toggle for VCL delivery services (available since Jan 2026)",
+   "solution": "Default on for Compute services; VCL delivery services can opt in (since Jan 2026) while a new TLS 1.3 + PQ default rolls out gradually (from 11 Dec 2026)",
    "pq_algorithms": [
     "ml-kem"
    ],
-   "notes": "Fastly status page (posted 8 Dec 2026, 23:15 UTC; still listed 'in progress' on 12 Dec 2026, and the Fastly docs still say CDN services do not use PQ key exchange to origins by default): as early as 11 Dec 2026 the platform default for CDN-to-origin connections changes to max TLS 1.3 with post-quantum key exchange on (ssl_enable_pq_kex), for new and existing services unless TLS max is set to 1.2 or the setting is explicitly configured; not yet confirmed as done. Hybrid offer with classical fallback; origin must support TLS 1.3 and X25519MLKEM768.",
+   "notes": "Fastly status page (update of 18 Dec 2026, 02:32 UTC): on 11 Dec 2026 Fastly began gradually raising the default maximum TLS version for CDN-to-origin connections from 1.2 to 1.3, including post-quantum key exchange for TLS 1.3. It will not change the default for all connections before 2027 and gives no firm date; customers can opt in early or opt out. Services restricted to a TLS 1.2 maximum are not affected. Fastly's documentation still describes post-quantum key exchange as not supported by default for CDN services. Hybrid offer with classical fallback; origin must support TLS 1.3 and X25519MLKEM768.",
    "sources": [
     "https://www.fastly.com/blog/post-quantum-key-exchange-origins",
-    "https://fastlystatus.com/incident/379026"
+    "https://fastlystatus.com/incident/379026",
+    "https://www.fastly.com/documentation/guides/getting-started/hosts/enabling-post-quantum-key-exchange/"
    ],
    "id": "fastly-kex-2",
-   "last_checked": "2026-12-16"
+   "last_checked": "2026-12-24"
   },
   {
    "company": "fastly",
@@ -2450,7 +2479,7 @@
     "https://blogs.windows.com/windowsexperience/2026/12/18/moving-to-post-quantum-cryptography-with-windows/"
    ],
    "id": "windows-kex",
-   "last_checked": "2026-12-19"
+   "last_checked": "2026-12-27"
   },
   {
    "company": "windows",
@@ -2475,7 +2504,7 @@
     "https://blogs.windows.com/windowsexperience/2026/12/18/moving-to-post-quantum-cryptography-with-windows/"
    ],
    "id": "windows-kms",
-   "last_checked": "2026-12-19"
+   "last_checked": "2026-12-27"
   },
   {
    "company": "windows",
@@ -2497,7 +2526,7 @@
     "https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/ml-dsa-overview"
    ],
    "id": "windows-certs",
-   "last_checked": "2026-12-19"
+   "last_checked": "2026-12-27"
   },
   {
    "company": "windows",
@@ -2519,7 +2548,7 @@
     "https://www.microsoft.com/en-us/security/blog/2026/06/30/microsoft-advances-quantum-safe-security-as-the-risk-timeline-shifts/"
    ],
    "id": "windows-codesign",
-   "last_checked": "2026-12-19"
+   "last_checked": "2026-12-27"
   },
   {
    "company": "android",
@@ -2543,7 +2572,7 @@
     "https://blog.google/security/post-quantum-security-on-android/"
    ],
    "id": "android-codesign",
-   "last_checked": "2026-12-16"
+   "last_checked": "2026-12-24"
   },
   {
    "company": "android",
@@ -2567,7 +2596,7 @@
     "https://www.androidauthority.com/android-18-beta-1-quantum-resistant-encryption-apps-apk-teardown-3746149/"
    ],
    "id": "android-kex",
-   "last_checked": "2026-12-16"
+   "last_checked": "2026-12-24"
   },
   {
    "company": "android",
@@ -2590,7 +2619,7 @@
     "https://blog.google/security/post-quantum-security-on-android/"
    ],
    "id": "android-kms",
-   "last_checked": "2026-12-16"
+   "last_checked": "2026-12-24"
   },
   {
    "company": "android",
@@ -2610,7 +2639,7 @@
     "https://blog.google/security/post-quantum-security-on-android/"
    ],
    "id": "android-rot",
-   "last_checked": "2026-12-16"
+   "last_checked": "2026-12-24"
   },
   {
    "company": "samsung",
@@ -2716,16 +2745,17 @@
    "pq_algorithms": [
     "ml-dsa"
    ],
-   "notes": "Unreleased development tree: ssh-keygen's default key type switched from Ed25519 to ECDSA P-384 (3 Dec 2026), the default signature preference now puts the ML-DSA-44/Ed25519 hybrid first, then ECDSA P-384 (3-4 Dec), and composite ML-DSA-87/ECDSA P-384 (ssh-mldsa87-p384, draft-ietf-sshm-composite-sigs-01) was added on 5 Dec and enabled in the default proposal after ssh-mldsa44-ed25519 on 7 Dec (commit dates UTC). The default generated key is still classical.",
+   "notes": "Unreleased development tree: ssh-keygen's default key type switched from Ed25519 to ECDSA P-384 (3 Dec 2026), the default signature preference now puts the ML-DSA-44/Ed25519 hybrid first, then ECDSA P-384 (3-4 Dec), and composite ML-DSA-87/ECDSA P-384 (ssh-mldsa87-p384, draft-ietf-sshm-composite-sigs-01) was added on 5 Dec and enabled in the default proposal after ssh-mldsa44-ed25519 on 7 Dec (commit dates UTC). The default generated key is still classical. On 23 Dec 2026 (UTC) the development tree added SSHFP DNS record types for ssh-mldsa44-ed25519 and ssh-mldsa87-p384 keys, using what the commit calls temporary IANA registrations.",
    "sources": [
     "https://www.openssh.com/txt/release-10.6",
     "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8",
     "https://github.com/openssh/openssh-portable/commit/310181f85313f5c12ce7feb506fba3bd6d4880ee",
     "https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94",
-    "https://github.com/openssh/openssh-portable/commit/acb35033def774efcce941b470adba3a8aed7bda"
+    "https://github.com/openssh/openssh-portable/commit/acb35033def774efcce941b470adba3a8aed7bda",
+    "https://github.com/openssh/openssh-portable/commit/0e79d81f133573541b76c7000c3d8468e8d0466e"
    ],
    "id": "openssl-vpn-2",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-24"
   },
   {
    "company": "openssl",
@@ -2825,19 +2855,20 @@
     "ecdh"
    ],
    "vulnerability": "shor",
-   "status": "In research",
-   "proposed": "-",
-   "solution": "-",
+   "status": "Partially deployed",
+   "proposed": "Hybrid post-quantum protection (algorithm not named by Meta)",
+   "solution": "Rollout begun for one-to-one messages on mobile and web; more surfaces and platforms to follow in H1 2027",
    "pq_algorithms": [],
-   "notes": "Still Curve25519 Signal-protocol based. [unconfirmed] Meta told EFF (3 Dec 2026, by email) it is in the process of rolling out post-quantum protections for WhatsApp; no scheme, design or date published by Meta itself. Third-party analysis cited. [unconfirmed] WABetaInfo (9 Dec 2026) found a post-quantum encryption indicator under development in WhatsApp beta for Android 2.26.49.2; not yet available to testers and not announced by Meta.",
+   "notes": "Meta (Engineering at Meta, 21 Dec 2026) says it has begun rolling out hybrid post-quantum protection in WhatsApp's end-to-end encryption, starting with one-to-one messages on mobile and web, with more surfaces and platforms to follow in the first half of 2027, as part of completing its planned mitigations by the end of 2027. Meta does not name the algorithm or protocol used for WhatsApp E2EE in that post; it describes its overall direction as NIST-standardized PQC through reviewed hybrid implementations (ML-KEM for key establishment, ML-DSA for signatures). Messenger is not mentioned. This primary statement supersedes the earlier secondary reports: [unconfirmed] Meta told EFF (3 Dec 2026, by email) it was rolling out post-quantum protections for WhatsApp, and [unconfirmed] WABetaInfo (9 Dec 2026) found a post-quantum encryption indicator under development in WhatsApp beta for Android 2.26.49.2.",
    "sources": [
+    "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/",
     "https://engineering.fb.com/2026/04/16/security/post-quantum-cryptography-migration-at-meta-framework-lessons-and-takeaways/",
     "https://qdaycountdown.com/is-whatsapp-quantum-safe/",
     "https://www.eff.org/deeplinks/2026/12/what-weeks-cryptography-news-means-you",
     "https://wabetainfo.com/whatsapp-is-testing-post-quantum-encryption-on-android/"
    ],
    "id": "meta-e2ee",
-   "last_checked": "2026-12-16"
+   "last_checked": "2026-12-23"
   },
   {
    "company": "meta",
@@ -2853,12 +2884,52 @@
    "pq_algorithms": [
     "ml-kem"
    ],
-   "notes": "",
+   "notes": "Meta (21 Dec 2026) set an end-2027 target to complete its planned mitigations, focusing on critical systems and products immediately; internal key store now selects a reviewed hybrid by default for new asymmetric keys (see meta-kms).",
    "sources": [
-    "https://engineering.fb.com/2026/04/16/security/post-quantum-cryptography-migration-at-meta-framework-lessons-and-takeaways/"
+    "https://engineering.fb.com/2026/04/16/security/post-quantum-cryptography-migration-at-meta-framework-lessons-and-takeaways/",
+    "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/"
    ],
    "id": "meta-kex",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-23"
+  },
+  {
+   "company": "meta",
+   "layer": "kex",
+   "component": "WhatsApp app-to-messaging-server transport",
+   "vulnerable": [
+    "ecdh"
+   ],
+   "vulnerability": "shor",
+   "status": "Default on",
+   "proposed": "Hybrid post-quantum transport protection (algorithm not named by Meta)",
+   "solution": "Connection between WhatsApp apps and Meta's messaging servers already uses hybrid post-quantum protection at the transport layer",
+   "pq_algorithms": [],
+   "notes": "Meta (Engineering at Meta, 21 Dec 2026): 'the connection between our apps and our messaging servers on WhatsApp already uses hybrid post-quantum protection at the transport layer, safeguarding against store now, decrypt later (SNDL) attacks.' Meta does not name the key-exchange algorithm or say when it was enabled; its stated direction is NIST-standardized PQC in reviewed hybrid implementations (ML-KEM for key establishment).",
+   "sources": [
+    "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/"
+   ],
+   "id": "meta-kex-2",
+   "last_checked": "2026-12-23"
+  },
+  {
+   "company": "meta",
+   "layer": "kms",
+   "component": "Internal key store defaults for new asymmetric keys",
+   "vulnerable": [
+    "rsa",
+    "ecdsa"
+   ],
+   "vulnerability": "shor",
+   "status": "Default on",
+   "proposed": "Reviewed hybrid (post-quantum + classical)",
+   "solution": "Standard setup selects a reviewed hybrid by default when teams create a new asymmetric key for public-key encryption or signing",
+   "pq_algorithms": [],
+   "notes": "Meta (Engineering at Meta, 21 Dec 2026): teams don't have to opt in or choose an algorithm themselves. Applies to Meta's internal key store; the specific hybrid algorithms are not named. Where systems cannot yet switch to hybrid PQC, Meta says it is moving some from smaller curves such as P-256 to larger ones such as P-384 as an interim, not long-term, step.",
+   "sources": [
+    "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/"
+   ],
+   "id": "meta-kms",
+   "last_checked": "2026-12-23"
   },
   {
    "company": "zoom",
@@ -2951,7 +3022,7 @@
     "https://www.digicert.com/campaigns/mtc-early-access-program"
    ],
    "id": "digicert-certs",
-   "last_checked": "2026-12-18"
+   "last_checked": "2026-12-26"
   },
   {
    "company": "sectigo",
@@ -3022,7 +3093,7 @@
     "https://www.okta.com/blog/identity-security/post-quantum-cryptography-readiness/"
    ],
    "id": "okta-kex",
-   "last_checked": "2026-12-18"
+   "last_checked": "2026-12-26"
   },
   {
    "company": "okta",
@@ -3046,7 +3117,7 @@
     "https://www.okta.com/blog/identity-security/post-quantum-cryptography-readiness/"
    ],
    "id": "okta-certs",
-   "last_checked": "2026-12-18"
+   "last_checked": "2026-12-26"
   },
   {
    "company": "thales",
@@ -3120,7 +3191,7 @@
     "https://utimaco.com/data-protection/gp-hsm/application-package/quantum-protect"
    ],
    "id": "utimaco-kms",
-   "last_checked": "2026-12-16"
+   "last_checked": "2026-12-24"
   },
   {
    "company": "visa",
@@ -3143,7 +3214,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "visa-kex",
-   "last_checked": "2026-12-16"
+   "last_checked": "2026-12-24"
   },
   {
    "company": "visa",
@@ -3209,7 +3280,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "mastercard-kex",
-   "last_checked": "2026-12-16"
+   "last_checked": "2026-12-24"
   },
   {
    "company": "mastercard",
@@ -3253,7 +3324,7 @@
     "https://www.finextra.com/newsarticle/44060/hsbc-and-paypal-tackle-quantum-safe-cryptography-in-payments"
    ],
    "id": "paypal-kex",
-   "last_checked": "2026-12-16"
+   "last_checked": "2026-12-24"
   },
   {
    "company": "paypal",
@@ -3319,7 +3390,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "swift-kex",
-   "last_checked": "2026-12-16"
+   "last_checked": "2026-12-24"
   },
   {
    "company": "swift",
@@ -3364,7 +3435,7 @@
     "https://www.intel.com/content/www/us/en/newsroom/opinion/recent-cryptography-developments.html"
    ],
    "id": "intel-rot",
-   "last_checked": "2026-12-16"
+   "last_checked": "2026-12-24"
   },
   {
    "company": "intel",
@@ -3431,7 +3502,7 @@
     "https://www.nxp.com/company/about-nxp/smarter-world-blog/BL-PQC-MIGRATION-ACCELERATING-YOU-PREPARED"
    ],
    "id": "nxp-rot",
-   "last_checked": "2026-12-18"
+   "last_checked": "2026-12-26"
   },
   {
    "company": "infineon",
@@ -3734,6 +3805,41 @@
    "url": "https://www.bsi.bund.de/DE/Service-Navi/Presse/Alle-Meldungen-News/Meldungen/2026/KI-Modelle_Kryptografie_261215.html"
   },
   {
+   "date": "2026-12-22",
+   "body": "US House Intelligence / Financial Services Committees",
+   "title": "Letter urging financial services leaders to transition to PQC immediately",
+   "text": "The Chairs and Ranking Members of the House Permanent Select Committee on Intelligence and the House Financial Services Committee (Rick Crawford, Jim Himes, French Hill and Maxine Waters) wrote to financial services leaders urging them to immediately transition to post-quantum cryptography, calling it a 'no-fail mission' and offering US government support; no deadline or algorithm is specified. Copied to industry bodies including SWIFT, Nacha, the Blockchain Association and the Bank Policy Institute.",
+   "kind": "statement",
+   "url": "https://financialservices.house.gov/news/documentsingle.aspx?DocumentID=411285",
+   "extra_sources": [
+    "https://financialservices.house.gov/UploadedFiles/2026_12_22_house_letter_to_financial_services_leaders.pdf"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "body": "Nacha (US)",
+   "title": "Quantum Payments FAQs",
+   "text": "Nacha's Payments Innovation Alliance published FAQs with five immediate steps for payments organisations to accelerate PQC readiness; it is guidance and sets no deadline.",
+   "kind": "statement",
+   "url": "https://www.nacha.org/news/nachas-payments-innovation-alliance-releases-new-resource-urging-payments-industry-accelerate"
+  },
+  {
+   "date": "2026-12-23",
+   "body": "IOSCO",
+   "title": "Statement on the transition to post-quantum cryptography",
+   "text": "The Board of the International Organization of Securities Commissions (IOSCO) called on market participants to accelerate their plans for a timely, risk-based transition to post-quantum cryptography, warning that delay could expose sensitive information, raise migration cost and put critical market systems at risk. It notes that preparation across the financial sector remains on average at the initial stages, says some blockchain-based assets may face additional migration challenges, and encourages a phased strategy covering governance and inventories, risk-based prioritisation, procurement, testing, cryptographic agility and board oversight. It sets no deadline and names no algorithm, and says IOSCO will continue to treat quantum preparedness as a priority matter for 2027.",
+   "kind": "statement",
+   "url": "https://www.iosco.org/library/pubdocs/pdf/IOSCOPD836.pdf"
+  },
+  {
+   "date": "2026-12-25",
+   "body": "Japan (Prime Minister / Cybersecurity Strategic Headquarters)",
+   "title": "Government PQC migration of high-priority systems by 2031",
+   "text": "Prime Minister Takaichi instructed ministers to draw up a PQC migration roadmap for government bodies within this fiscal year, move high-priority information systems by 2031 (considering earlier dates for security-critical ones), name responsible officials and start identifying priority systems and cryptography use. The Digital Agency set up a PQC task force the same day.",
+   "kind": "statement",
+   "url": "https://www.kantei.go.jp/jp/105/actions/202612/25security.html"
+  },
+  {
    "date": "2027-01-01",
    "body": "CNSSP 15 / NSA",
    "title": "CNSA 2.0 for new NSS acquisitions",
@@ -3810,6 +3916,14 @@
    "text": "CNSA 2.0 algorithms are mandated for use, unless otherwise noted, to achieve full quantum resistance for National Security Systems (CNSSP 15).",
    "kind": "deadline",
    "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF"
+  },
+  {
+   "date": "2031-12-31",
+   "body": "Japan",
+   "title": "High-priority government information systems on PQC",
+   "text": "Target given by the Prime Minister on 25 Dec 2026: migrate high-priority government information systems by 2031 (calendar or fiscal year not specified). The December 2025 Cybersecurity Strategy aims for government-wide migration by 2035 in principle.",
+   "kind": "deadline",
+   "url": "https://www.kantei.go.jp/jp/105/actions/202612/25security.html"
   },
   {
    "date": "2035-12-31",

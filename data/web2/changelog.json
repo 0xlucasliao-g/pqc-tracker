@@ -1,6 +1,83 @@
 {
  "entries": [
   {
+   "date": "2026-12-26",
+   "company": "all",
+   "type": "plan",
+   "summary": "Japan (25 Dec 2026): the Prime Minister instructed ministers to draw up a government PQC migration roadmap within this fiscal year and to migrate high-priority information systems by 2031, considering earlier dates for security-critical ones. Added to the standards timeline.",
+   "url": "https://www.kantei.go.jp/jp/105/actions/202612/25security.html"
+  },
+  {
+   "date": "2026-12-26",
+   "company": "all",
+   "type": "statement",
+   "summary": "Japan's Digital Agency (25 Dec 2026) set up a task force on cryptographic security and PQC migration covering the government systems it manages and the My Number Card.",
+   "url": "https://www.digital.go.jp/press/2b413c2c-c76c-4b3c-a3e9-41b22beb1f1d"
+  },
+  {
+   "date": "2026-12-26",
+   "company": "all",
+   "type": "statement",
+   "summary": "Nacha (22 Dec 2026, missed by earlier scans): its Payments Innovation Alliance published Quantum Payments FAQs with five immediate steps for payments organisations to accelerate PQC readiness. Added to the standards timeline.",
+   "url": "https://www.nacha.org/news/nachas-payments-innovation-alliance-releases-new-resource-urging-payments-industry-accelerate"
+  },
+  {
+   "date": "2026-12-25",
+   "company": "oracle",
+   "type": "implementation",
+   "summary": "Oracle documentation (published 24 Dec 2026): Autonomous AI Database Serverless supports TLS 1.3 connections with the hybrid and ml-kem key-exchange groups; Oracle Database 19c OCI clients (Oracle Database Client and Instant Client 19.32 or later) can use post-quantum ML-KEM key exchange once the Next-Generation cryptographic provider is enabled and the client is configured. Added row oracle-kex-3 (Available (opt-in)); oracle-kex-2 note updated, status unchanged.",
+   "url": "https://docs.oracle.com/en/cloud/paas/autonomous-database/serverless/adbsb/connect-prepare-oci-pqc.html"
+  },
+  {
+   "date": "2026-12-25",
+   "company": "all",
+   "type": "statement",
+   "summary": "IOSCO (23 Dec 2026, missed by earlier scans): the Board of the International Organization of Securities Commissions called on market participants to accelerate their plans for a timely, risk-based transition to post-quantum cryptography, noting that financial-sector preparation remains on average at the initial stages; no deadline or algorithm is given, and IOSCO will continue to treat quantum preparedness as a priority matter for 2027. Added to the standards timeline.",
+   "url": "https://www.iosco.org/library/pubdocs/pdf/IOSCOPD836.pdf"
+  },
+  {
+   "date": "2026-12-24",
+   "company": "fastly",
+   "type": "correction",
+   "summary": "Fastly status page (update of 18 Dec 2026, missed by earlier scans): the gradual change of the CDN-to-origin default to TLS 1.3 with post-quantum key exchange began on 11 Dec 2026, but Fastly will not change the default for all connections before 2027 and gives no firm date. This replaces the earlier 'as early as 11 Dec, not yet confirmed' wording; fastly-kex-2 stays Partially deployed.",
+   "url": "https://fastlystatus.com/incident/379026"
+  },
+  {
+   "date": "2026-12-24",
+   "company": "aws",
+   "type": "implementation",
+   "summary": "AWS (22 Dec 2026): Amazon SES now supports hybrid post-quantum key exchange using ML-KEM for TLS 1.3 on its API, SMTP sending, email receiving, feedback and Mail Manager ingress endpoints, including FIPS endpoints; clients that offer ML-KEM use it automatically.",
+   "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-supports-post-quantum-tls/"
+  },
+  {
+   "date": "2026-12-24",
+   "company": "openssl",
+   "type": "implementation",
+   "summary": "OpenSSH development tree (23 Dec 2026 UTC, unreleased): added SSHFP DNS record types for ssh-mldsa44-ed25519 and ssh-mldsa87-p384 keys, using what the commit calls temporary IANA registrations.",
+   "url": "https://github.com/openssh/openssh-portable/commit/0e79d81f133573541b76c7000c3d8468e8d0466e"
+  },
+  {
+   "date": "2026-12-23",
+   "company": "meta",
+   "type": "status-change",
+   "summary": "Engineering at Meta (21 Dec 2026): Meta is accelerating its transition to vetted post-quantum protection and plans to complete its planned mitigations by the end of 2027, focusing on critical systems and products immediately. It has begun rolling out hybrid post-quantum protection in WhatsApp end-to-end encryption, starting with one-to-one messages on mobile and web, with more surfaces and platforms to follow in the first half of 2027; meta-e2ee moved from In research to Partially deployed, and the earlier [unconfirmed] EFF and WABetaInfo reports are now superseded by Meta's own statement. Meta does not name the WhatsApp E2EE algorithm.",
+   "url": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/"
+  },
+  {
+   "date": "2026-12-23",
+   "company": "meta",
+   "type": "implementation",
+   "summary": "Engineering at Meta (21 Dec 2026): the connection between WhatsApp apps and Meta's messaging servers already uses hybrid post-quantum protection at the transport layer against store-now-decrypt-later attacks, and new asymmetric keys for public-key encryption or signing created in Meta's internal key store now select a reviewed hybrid by default. Added rows meta-kex-2 (Default on) and meta-kms (Default on); algorithms not named.",
+   "url": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/"
+  },
+  {
+   "date": "2026-12-23",
+   "company": "all",
+   "type": "statement",
+   "summary": "US House Intelligence and Financial Services Committees (22 Dec 2026): the Chairs and Ranking Members wrote to financial services leaders urging them to immediately transition to post-quantum cryptography, describing it as a 'no-fail mission' and offering US government support; no deadline or algorithm is given. Added to the standards timeline.",
+   "url": "https://financialservices.house.gov/news/documentsingle.aspx?DocumentID=411285"
+  },
+  {
    "date": "2026-12-22",
    "company": "stripe",
    "type": "status-change",
