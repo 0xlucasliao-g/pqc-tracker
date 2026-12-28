@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "Web2 Post-Quantum Readiness Tracker",
-  "last_updated": "2026-12-27",
+  "last_updated": "2026-12-28",
   "schema_version": 1,
   "description": "Independent tracker of post-quantum cryptography research and deployment across major technology companies, mapped to the web2 cryptographic lifecycle.",
   "selection": "Companies chosen for the scale of the traffic, devices, keys or payments they secure, across nine segments. A company appears only in layers where public evidence exists or where an explicit gap is notable.",
@@ -694,7 +694,7 @@
    "probe_hosts": [
     "www.cloudflare.com"
    ],
-   "last_checked": "2026-12-24"
+   "last_checked": "2026-12-28"
   },
   {
    "id": "akamai",
@@ -858,7 +858,7 @@
     "www.openssl.org",
     "www.openssh.com"
    ],
-   "last_checked": "2026-12-24"
+   "last_checked": "2026-12-28"
   },
   {
    "id": "signal",
@@ -952,7 +952,7 @@
     "acme-v02.api.letsencrypt.org",
     "letsencrypt.org"
    ],
-   "last_checked": "2026-12-20"
+   "last_checked": "2026-12-28"
   },
   {
    "id": "digicert",
@@ -993,7 +993,7 @@
    "probe_hosts": [
     "www.sectigo.com"
    ],
-   "last_checked": "2026-12-20"
+   "last_checked": "2026-12-28"
   },
   {
    "id": "okta",
@@ -2256,7 +2256,7 @@
     "https://developers.cloudflare.com/changelog/post/2026-12-15-tls-client-key-exchange-group/"
    ],
    "id": "cloudflare-kex",
-   "last_checked": "2026-12-24"
+   "last_checked": "2026-12-28"
   },
   {
    "company": "cloudflare",
@@ -2272,14 +2272,15 @@
    "pq_algorithms": [
     "ml-kem"
    ],
-   "notes": "Cloudflare (11 Dec 2026): more than 30% of Cloudflare-to-origin traffic is PQ-encrypted; a 'post-quantum hybrid compliance mode' forces PQ to PQ-ready origins; a rule to refuse clients that cannot negotiate TLS 1.3 with PQ key agreement is due before the end of December 2026 (the negotiated key-exchange group field shipped in Rulesets on 11 Dec 2026; Workers support not yet announced).",
+   "notes": "Cloudflare (11 Dec 2026): more than 30% of Cloudflare-to-origin traffic is PQ-encrypted; a 'post-quantum hybrid compliance mode' forces PQ to PQ-ready origins; a rule to refuse clients that cannot negotiate TLS 1.3 with PQ key agreement is due before the end of December 2026 (the negotiated key-exchange group field shipped in Rulesets on 11 Dec 2026; Workers support not yet announced). Since 22 Dec 2026 the Rules field cf.tls_origin_key_exchange_group reports the key-exchange group Cloudflare negotiated with the origin (X25519MLKEM768, X25519, P-256, or empty on cache hits); it is available in response phases such as Response Header Transform Rules. Earlier scans missed this.",
    "sources": [
     "https://blog.cloudflare.com/project-quantum-leap",
     "https://blog.cloudflare.com/pq-2025/",
-    "https://blog.cloudflare.com/pq-your-domain/"
+    "https://blog.cloudflare.com/pq-your-domain/",
+    "https://developers.cloudflare.com/changelog/post/2026-12-22-tls-origin-key-exchange-group/"
    ],
    "id": "cloudflare-kex-2",
-   "last_checked": "2026-12-22"
+   "last_checked": "2026-12-28"
   },
   {
    "company": "cloudflare",
@@ -2291,20 +2292,23 @@
    ],
    "vulnerability": "shor",
    "status": "Testing",
-   "proposed": "MTC issuance (Q1 2027); PQ JWTs (Q2 2027); ML-DSA certificates for Cloudflare Tunnel (opt-in Jan 2027, default Feb 2027)",
+   "proposed": "MTC issuance (Q1 2027); PQ JWTs (Q2 2027); ML-DSA certificates for Cloudflare Tunnel (beta opt-in since 17 Dec 2026, default Feb 2027)",
    "solution": "ML-DSA origin authentication with private CA; MTC pilot with Chrome concluded",
    "pq_algorithms": [
     "ml-dsa",
     "mtc"
    ],
-   "notes": "Cloudflare (11 Dec 2026) is reissuing every managed visitor-facing certificate that chains to a P-256 CA onto P-384-only chains, with P-384 leaf keys, aiming to finish by 15 Jan 2027 (interim, not post-quantum). For Tunnel it will use a private ML-DSA CA with the trust anchor shipped in cloudflared: a configuration flag in January 2027, on by default in February.",
+   "notes": "Cloudflare (11 Dec 2026) is reissuing every managed visitor-facing certificate that chains to a P-256 CA onto P-384-only chains, with P-384 leaf keys, aiming to finish by 15 Jan 2027 (interim, not post-quantum). For Tunnel it planned to use a private ML-DSA CA with the trust anchor shipped in cloudflared, with a configuration flag in January 2027 and on by default in February. On 17 Dec 2026 Cloudflare made post-quantum ML-DSA-44 certificate authentication available in Cloudflare Tunnel as an opt-in beta, starting with cloudflared 2026.12.2: every replica must be started with --pq (alias --post-quantum, or TUNNEL_POST_QUANTUM=true), which makes cloudflared authenticate Cloudflare's tunnel endpoint with a certificate from Cloudflare's private ML-DSA-44 CA and requires post-quantum key agreement with no classical fallback. Downloading cloudflared and fetching the ML-DSA trust anchor still rely on the public WebPKI. Earlier scans missed this. On 18 Dec 2026 Cloudflare added JWT discovery to its GraphQL Analytics API (accounts.jwtDiscoveryAdaptiveGroups), which inventories JWT issuers and their signing algorithms (for example RS256, ES256, ML-DSA-44) from a 1% sample of requests to help plan post-quantum migration; Cloudflare notes it does not verify signatures. Earlier scans missed this.",
    "sources": [
     "https://blog.cloudflare.com/project-quantum-leap",
     "https://blog.cloudflare.com/post-quantum-authentication-to-origins/",
-    "https://blog.cloudflare.com/pq-your-domain/"
+    "https://blog.cloudflare.com/pq-your-domain/",
+    "https://developers.cloudflare.com/changelog/post/2026-12-17-pq-mldsa-certificates/",
+    "https://developers.cloudflare.com/tunnel/configuration/#post-quantum-authentication-beta",
+    "https://developers.cloudflare.com/changelog/post/2026-12-18-jwt-discovery/"
    ],
    "id": "cloudflare-certs",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-28"
   },
   {
    "company": "cloudflare",
@@ -2320,12 +2324,14 @@
    "pq_algorithms": [
     "ml-kem"
    ],
-   "notes": "Authentication still classical.",
+   "notes": "Authentication still classical in stable releases. Cloudflare One Client beta 2026.10.2792.1 for macOS and Windows (21 Dec 2026) uses the standardised hybrid X25519MLKEM768 key exchange for MASQUE connections and P-384 key exchange for API and DNS-over-HTTPS connections, supports post-quantum ML-DSA server certificates (which Cloudflare says it is enabling for accounts gradually), and no longer falls back from post-quantum encryption unnecessarily after temporary network errors. Earlier scans missed this.",
    "sources": [
-    "https://blog.cloudflare.com/project-quantum-leap"
+    "https://blog.cloudflare.com/project-quantum-leap",
+    "https://developers.cloudflare.com/changelog/post/2026-12-21-warp-macos-beta/",
+    "https://developers.cloudflare.com/changelog/post/2026-12-21-warp-windows-beta/"
    ],
    "id": "cloudflare-vpn",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-28"
   },
   {
    "company": "akamai",
@@ -2745,17 +2751,18 @@
    "pq_algorithms": [
     "ml-dsa"
    ],
-   "notes": "Unreleased development tree: ssh-keygen's default key type switched from Ed25519 to ECDSA P-384 (3 Dec 2026), the default signature preference now puts the ML-DSA-44/Ed25519 hybrid first, then ECDSA P-384 (3-4 Dec), and composite ML-DSA-87/ECDSA P-384 (ssh-mldsa87-p384, draft-ietf-sshm-composite-sigs-01) was added on 5 Dec and enabled in the default proposal after ssh-mldsa44-ed25519 on 7 Dec (commit dates UTC). The default generated key is still classical. On 23 Dec 2026 (UTC) the development tree added SSHFP DNS record types for ssh-mldsa44-ed25519 and ssh-mldsa87-p384 keys, using what the commit calls temporary IANA registrations.",
+   "notes": "Unreleased development tree: ssh-keygen's default key type switched from Ed25519 to ECDSA P-384 (3 Dec 2026), the default signature preference now puts the ML-DSA-44/Ed25519 hybrid first, then ECDSA P-384 (3-4 Dec), and composite ML-DSA-87/ECDSA P-384 (ssh-mldsa87-p384, draft-ietf-sshm-composite-sigs-01) was added on 5 Dec and enabled in the default proposal after ssh-mldsa44-ed25519 on 7 Dec (commit dates UTC). The default generated key is still classical. On 23 Dec 2026 (UTC) the development tree added SSHFP DNS record types for ssh-mldsa44-ed25519 and ssh-mldsa87-p384 keys, using what the commit calls temporary IANA registrations. On 27 Dec 2026 (UTC) the development tree also made ssh-keygen's SSHFP output (-r) print records for the hybrid ML-DSA host keys (ssh-mldsa44-ed25519 and ssh-mldsa87-p384).",
    "sources": [
     "https://www.openssh.com/txt/release-10.6",
     "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8",
     "https://github.com/openssh/openssh-portable/commit/310181f85313f5c12ce7feb506fba3bd6d4880ee",
     "https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94",
     "https://github.com/openssh/openssh-portable/commit/acb35033def774efcce941b470adba3a8aed7bda",
-    "https://github.com/openssh/openssh-portable/commit/0e79d81f133573541b76c7000c3d8468e8d0466e"
+    "https://github.com/openssh/openssh-portable/commit/0e79d81f133573541b76c7000c3d8468e8d0466e",
+    "https://github.com/openssh/openssh-portable/commit/239b74e7686676394d30f735b2842b4163db04cc"
    ],
    "id": "openssl-vpn-2",
-   "last_checked": "2026-12-24"
+   "last_checked": "2026-12-28"
   },
   {
    "company": "openssl",
@@ -2975,7 +2982,7 @@
     "https://letsencrypt.org/2026/06/03/pq-certs.html"
    ],
    "id": "letsencrypt-certs",
-   "last_checked": "2026-12-20"
+   "last_checked": "2026-12-28"
   },
   {
    "company": "letsencrypt",
@@ -2997,7 +3004,7 @@
     "https://community.letsencrypt.org/t/post-quantum-hybrid-tls-for-let-s-encrypt-api/254706"
    ],
    "id": "letsencrypt-kex",
-   "last_checked": "2026-12-20"
+   "last_checked": "2026-12-28"
   },
   {
    "company": "digicert",
@@ -3046,7 +3053,7 @@
     "https://www.sectigo.com/resource-library/sectigo-helps-accelerate-pqc-readiness-for-all"
    ],
    "id": "sectigo-certs",
-   "last_checked": "2026-12-20"
+   "last_checked": "2026-12-28"
   },
   {
    "company": "sectigo",
@@ -3069,7 +3076,7 @@
     "https://www.sectigo.com/resource-library/sectigo-helps-accelerate-pqc-readiness-for-all"
    ],
    "id": "sectigo-certs-2",
-   "last_checked": "2026-12-20"
+   "last_checked": "2026-12-28"
   },
   {
    "company": "okta",

@@ -1,6 +1,41 @@
 {
  "entries": [
   {
+   "date": "2026-12-28",
+   "company": "cloudflare",
+   "type": "implementation",
+   "summary": "Cloudflare changelog (22 Dec 2026, missed by earlier scans): Rulesets gained the cf.tls_origin_key_exchange_group field, which reports the key-exchange group Cloudflare negotiated with the origin (X25519MLKEM768, X25519, P-256, or empty on cache hits), complementing the client-side field. cloudflare-kex-2 notes and sources updated; status unchanged (Partially deployed).",
+   "url": "https://developers.cloudflare.com/changelog/post/2026-12-22-tls-origin-key-exchange-group/"
+  },
+  {
+   "date": "2026-12-28",
+   "company": "cloudflare",
+   "type": "implementation",
+   "summary": "Cloudflare changelog (21 Dec 2026, missed by earlier scans): Cloudflare One Client beta 2026.10.2792.1 for macOS and Windows uses the standardised hybrid X25519MLKEM768 key exchange for MASQUE connections and P-384 key exchange for API and DNS-over-HTTPS connections, supports post-quantum ML-DSA server certificates (enabled for accounts gradually), and no longer falls back from post-quantum encryption unnecessarily after temporary network errors. Beta only; cloudflare-vpn notes updated, status unchanged (Default on for PQ key agreement).",
+   "url": "https://developers.cloudflare.com/changelog/post/2026-12-21-warp-macos-beta/"
+  },
+  {
+   "date": "2026-12-28",
+   "company": "cloudflare",
+   "type": "implementation",
+   "summary": "Cloudflare changelog (18 Dec 2026, missed by earlier scans): the GraphQL Analytics API added JWT discovery (accounts.jwtDiscoveryAdaptiveGroups) to inventory JWT issuers and their signing algorithms, such as RS256, ES256 and ML-DSA-44, for post-quantum migration planning; it samples 1% of requests and does not verify signatures. cloudflare-certs notes and sources updated; status unchanged.",
+   "url": "https://developers.cloudflare.com/changelog/post/2026-12-18-jwt-discovery/"
+  },
+  {
+   "date": "2026-12-28",
+   "company": "cloudflare",
+   "type": "implementation",
+   "summary": "Cloudflare changelog (17 Dec 2026, missed by earlier scans): post-quantum ML-DSA-44 certificate authentication became available in Cloudflare Tunnel as an opt-in beta starting with cloudflared 2026.12.2, enabled with --pq (--post-quantum or TUNNEL_POST_QUANTUM=true), which also requires post-quantum key agreement without classical fallback; bootstrapping still relies on the public WebPKI. This is earlier than the January 2027 opt-in previously recorded. cloudflare-certs proposed field, notes and sources updated; status unchanged (Testing).",
+   "url": "https://developers.cloudflare.com/changelog/post/2026-12-17-pq-mldsa-certificates/"
+  },
+  {
+   "date": "2026-12-28",
+   "company": "openssl",
+   "type": "implementation",
+   "summary": "OpenSSH development tree (27 Dec 2026 UTC, unreleased): ssh-keygen's SSHFP output (-r) now also prints records for the hybrid ML-DSA host keys ssh-mldsa44-ed25519 and ssh-mldsa87-p384. openssl-vpn-2 notes and sources updated; status unchanged.",
+   "url": "https://github.com/openssh/openssh-portable/commit/239b74e7686676394d30f735b2842b4163db04cc"
+  },
+  {
    "date": "2026-12-26",
    "company": "all",
    "type": "plan",
