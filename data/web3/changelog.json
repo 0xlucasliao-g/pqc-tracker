@@ -1,6 +1,41 @@
 {
   "entries": [
     {
+      "date": "2026-12-28",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "Draft EIPs PR #13044 (opened 27 Dec 2026 18:10 UTC / 28 Dec 02:10 SGT, draft PR, open) adds an unnumbered draft Core EIP, Disable Post-Quantum Material Registration: at a fixed block (PQ_REGISTRATION_DISABLE_BLOCK, still TBD) the execution layer disables the two EIP-8483 PQ registration request contracts with one system call each, and from that block the end-of-block dequeue calls stop, so requests still queued are never dequeued. An editor suggested EIP-8588 on 27 Dec 2026 20:23 UTC (28 Dec 04:23 SGT), not yet applied to the file.",
+      "url": "https://github.com/ethereum/EIPs/pull/13044"
+    },
+    {
+      "date": "2026-12-28",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "consensus-specs PR #6111 (opened 27 Dec 2026 15:51 UTC / 23:51 SGT, open) proposes deriving Izar legacy XMSS keys without hashing: the legacy XMSS public key becomes the first 40 bytes of the BLS public key instead of keccak256(pubkey + LEGACY_XMSS_PUBKEY_DOMAIN) + Bytes8(). The legacy deposit key keeps its hash.",
+      "url": "https://github.com/ethereum/consensus-specs/pull/6111"
+    },
+    {
+      "date": "2026-12-28",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "consensus-specs PR #6109 (opened 27 Dec 2026 09:37 UTC / 17:37 SGT, open) proposes giving legacy validators and BLS-form deposits a zero VRF root in Izar instead of one derived from the BLS key, for smaller states and one fewer hash per legacy validator at the upgrade.",
+      "url": "https://github.com/ethereum/consensus-specs/pull/6109"
+    },
+    {
+      "date": "2026-12-28",
+      "chain": "ethereum",
+      "type": "correction",
+      "summary": "The draft Core EIP Application Code for Keyed Accounts (EIPs PR #13041) was assigned EIP-8586 on 27 Dec 2026 04:10 UTC (12:10 SGT); the 27 Dec entry described it as unnumbered. Still an open, unmerged draft PR.",
+      "url": "https://github.com/ethereum/EIPs/pull/13041"
+    },
+    {
+      "date": "2026-12-28",
+      "chain": "ethereum",
+      "type": "correction",
+      "summary": "The draft Codeless Post-Quantum EOAs EIP (EIPs PR #13034) was assigned EIP-8585 on 26 Dec 2026 04:01 UTC (12:01 SGT), as pq.ethereum.org recorded on 26 Dec 2026; the tracker still described it as unnumbered. Still an open, unmerged draft PR.",
+      "url": "https://github.com/ethereum/EIPs/pull/13034"
+    },
+    {
       "date": "2026-12-27",
       "chain": "zcash",
       "type": "proposal",
