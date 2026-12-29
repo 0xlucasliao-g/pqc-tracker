@@ -1,6 +1,48 @@
 {
  "entries": [
   {
+   "date": "2026-12-29",
+   "company": "openssl",
+   "type": "implementation",
+   "summary": "OpenSSH 10.7 (released 28 Dec 2026): adds composite ML-DSA-87/ECDSA P-384 signatures and certificates (ssh-mldsa87-p384) and changes the default signature preference order to prefer ssh-mldsa44-ed25519 and ssh-mldsa87-p384; ssh-keygen's default key type changes from Ed25519 to classical ECDSA P-384. openssl-vpn-2 updated from development-tree wording; status unchanged (Available (opt-in)).",
+   "url": "https://www.openssh.com/txt/release-10.7"
+  },
+  {
+   "date": "2026-12-29",
+   "company": "openssl",
+   "type": "plan",
+   "summary": "OpenSSH 10.7 (28 Dec 2026): default non-PQ key exchange now prefers ecdh-sha2-nistp384 and ecdh-sha2-nistp521 ahead of curve25519-sha256 and ecdh-sha2-nistp256; the next release will disable by default finite-field Diffie-Hellman in the client and elliptic-curve Diffie-Hellman for prime fields below 384 bits in the server. openssl-vpn notes updated; status unchanged (Default on).",
+   "url": "https://www.openssh.com/txt/release-10.7"
+  },
+  {
+   "date": "2026-12-29",
+   "company": "all",
+   "type": "plan",
+   "summary": "South Korea FSC (28 Dec 2026): announced measures for a phased PQC transition in the financial sector, starting with shared core infrastructure and core systems of major financial institutions; virtual asset service providers begin transitioning essential internal services from Q4 2027. Added to the standards timeline.",
+   "url": "https://www.fsc.go.kr/eng/pr010101/88477"
+  },
+  {
+   "date": "2026-12-29",
+   "company": "intel",
+   "type": "implementation",
+   "summary": "Intel Cryptography Primitives Library 2026.3 (released 23 Dec 2026, missed by earlier scans): XMSS, LMS, ML-KEM and ML-DSA are no longer preview features and no longer need IPPCP_PREVIEW_* macros. intel-kms updated; status unchanged (Available (opt-in)).",
+   "url": "https://www.intel.com/content/www/us/en/developer/articles/release-notes/cryptography/2026.html"
+  },
+  {
+   "date": "2026-12-29",
+   "company": "intel",
+   "type": "correction",
+   "summary": "Intel Community thread: Intel stated on 21 Oct 2026 that SGX will not undergo the transition to PQC, while Diamond Rapids is planned to support PQC DICE-based attestation for TDX. intel-certs now limits the proposed PQC attestation to TDX; status unchanged (Proposed).",
+   "url": "https://community.intel.com/t/post-quantum-signatures-for-sgx-tdx-dcap-attestation-planned-and-when/144115"
+  },
+  {
+   "date": "2026-12-29",
+   "company": "apple",
+   "type": "plan",
+   "summary": "Apple Root Program (23 Dec 2026, missed by earlier scans): its first draft MTC policy, due in the new year, will require two cosignatures instead of three, cap certificate validity at 47 days instead of 7, and drop the HSM requirement for mirroring cosigner keys. apple-certs notes updated; status unchanged (Proposed).",
+   "url": "https://groups.google.com/a/chromium.org/g/ct-policy/c/QGZw2ADMXvk/m/pR3A5uRZCAAJ"
+  },
+  {
    "date": "2026-12-28",
    "company": "cloudflare",
    "type": "implementation",

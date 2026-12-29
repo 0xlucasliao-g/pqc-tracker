@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "Web2 Post-Quantum Readiness Tracker",
-  "last_updated": "2026-12-28",
+  "last_updated": "2026-12-29",
   "schema_version": 1,
   "description": "Independent tracker of post-quantum cryptography research and deployment across major technology companies, mapped to the web2 cryptographic lifecycle.",
   "selection": "Companies chosen for the scale of the traffic, devices, keys or payments they secure, across nine segments. A company appears only in layers where public evidence exists or where an explicit gap is notable.",
@@ -412,7 +412,7 @@
     }
    ],
    "probe_hosts": [],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "id": "firefox",
@@ -438,7 +438,7 @@
     }
    ],
    "probe_hosts": [],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "id": "edge",
@@ -470,8 +470,8 @@
    "id": "apple",
    "name": "Apple (Safari, iOS/macOS, iMessage)",
    "segment": "os",
-   "summary": "iOS/macOS 26 advertise X25519MLKEM768 by default in URLSession and Network.framework (Safari included); CryptoKit exposes ML-KEM and ML-DSA; iMessage PQ3 has been PQ since iOS 17.4. Apple's root program plans an MTC policy for TLS and, under policy v2.1 (10 Dec 2026), blocks CA certificates with ECDSA P-256 keys on 15 Mar 2027.",
-   "roadmap": "P-256 CA block 15 Mar 2027; MTC root-program applications expected from late summer 2027",
+   "summary": "iOS/macOS 26 advertise X25519MLKEM768 by default in URLSession and Network.framework (Safari included); CryptoKit exposes ML-KEM and ML-DSA; iMessage PQ3 has been PQ since iOS 17.4. Apple's root program plans to publish its first draft MTC policy for TLS in the new year and, under policy v2.1 (10 Dec 2026), blocks CA certificates with ECDSA P-256 keys on 15 Mar 2027.",
+   "roadmap": "First draft MTC policy in the new year; P-256 CA block 15 Mar 2027; MTC root-program applications expected from late summer 2027",
    "headline": [
     {
      "label": "Quantum-secure TLS in iOS 26",
@@ -498,7 +498,7 @@
     "www.apple.com",
     "www.icloud.com"
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "id": "aws",
@@ -671,7 +671,7 @@
    "probe_hosts": [
     "www.alibabacloud.com"
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "id": "cloudflare",
@@ -717,7 +717,7 @@
    "probe_hosts": [
     "www.akamai.com"
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "id": "fastly",
@@ -824,14 +824,14 @@
    "probe_hosts": [
     "www.samsung.com"
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "id": "openssl",
    "name": "OpenSSL / OpenSSH / Linux",
    "segment": "os",
-   "summary": "OpenSSL 3.5 (Apr 2025) puts X25519MLKEM768 first in the default TLS groups and adds ML-KEM, ML-DSA, SLH-DSA; OpenSSH 10.0 made mlkem768x25519-sha256 the default SSH key exchange and OpenSSH 10.6 enabled the hybrid ssh-mldsa44-ed25519 signature algorithm; Linux 7.0 can sign kernel modules with ML-DSA. OpenSSH's development tree (Dec 2026) now prefers hybrid ML-DSA signatures and adds ML-DSA-87/ECDSA P-384 composite keys.",
-   "roadmap": "Open-source; adoption follows distro releases. Next OpenSSH release (no date) carries P-384 default keys and ssh-mldsa87-p384",
+   "summary": "OpenSSL 3.5 (Apr 2025) puts X25519MLKEM768 first in the default TLS groups and adds ML-KEM, ML-DSA, SLH-DSA; OpenSSH 10.0 made mlkem768x25519-sha256 the default SSH key exchange and OpenSSH 10.6 enabled the hybrid ssh-mldsa44-ed25519 signature algorithm; Linux 7.0 can sign kernel modules with ML-DSA. OpenSSH 10.7 (28 Dec 2026) prefers hybrid ML-DSA signatures by default and adds ML-DSA-87/ECDSA P-384 composite keys.",
+   "roadmap": "Open-source; adoption follows distro releases. Next OpenSSH release (no date) disables by default finite-field Diffie-Hellman in the client and elliptic-curve Diffie-Hellman for prime fields below 384 bits in the server.",
    "headline": [
     {
      "label": "OpenSSL 3.5 hybrid ML-KEM",
@@ -845,7 +845,7 @@
     },
     {
      "label": "OpenSSH hybrid ML-DSA host/user keys",
-     "url": "https://www.openssh.com/txt/release-10.6",
+     "url": "https://www.openssh.com/txt/release-10.7",
      "status": "Opt-in"
     },
     {
@@ -858,7 +858,7 @@
     "www.openssl.org",
     "www.openssh.com"
    ],
-   "last_checked": "2026-12-28"
+   "last_checked": "2026-12-29"
   },
   {
    "id": "signal",
@@ -881,7 +881,7 @@
    "probe_hosts": [
     "signal.org"
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "id": "meta",
@@ -928,7 +928,7 @@
    "probe_hosts": [
     "zoom.us"
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "id": "letsencrypt",
@@ -1035,7 +1035,7 @@
    "probe_hosts": [
     "cpl.thalesgroup.com"
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "id": "entrust",
@@ -1053,7 +1053,7 @@
    "probe_hosts": [
     "www.entrust.com"
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "id": "utimaco",
@@ -1071,7 +1071,7 @@
    "probe_hosts": [
     "utimaco.com"
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "id": "visa",
@@ -1100,7 +1100,7 @@
     "www.visa.com",
     "developer.visa.com"
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "id": "mastercard",
@@ -1119,7 +1119,7 @@
     "www.mastercard.com",
     "developer.mastercard.com"
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "id": "paypal",
@@ -1143,7 +1143,7 @@
     "www.paypal.com",
     "api-m.paypal.com"
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "id": "stripe",
@@ -1186,7 +1186,7 @@
    "probe_hosts": [
     "www.swift.com"
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "id": "intel",
@@ -1250,7 +1250,7 @@
    "probe_hosts": [
     "www.infineon.com"
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   }
  ],
  "rows": [
@@ -1274,7 +1274,7 @@
     "https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/browsers-and-post-quantum-cryptography/4579454"
    ],
    "id": "chrome-kex",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "chrome",
@@ -1301,7 +1301,7 @@
     "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
    ],
    "id": "chrome-certs",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "chrome",
@@ -1323,7 +1323,7 @@
     "https://www.xda-developers.com/google-rushed-replace-cryptographic-signing-key-chrome-before-nsa/"
    ],
    "id": "chrome-codesign",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "chrome",
@@ -1342,7 +1342,7 @@
     "https://arxiv.org/abs/quant-ph/9605043"
    ],
    "id": "chrome-hash",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "firefox",
@@ -1366,7 +1366,7 @@
     "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/"
    ],
    "id": "firefox-kex",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "firefox",
@@ -1391,7 +1391,7 @@
     "https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/Hz2eddjL68c"
    ],
    "id": "firefox-certs",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "firefox",
@@ -1410,7 +1410,7 @@
     "https://arxiv.org/abs/quant-ph/9605043"
    ],
    "id": "firefox-hash",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "edge",
@@ -1481,7 +1481,7 @@
     "https://developer.apple.com/videos/play/wwdc2025/314/"
    ],
    "id": "apple-kex",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "apple",
@@ -1499,14 +1499,15 @@
     "mtc",
     "ml-dsa"
    ],
-   "notes": "Announced 21 Sep 2026; MTC CA applications expected from late summer 2027; draft policy delayed (Nov 2026). Source is Apple's post on the Chromium mtcs list. Apple Root Program Policy v2.1 (effective 10 Dec 2026) adds ECDSA P-256 deprecation: no new subordinate CA certificates with P-256 keys (immediately), no P-256 signing of subscriber certificates or precertificates from 15 Jan 2027, and on 15 Mar 2027 Apple blocks all CA certificates in its program that have a P-256 key. P-384 is not post-quantum; this is an interim step.",
+   "notes": "Announced 21 Sep 2026; MTC CA applications expected from late summer 2027; draft policy delayed (initially expected by end of October 2026). The original announcement is Apple's post on the Chromium mtcs list. On 23 Dec 2026, Apple said on the Chromium ct-policy list that its first draft MTC policy, to be published in the new year, will require two cosignatures instead of three (no ECDSA cosignature from the issuing Operator), cap certificate validity at 47 days instead of 7, and have no HSM requirement for mirroring cosigner keys. Apple Root Program Policy v2.1 (effective 10 Dec 2026) adds ECDSA P-256 deprecation: no new subordinate CA certificates with P-256 keys (immediately), no P-256 signing of subscriber certificates or precertificates from 15 Jan 2027, and on 15 Mar 2027 Apple blocks all CA certificates in its program that have a P-256 key. P-384 is not post-quantum; this is an interim step.",
    "sources": [
     "https://groups.google.com/a/chromium.org/g/mtcs/c/6FPUxIiAdh8",
     "https://cabforum.org/2026/10/07/2026-10-07-minutes-of-the-s/mime-certificate-working-group/",
-    "https://raw.githubusercontent.com/apple/apple-root-program/main/policy.md"
+    "https://raw.githubusercontent.com/apple/apple-root-program/main/policy.md",
+    "https://groups.google.com/a/chromium.org/g/ct-policy/c/QGZw2ADMXvk/m/pR3A5uRZCAAJ"
    ],
    "id": "apple-certs",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "apple",
@@ -1528,7 +1529,7 @@
     "https://support.apple.com/guide/security/quantum-secure-cryptography-apple-devices-secc7c82e533/web"
    ],
    "id": "apple-e2ee",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "apple",
@@ -1552,7 +1553,7 @@
     "https://developer.apple.com/videos/play/wwdc2025/314/"
    ],
    "id": "apple-kms",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "apple",
@@ -1572,7 +1573,7 @@
     "https://support.apple.com/guide/security/quantum-secure-cryptography-apple-devices-secc7c82e533/web"
    ],
    "id": "apple-codesign",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "aws",
@@ -1618,7 +1619,7 @@
     "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/"
    ],
    "id": "aws-kex-2",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "aws",
@@ -1639,7 +1640,7 @@
     "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/"
    ],
    "id": "aws-kex-3",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "aws",
@@ -1685,7 +1686,7 @@
     "https://aws.amazon.com/blogs/security/how-to-create-post-quantum-signatures-using-aws-kms-and-ml-dsa/"
    ],
    "id": "aws-codesign",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "aws",
@@ -1710,7 +1711,7 @@
     "https://aws.amazon.com/blogs/security/using-ml-kem-keys-in-aws-kms-to-replace-rsa-encryption/"
    ],
    "id": "aws-kms",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "aws",
@@ -1753,7 +1754,7 @@
     "https://arxiv.org/abs/quant-ph/9605043"
    ],
    "id": "aws-rest",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "gcp",
@@ -1774,7 +1775,7 @@
     "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap"
    ],
    "id": "gcp-kex",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "gcp",
@@ -1795,7 +1796,7 @@
     "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap"
    ],
    "id": "gcp-kex-2",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "gcp",
@@ -1844,7 +1845,7 @@
     "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap"
    ],
    "id": "gcp-codesign",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "gcp",
@@ -1891,7 +1892,7 @@
     "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap"
    ],
    "id": "gcp-vpn",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "gcp",
@@ -1914,7 +1915,7 @@
     "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap"
    ],
    "id": "gcp-rot",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "azure",
@@ -2208,7 +2209,7 @@
     "https://www.alibabacloud.com/help/en/edge-security-acceleration/esa/user-guide/post-quantum-encryption"
    ],
    "id": "alibaba-kex",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "alibaba",
@@ -2232,7 +2233,7 @@
     "https://www.alibabacloud.com/help/en/kms/cloud-hardware-security-module/product-overview/gvsm-post-quantum-cipher-machine-beta"
    ],
    "id": "alibaba-kms",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "cloudflare",
@@ -2352,7 +2353,7 @@
     "https://www.akamai.com/blog/security/post-quantum-readiness-akamai-deployment"
    ],
    "id": "akamai-kex",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "akamai",
@@ -2374,7 +2375,7 @@
     "https://www.akamai.com/blog/security/post-quantum-readiness-akamai-deployment"
    ],
    "id": "akamai-kex-2",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "akamai",
@@ -2397,7 +2398,7 @@
     "https://www.akamai.com/blog/security/post-quantum-readiness-akamai-deployment"
    ],
    "id": "akamai-certs",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "fastly",
@@ -2419,7 +2420,7 @@
     "https://www.fastly.com/blog/post-quantum-key-exchange-origins"
    ],
    "id": "fastly-kex",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "fastly",
@@ -2462,7 +2463,7 @@
     "https://www.fastly.com/blog/future-proofing-tls-encryption-against-quantum-threats"
    ],
    "id": "fastly-certs",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "windows",
@@ -2667,7 +2668,7 @@
     "https://news.samsung.com/global/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet"
    ],
    "id": "samsung-rest",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "samsung",
@@ -2689,7 +2690,7 @@
     "https://news.samsung.com/global/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet"
    ],
    "id": "samsung-rot",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "openssl",
@@ -2728,12 +2729,13 @@
    "pq_algorithms": [
     "ml-kem"
    ],
-   "notes": "Host and user key signatures are tracked separately (openssl-vpn-2).",
+   "notes": "Host and user key signatures are tracked separately (openssl-vpn-2). OpenSSH 10.7 (28 Dec 2026): among default non-PQ key-exchange algorithms, ecdh-sha2-nistp384 and ecdh-sha2-nistp521 are now preferred ahead of curve25519-sha256 and ecdh-sha2-nistp256. ssh-keyscan -O json reports key-exchange proposals, negotiated algorithms and presented host keys for cryptographic inventories. The next release will disable by default finite-field Diffie-Hellman in the client (already disabled by default in sshd) and elliptic-curve Diffie-Hellman for prime fields below 384 bits in the server; no date was given.",
    "sources": [
-    "https://www.openssh.org/pq.html"
+    "https://www.openssh.org/pq.html",
+    "https://www.openssh.com/txt/release-10.7"
    ],
    "id": "openssl-vpn",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "openssl",
@@ -2746,13 +2748,14 @@
    ],
    "vulnerability": "shor",
    "status": "Available (opt-in)",
-   "proposed": "ssh-mldsa44-ed25519; ssh-mldsa87-p384 (dev tree)",
-   "solution": "Hybrid ML-DSA-44/Ed25519 signatures enabled since OpenSSH 10.6 (6 Oct 2026); keys must be generated with ssh-keygen -t mldsa44-ed25519",
+   "proposed": "ssh-mldsa44-ed25519; ssh-mldsa87-p384",
+   "solution": "Hybrid ML-DSA-44/Ed25519 signatures enabled since OpenSSH 10.6 (6 Oct 2026); OpenSSH 10.7 (28 Dec 2026) adds composite ML-DSA-87/ECDSA P-384 and prefers both hybrid algorithms by default; hybrid keys must be generated explicitly with ssh-keygen -t mldsa44-ed25519 or -t mldsa87-p384",
    "pq_algorithms": [
     "ml-dsa"
    ],
-   "notes": "Unreleased development tree: ssh-keygen's default key type switched from Ed25519 to ECDSA P-384 (3 Dec 2026), the default signature preference now puts the ML-DSA-44/Ed25519 hybrid first, then ECDSA P-384 (3-4 Dec), and composite ML-DSA-87/ECDSA P-384 (ssh-mldsa87-p384, draft-ietf-sshm-composite-sigs-01) was added on 5 Dec and enabled in the default proposal after ssh-mldsa44-ed25519 on 7 Dec (commit dates UTC). The default generated key is still classical. On 23 Dec 2026 (UTC) the development tree added SSHFP DNS record types for ssh-mldsa44-ed25519 and ssh-mldsa87-p384 keys, using what the commit calls temporary IANA registrations. On 27 Dec 2026 (UTC) the development tree also made ssh-keygen's SSHFP output (-r) print records for the hybrid ML-DSA host keys (ssh-mldsa44-ed25519 and ssh-mldsa87-p384).",
+   "notes": "OpenSSH 10.7 (released 28 Dec 2026) ships the changes previously recorded in the development tree. The default public-key signature preference order puts the post-quantum hybrid algorithms ssh-mldsa44-ed25519 and ssh-mldsa87-p384 first. ssh-mldsa87-p384 signatures and certificates follow draft-ietf-sshm-composite-sigs-01. ssh-keygen's default type for new keys changed from Ed25519 to classical ECDSA P-384, so the default generated key is still classical. 10.7 also adds classical ES384 (ECDSA P-384) FIDO/U2F security keys as a short-term migration option, and includes the earlier SSHFP support for hybrid ML-DSA host keys, which used what the development commit called temporary IANA registrations.",
    "sources": [
+    "https://www.openssh.com/txt/release-10.7",
     "https://www.openssh.com/txt/release-10.6",
     "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8",
     "https://github.com/openssh/openssh-portable/commit/310181f85313f5c12ce7feb506fba3bd6d4880ee",
@@ -2762,7 +2765,7 @@
     "https://github.com/openssh/openssh-portable/commit/239b74e7686676394d30f735b2842b4163db04cc"
    ],
    "id": "openssl-vpn-2",
-   "last_checked": "2026-12-28"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "openssl",
@@ -2810,7 +2813,7 @@
     "https://docs.kernel.org/7.0/admin-guide/module-signing.html"
    ],
    "id": "openssl-codesign",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "signal",
@@ -2833,7 +2836,7 @@
     "https://signal.org/docs/specifications/pqxdh/"
    ],
    "id": "signal-e2ee",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "signal",
@@ -2852,7 +2855,7 @@
     "https://signal.org/blog/spqr/"
    ],
    "id": "signal-certs",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "meta",
@@ -2958,7 +2961,7 @@
     "https://news.zoom.com/post-quantum-e2ee/"
    ],
    "id": "zoom-e2ee",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "letsencrypt",
@@ -3148,7 +3151,7 @@
     "https://data-protection-updates.gemalto.com/2026/02/05/luna-hsm-v7-9-1-software-firmware-v7-9-2-and-uc-v10-9-2-now-available/"
    ],
    "id": "thales-kms",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "entrust",
@@ -3173,7 +3176,7 @@
     "https://www.entrust.com/company/newsroom/entrust-nshield-hsms-achieve-validation-from-nist-cryptographic-algorithm-validation-program"
    ],
    "id": "entrust-kms",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "utimaco",
@@ -3246,7 +3249,7 @@
     "https://fintechnews.sg/143315/payments/visa-post-quantum-cryptography/"
    ],
    "id": "visa-certs",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "visa",
@@ -3265,7 +3268,7 @@
     "https://www.emvco.com/news-publications/quantum-computing-and-emv-chip-whats-the-threat/"
    ],
    "id": "visa-rest",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "mastercard",
@@ -3309,7 +3312,7 @@
     "https://www.mastercard.com/global/en/news-and-trends/Insights/2025/post-quantum-cryptography-white-paper.html"
    ],
    "id": "mastercard-certs",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "paypal",
@@ -3351,7 +3354,7 @@
     "https://www.finextra.com/newsarticle/44060/hsbc-and-paypal-tackle-quantum-safe-cryptography-in-payments"
    ],
    "id": "paypal-certs",
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-29",
    "unconfirmed": true,
    "unconfirmed_reason": "The only source is a Finextra news article (29 Apr 2024) about an EPAA working group; PayPal itself has published no PQ certificate or signature plan."
   },
@@ -3418,7 +3421,7 @@
     "https://www.swift.com/interfaces-and-integration/release-79"
    ],
    "id": "swift-certs",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "intel",
@@ -3453,17 +3456,17 @@
    ],
    "vulnerability": "shor",
    "status": "Proposed",
-   "proposed": "PQ attestation from Diamond Rapids",
+   "proposed": "PQC DICE-based TDX attestation from Diamond Rapids",
    "solution": "None on current Xeon 6",
    "pq_algorithms": [
     "ml-dsa"
    ],
-   "notes": "Source is an Intel Community thread answer.",
+   "notes": "Source is an Intel Community thread answer. Intel says SGX will not undergo the transition to PQC; Diamond Rapids will be the last Xeon platform with SGX and is expected to support legacy non-PQC SGX attestation alongside PQC DICE-based attestation.",
    "sources": [
     "https://community.intel.com/t/post-quantum-signatures-for-sgx-tdx-dcap-attestation-planned-and-when/144115"
    ],
    "id": "intel-certs",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "intel",
@@ -3475,18 +3478,19 @@
    ],
    "vulnerability": "shor",
    "status": "Available (opt-in)",
-   "proposed": "ML-DSA, LMS/XMSS",
-   "solution": "2026.1 release",
+   "proposed": "ML-KEM, ML-DSA, LMS/XMSS",
+   "solution": "XMSS, LMS, ML-KEM and ML-DSA are non-preview features since 2026.3 (23 Dec 2026)",
    "pq_algorithms": [
+    "ml-kem",
     "ml-dsa",
     "lms-xmss"
    ],
-   "notes": "",
+   "notes": "Intel Cryptography Primitives Library 2026.3 (released 23 Dec 2026): XMSS, LMS, ML-KEM and ML-DSA no longer require the IPPCP_PREVIEW_* macros. Known issue listed for 2026.3: Intel says ippsXMSSSign() and ippsXMSSKeyGen() were not validated with constant-time execution tests, so resistance to side-channel attacks cannot be guaranteed for this API.",
    "sources": [
     "https://www.intel.com/content/www/us/en/developer/articles/release-notes/cryptography/2026.html"
    ],
    "id": "intel-kms",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "nxp",
@@ -3532,7 +3536,7 @@
     "https://www.infineon.com/products/security-smart-card-solutions/optiga-embedded-security-solutions/optiga-tpm"
    ],
    "id": "infineon-rot",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   },
   {
    "company": "infineon",
@@ -3554,7 +3558,7 @@
     "https://www.infineon.com/technology/post-quantum-cryptography"
    ],
    "id": "infineon-kms",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-29"
   }
  ],
  "standards": [
@@ -3845,6 +3849,14 @@
    "text": "Prime Minister Takaichi instructed ministers to draw up a PQC migration roadmap for government bodies within this fiscal year, move high-priority information systems by 2031 (considering earlier dates for security-critical ones), name responsible officials and start identifying priority systems and cryptography use. The Digital Agency set up a PQC task force the same day.",
    "kind": "statement",
    "url": "https://www.kantei.go.jp/jp/105/actions/202612/25security.html"
+  },
+  {
+   "date": "2026-12-28",
+   "body": "FSC (South Korea)",
+   "title": "Measures for an orderly PQC transition in the financial sector",
+   "text": "South Korea's Financial Services Commission announced plans for a phased financial-sector PQC roadmap, with shared core infrastructure and core systems of major financial institutions migrating first; large financial institutions will be required to submit PQC transition plans to the Financial Supervisory Service. For virtual asset service providers, the gradual transition of internal systems starts with essential services from Q4 2027, and all relevant IT systems follow in 2028-2030.",
+   "kind": "statement",
+   "url": "https://www.fsc.go.kr/eng/pr010101/88477"
   },
   {
    "date": "2027-01-01",
