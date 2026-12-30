@@ -1,6 +1,118 @@
 {
   "entries": [
     {
+      "date": "2026-12-30",
+      "chain": "ethereum",
+      "type": "plan",
+      "summary": "ACDE #252 (29 Dec 2026, 14:00 UTC / 22:00 SGT) agreed to place EIP-8483 post-quantum key registration in a separate execution-layer fork before the frame-transaction fork. Kevaundray Wedderburn presented end of January to early February 2027 as a target window for Izar with PQ Orbit; Lido objected to the short registration period. No activation date was fixed.",
+      "url": "https://ethereum-magicians.org/t/30840"
+    },
+    {
+      "date": "2026-12-30",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "EIPs PR #13065 was merged on 29 Dec 2026 (19:15 UTC / 30 Dec 03:15 SGT): EIP-8558 (PQ Orbit) now uses 40-byte leanXMSS public keys and 40-byte VRF roots, matching EIP-8483, instead of 36-byte keys. EIP-8558 remains Draft.",
+      "url": "https://github.com/ethereum/EIPs/pull/13065"
+    },
+    {
+      "date": "2026-12-30",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "EIPs PR #13058 was merged on 29 Dec 2026 (21:33 UTC / 30 Dec 05:33 SGT): the EIP-8483 validator and builder registration constructors no longer check sent value, and both predeploy addresses changed. EIP-8483 remains Draft.",
+      "url": "https://github.com/ethereum/EIPs/pull/13058"
+    },
+    {
+      "date": "2026-12-30",
+      "chain": "ethereum",
+      "type": "correction",
+      "summary": "The merged Draft EIP-8588 disables the EIP-8483 registration contracts from a fixed timestamp (PQ_REGISTRATION_DISABLE_TIMESTAMP, TBD), starting with the first block at or after it. The tracker still described the earlier design, which disabled them at a fixed block.",
+      "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8588.md"
+    },
+    {
+      "date": "2026-12-30",
+      "chain": "ethereum",
+      "type": "correction",
+      "summary": "EIP-8560 (Temporarily Disable Attester Slashings, Last Call) is now listed in the Glamsterdam meta-EIP EIP-7773: EIPs PR #13023 was merged on 28 Dec 2026 (15:31 UTC / 23:31 SGT). The tracker still described that PR as open.",
+      "url": "https://github.com/ethereum/EIPs/pull/13023"
+    },
+    {
+      "date": "2026-12-30",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "consensus-specs PR #6117 (XMSS validator and builder deposit requests in Izar under EIP-8394) was marked ready for review on 29 Dec 2026 (21:44 UTC / 30 Dec 05:44 SGT). It remains open and unmerged.",
+      "url": "https://github.com/ethereum/consensus-specs/pull/6117"
+    },
+    {
+      "date": "2026-12-30",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "On 29 Dec 2026 (15:16 UTC / 23:16 SGT), jtraglia suggested closing consensus-specs PR #6104 (late post-quantum registrations in Izar), saying the approach was unlikely to be used. The PR itself remains open.",
+      "url": "https://github.com/ethereum/consensus-specs/pull/6104#issuecomment-8190142839"
+    },
+    {
+      "date": "2026-12-30",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "New ERCs PR #2440 (opened 29 Dec 2026 08:38 UTC / 16:38 SGT, open, unmerged) proposes Draft ERC-8593, Accounts with Rolling One-Time Keys: an interface and wallet rules for smart accounts that replace their signing key after each accepted action. The ERC leaves the signature scheme unspecified.",
+      "url": "https://github.com/ethereum/ERCs/pull/2440"
+    },
+    {
+      "date": "2026-12-30",
+      "chain": "zcash",
+      "type": "proposal",
+      "summary": "zips PR #1589 was merged on 29 Dec 2026 (22:08 UTC / 30 Dec 06:08 SGT), marking ZIPs 273, 274, 280 and 333 Final and ZIP 316 Revision 2 Active. These document NU8, which has been active on Zcash Mainnet since 17 Dec 2026; no tracker row changed status.",
+      "url": "https://github.com/zcash/zips/pull/1589"
+    },
+    {
+      "date": "2026-12-30",
+      "chain": "zcash",
+      "type": "proposal",
+      "summary": "zips PR #1630 was merged on 29 Dec 2026 (21:22 UTC / 30 Dec 05:22 SGT), allowing ZIP 316 Revision 2 unified viewing keys to contain both a Sapling item and a post-quantum item. Unified Addresses with a PQ receiver still cannot contain a Sapling receiver.",
+      "url": "https://github.com/zcash/zips/pull/1630"
+    },
+    {
+      "date": "2026-12-30",
+      "chain": "solana",
+      "type": "correction",
+      "summary": "The tracker still led with Solana's 31 Mar 2027 post-quantum target. The Solana Foundation announced on 17 Dec 2026 that core developers target February 2027 for both post-quantum asset security (native signatures starting with ML-DSA-44) and consensus safety (SIMD-0772); Quantumglow remains targeted for end of 2027.",
+      "url": "https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus"
+    },
+    {
+      "date": "2026-12-30",
+      "chain": "solana",
+      "type": "implementation",
+      "summary": "New draft Agave PR #17704 (opened 29 Dec 2026 19:39 UTC / 30 Dec 03:39 SGT, draft PR, open) adds command-line support for SIMD-0772: generating ML-DSA-44 keypairs and registering or unregistering them on vote accounts. It builds on draft PR #17677.",
+      "url": "https://github.com/anza-xyz/agave/pull/17704"
+    },
+    {
+      "date": "2026-12-30",
+      "chain": "polygon",
+      "type": "implementation",
+      "summary": "Bor PR #2724 (opened 28 Dec 2026 13:56 UTC / 21:56 SGT, open, unmerged) adds a separate SLH-DSA-SHA2-128s verification precompile at address 0x0115, split from PR #2516 so that ML-DSA-65 can proceed first. It is not activated in any fork, and its gas cost is provisional.",
+      "url": "https://github.com/0xPolygon/bor/pull/2724"
+    },
+    {
+      "date": "2026-12-29",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "Five post-quantum EIPs were merged into the EIPs repository as Draft: EIP-8588 Disable Post-Quantum Material Registration (PR #13044, 28 Dec 2026 13:20 UTC / 21:20 SGT), and EIP-8581 Post-Quantum Validator Key Rotation (PR #13024), EIP-8585 Codeless Post-Quantum EOAs (PR #13034), EIP-8586 Application Code for Keyed Accounts (PR #13041) and EIP-8576 PQ Light Client Verification (PR #13007), all between 22:29 and 22:32 UTC on 28 Dec 2026 (06:29 to 06:32 SGT on 29 Dec). All remain Draft.",
+      "url": "https://github.com/ethereum/EIPs/pull/13044"
+    },
+    {
+      "date": "2026-12-29",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "consensus-specs PRs #6111 (derive Izar legacy XMSS keys from the first 40 bytes of the BLS public key, without hashing) and #6109 (zero VRF root for legacy validators in Izar) were merged on 28 Dec 2026 at 16:53 and 17:07 UTC (00:53 and 01:07 SGT on 29 Dec).",
+      "url": "https://github.com/ethereum/consensus-specs/pull/6111"
+    },
+    {
+      "date": "2026-12-29",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "Draft consensus-specs PR #6117 (opened 28 Dec 2026 21:39 UTC / 29 Dec 05:39 SGT, open) adds XMSS validator and builder deposit requests to Izar under EIP-8394: new request types 0x07 ValidatorDepositRequest and 0x08 BuilderDepositRequest, which the deposit contract could start emitting after the Izar fork.",
+      "url": "https://github.com/ethereum/consensus-specs/pull/6117"
+    },
+    {
       "date": "2026-12-28",
       "chain": "ethereum",
       "type": "proposal",
