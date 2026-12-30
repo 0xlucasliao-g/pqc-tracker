@@ -1,6 +1,92 @@
 {
  "entries": [
   {
+   "date": "2026-12-30",
+   "company": "android",
+   "type": "plan",
+   "summary": "Android Developers' Blog (29 Dec 2026): Android plans to roll out X25519MLKEM768 as the preferred TLS 1.3 key exchange on supported Android 12 and higher devices through January 2027; for Conscrypt-based surfaces, the rollout targets January 2027 through Google Play system updates, with P-384 preferred ahead of X25519 and P-256 as classical fallback. android-kex and the Android company entry updated; status unchanged (Partially deployed).",
+   "url": "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era"
+  },
+  {
+   "date": "2026-12-30",
+   "company": "android",
+   "type": "plan",
+   "summary": "Android Developers' Blog (29 Dec 2026): private ML-DSA trust anchors planned for early 2027 and an MTC-based post-quantum trust store later in 2027; public ECDSA P-256 root and intermediate CAs to be distrusted shortly after Chrome's March 2027 transition. Added row android-certs (Proposed).",
+   "url": "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era"
+  },
+  {
+   "date": "2026-12-30",
+   "company": "meta",
+   "type": "implementation",
+   "summary": "[unconfirmed] WABetaInfo (24 Dec 2026, missed by earlier scans): WhatsApp was slowly introducing post-quantum protection to some group chats and planned to bring it to calls over the coming months. meta-e2ee notes updated; status unchanged (Partially deployed).",
+   "url": "https://wabetainfo.com/whatsapp-is-rolling-out-post-quantum-encryption-for-messages/",
+   "unconfirmed": true
+  },
+  {
+   "date": "2026-12-30",
+   "company": "gcp",
+   "type": "correction",
+   "summary": "Google Trust Services update of 7 Dec 2026: GTS will revoke all P-256 intermediates on or before 15 Mar 2027. gcp-certs previously recorded the earlier wording that they would be revoked within 90 days; status unchanged (Proposed).",
+   "url": "https://developers.google.com/public-key-infrastructure/updates/december2026-issuing-ca-defaults"
+  },
+  {
+   "date": "2026-12-30",
+   "company": "all",
+   "type": "statement",
+   "summary": "National CERT Pakistan advisory NCA-34.231226 (23 Dec 2026, missed by earlier scans): advises organisations to inventory encryption, upgrade internet-facing systems to TLS 1.3, begin post-quantum or hybrid key exchange where supported and consider ML-KEM, ML-DSA and SLH-DSA. Added to the standards timeline.",
+   "url": "https://pkcert.gov.pk/advisory/26/34.pdf"
+  },
+  {
+   "date": "2026-12-30",
+   "company": "all",
+   "type": "statement",
+   "summary": "[unconfirmed] The Quantum Insider (29 Dec 2026) reproduced a joint press release in which the Bank of Israel and the Israel Innovation Authority announced a regulatory sandbox for piloting PQC and quantum key distribution in finance. Added to the standards timeline.",
+   "url": "https://thequantuminsider.com/2026/12/29/israel-launches-regulatory-sandbox-for-quantum-technologies-in-finance/",
+   "unconfirmed": true
+  },
+  {
+   "date": "2026-12-29",
+   "company": "openssl",
+   "type": "implementation",
+   "summary": "OpenSSH 10.7 (released 28 Dec 2026): adds composite ML-DSA-87/ECDSA P-384 signatures and certificates (ssh-mldsa87-p384) and changes the default signature preference order to prefer ssh-mldsa44-ed25519 and ssh-mldsa87-p384; ssh-keygen's default key type changes from Ed25519 to classical ECDSA P-384. openssl-vpn-2 updated from development-tree wording; status unchanged (Available (opt-in)).",
+   "url": "https://www.openssh.com/txt/release-10.7"
+  },
+  {
+   "date": "2026-12-29",
+   "company": "openssl",
+   "type": "plan",
+   "summary": "OpenSSH 10.7 (28 Dec 2026): default non-PQ key exchange now prefers ecdh-sha2-nistp384 and ecdh-sha2-nistp521 ahead of curve25519-sha256 and ecdh-sha2-nistp256; the next release will disable by default finite-field Diffie-Hellman in the client and elliptic-curve Diffie-Hellman for prime fields below 384 bits in the server. openssl-vpn notes updated; status unchanged (Default on).",
+   "url": "https://www.openssh.com/txt/release-10.7"
+  },
+  {
+   "date": "2026-12-29",
+   "company": "all",
+   "type": "plan",
+   "summary": "South Korea FSC (28 Dec 2026): announced measures for a phased PQC transition in the financial sector, starting with shared core infrastructure and core systems of major financial institutions; virtual asset service providers begin transitioning essential internal services from Q4 2027. Added to the standards timeline.",
+   "url": "https://www.fsc.go.kr/eng/pr010101/88477"
+  },
+  {
+   "date": "2026-12-29",
+   "company": "intel",
+   "type": "implementation",
+   "summary": "Intel Cryptography Primitives Library 2026.3 (released 23 Dec 2026, missed by earlier scans): XMSS, LMS, ML-KEM and ML-DSA are no longer preview features and no longer need IPPCP_PREVIEW_* macros. intel-kms updated; status unchanged (Available (opt-in)).",
+   "url": "https://www.intel.com/content/www/us/en/developer/articles/release-notes/cryptography/2026.html"
+  },
+  {
+   "date": "2026-12-29",
+   "company": "intel",
+   "type": "correction",
+   "summary": "Intel Community thread: Intel stated on 21 Oct 2026 that SGX will not undergo the transition to PQC, while Diamond Rapids is planned to support PQC DICE-based attestation for TDX. intel-certs now limits the proposed PQC attestation to TDX; status unchanged (Proposed).",
+   "url": "https://community.intel.com/t/post-quantum-signatures-for-sgx-tdx-dcap-attestation-planned-and-when/144115"
+  },
+  {
+   "date": "2026-12-29",
+   "company": "apple",
+   "type": "plan",
+   "summary": "Apple Root Program (23 Dec 2026, missed by earlier scans): its first draft MTC policy, due in the new year, will require two cosignatures instead of three, cap certificate validity at 47 days instead of 7, and drop the HSM requirement for mirroring cosigner keys. apple-certs notes updated; status unchanged (Proposed).",
+   "url": "https://groups.google.com/a/chromium.org/g/ct-policy/c/QGZw2ADMXvk/m/pR3A5uRZCAAJ"
+  },
+  {
    "date": "2026-12-28",
    "company": "cloudflare",
    "type": "implementation",
