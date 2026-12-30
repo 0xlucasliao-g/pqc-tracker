@@ -1,11 +1,16 @@
 {
  "meta": {
   "title": "Web2 Post-Quantum Readiness Tracker",
-  "last_updated": "2026-12-29",
+  "last_updated": "2026-12-30",
   "schema_version": 1,
   "description": "Independent tracker of post-quantum cryptography research and deployment across major technology companies, mapped to the web2 cryptographic lifecycle.",
   "selection": "Companies chosen for the scale of the traffic, devices, keys or payments they secure, across nine segments. A company appears only in layers where public evidence exists or where an explicit gap is notable.",
   "context": [
+   {
+    "date": "2026-12-29",
+    "text": "Android plans to roll out X25519MLKEM768 as the preferred TLS 1.3 key exchange on supported Android 12+ devices through January 2027, add private ML-DSA trust anchors in early 2027 and add an MTC trust store later in 2027.",
+    "url": "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era"
+   },
    {
     "date": "2026-12-25",
     "text": "Japan's Prime Minister orders a government PQC roadmap this fiscal year and migration of high-priority systems by 2031; the Digital Agency opens a PQC task force.",
@@ -20,11 +25,6 @@
     "date": "2026-12-10",
     "text": "Apple Root Program Policy v2.1 blocks CA certificates with ECDSA P-256 keys on 15 Mar 2027, matching Chrome and Edge; the same day Google said Play signs new Android apps with hybrid ML-DSA by default and Pixel 11 ships post-quantum secure boot.",
     "url": "https://raw.githubusercontent.com/apple/apple-root-program/main/policy.md"
-   },
-   {
-    "date": "2026-12-04",
-    "text": "Microsoft removes ECDSA P-256 root trust (Windows 23 Feb 2027, Edge 15 Mar 2027) and targets MTCs in Edge in early 2027; Google Trust Services plans an MTC test endpoint in Jan 2027 and ML-DSA ACME account keys from 7 Dec.",
-    "url": "https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/"
    },
    {
     "date": "2026-12-03",
@@ -556,7 +556,7 @@
     "www.googleapis.com",
     "cloud.google.com"
    ],
-   "last_checked": "2026-12-22"
+   "last_checked": "2026-12-30"
   },
   {
    "id": "azure",
@@ -779,9 +779,14 @@
    "id": "android",
    "name": "Google Android",
    "segment": "os",
-   "summary": "Android 17 adds ML-DSA for Verified Boot (AVB) and hardware-backed Keystore keys and APK Signature Scheme v3.2 (hybrid classical + ML-DSA); Google Play applies hybrid signing by default for new apps, and Pixel 11 (Tensor G6, Titan M3) ships post-quantum secure boot from ROM. PQC TLS upgrades, MTCs and ML-KEM in Keystore are announced without dates; Chrome/WebView already default on, while the platform HttpsURLConnection path was reported not to offer ML-KEM by default.",
-   "roadmap": "No dated Android-wide target; PQC TLS, MTCs and Keystore ML-KEM announced (10 Dec 2026) without dates",
+   "summary": "Android 17 adds ML-DSA for Verified Boot (AVB) and hardware-backed Keystore keys and APK Signature Scheme v3.2 (hybrid classical + ML-DSA); Google Play applies hybrid signing by default for new apps, and Pixel 11 (Tensor G6, Titan M3) ships post-quantum secure boot from ROM. On 29 Dec 2026 Google said it plans to roll out X25519MLKEM768 as the preferred TLS 1.3 key exchange on supported Android 12 and higher devices through January 2027, with private ML-DSA trust anchors in early 2027 and a Merkle Tree Certificate trust store later in 2027; Chrome/WebView already default on. ML-KEM in Keystore is announced without a date.",
+   "roadmap": "January 2027: X25519MLKEM768 rollout to Conscrypt on supported Android 12+ devices; early 2027: private ML-DSA trust anchors; later in 2027: MTC trust store; Keystore ML-KEM announced without a date",
    "headline": [
+    {
+     "label": "Securing Android's network connections for the quantum era (29 Dec 2026)",
+     "url": "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era",
+     "status": "Plan"
+    },
     {
      "label": "Post-quantum security on Android (10 Dec 2026)",
      "url": "https://blog.google/security/post-quantum-security-on-android/",
@@ -801,7 +806,7 @@
    "probe_hosts": [
     "developer.android.com"
    ],
-   "last_checked": "2026-12-24"
+   "last_checked": "2026-12-30"
   },
   {
    "id": "samsung",
@@ -905,7 +910,7 @@
     "www.whatsapp.com",
     "www.facebook.com"
    ],
-   "last_checked": "2026-12-23"
+   "last_checked": "2026-12-30"
   },
   {
    "id": "zoom",
@@ -1163,7 +1168,7 @@
     "dashboard.stripe.com",
     "checkout.stripe.com"
    ],
-   "last_checked": "2026-12-22"
+   "last_checked": "2026-12-30"
   },
   {
    "id": "swift",
@@ -1815,7 +1820,7 @@
     "slh-dsa",
     "mtc"
    ],
-   "notes": "GTS (3 Dec 2026) accelerated MTCs from the 2028 roadmap target to a Jan 2027 test endpoint, and will revoke P-256 ECDSA intermediates within 90 days. Before 12 Dec 2026 GTS cut the default and maximum lifetime of ECDSA certificates from its P-256 intermediates from 90 to 60 days (RSA unchanged), as an interim step away from P-256. GTS accepts ML-DSA ACME account keys (RFC 9964) in staging now and in production from the week of 7 Dec 2026; issued certificates are unchanged. Domain 2 target: end of 2028.",
+   "notes": "GTS (3 Dec 2026) accelerated MTCs from the 2028 roadmap target to a Jan 2027 test endpoint, and will revoke all P-256 ECDSA intermediates on or before 15 Mar 2027 (per GTS update of 7 Dec 2026). Before 12 Dec 2026 GTS cut the default and maximum lifetime of ECDSA certificates from its P-256 intermediates from 90 to 60 days (RSA unchanged), as an interim step away from P-256. GTS accepts ML-DSA ACME account keys (RFC 9964) in staging now and in production from the week of 7 Dec 2026; issued certificates are unchanged. Domain 2 target: end of 2028.",
    "sources": [
     "https://developers.google.com/public-key-infrastructure/updates/december2026-issuing-ca-defaults",
     "https://developers.google.com/public-key-infrastructure/updates/december2026-ecdsa-certificate-lifetime",
@@ -1823,7 +1828,7 @@
     "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap"
    ],
    "id": "gcp-certs",
-   "last_checked": "2026-12-22"
+   "last_checked": "2026-12-30"
   },
   {
    "company": "gcp",
@@ -2591,19 +2596,43 @@
    "vulnerability": "shor",
    "status": "Partially deployed",
    "proposed": "X25519MLKEM768 default groups",
-   "solution": "WebView/Chrome default on; Conscrypt 2.7.0 (31 Aug 2026) release notes say TLS uses X25519MLKEM768 by default; the platform HttpsURLConnection path was reported not to offer ML-KEM by default",
+   "solution": "WebView/Chrome default on; Conscrypt 2.7.0 (31 Aug 2026) release notes say TLS uses X25519MLKEM768 by default; the platform HttpsURLConnection path was reported not to offer ML-KEM by default; Google (29 Dec 2026) targets a January 2027 rollout of X25519MLKEM768 as the first default Conscrypt group through Google Play system updates",
    "pq_algorithms": [
     "ml-kem"
    ],
-   "notes": "The Android issue tracker report (Android 17 QPR2 Beta 1) on HttpsURLConnection not offering ML-KEM was closed on 26 Aug 2026 as Won't fix (Intended behavior). No public source confirms a release flag or flag gating, so that wording was removed. Google (10 Dec 2026) says Android is adding PQC TLS upgrades and Merkle Tree Certificates and is working to follow Chrome's P-256 CA timeline, with no release or date given. [unconfirmed] An Android Authority teardown (14 Dec 2026) of Android 18 Beta 1 firmware for the Pixel 9 Pro XL reports that Conscrypt now puts X25519MLKEM768 first in the default key-exchange list for app connections, apparently not limited to apps targeting Android 18, while Android 17 stable does not; Google has not announced this and the code may change before release.",
+   "notes": "The Android issue tracker report (Android 17 QPR2 Beta 1) on HttpsURLConnection not offering ML-KEM was closed on 26 Aug 2026 as Won't fix (Intended behavior). No public source confirms a release flag or flag gating, so that wording was removed. Google (29 Dec 2026) plans to roll out hybrid X25519MLKEM768 as the preferred TLS 1.3 key exchange on supported Android 12 and higher devices through January 2027, automatically and without user setting changes, and to prefer P-384 ahead of X25519 and P-256 in the classical fallback order. For Conscrypt-based surfaces such as HttpsURLConnection and OkHttp in its default TLS configuration, ML-KEM support and P-384 prioritization are targeted for January 2027 through Google Play system updates; the default Conscrypt order is planned to change from X25519, P-256, P-384 to X25519MLKEM768, P-384, X25519, P-256. Bundled custom TLS libraries and raw TLS sockets do not receive these platform updates automatically. [unconfirmed] An Android Authority teardown (14 Dec 2026) of Android 18 Beta 1 firmware for the Pixel 9 Pro XL reports that Conscrypt now puts X25519MLKEM768 first in the default key-exchange list for app connections, apparently not limited to apps targeting Android 18, while Android 17 stable does not; The specific Android 18 Beta 1 findings and their scope remain unverified by Google, and the code may change before release.",
    "sources": [
     "https://issuetracker.google.com/issues/543499043",
     "https://github.com/google/conscrypt/releases",
     "https://blog.google/security/post-quantum-security-on-android/",
-    "https://www.androidauthority.com/android-18-beta-1-quantum-resistant-encryption-apps-apk-teardown-3746149/"
+    "https://www.androidauthority.com/android-18-beta-1-quantum-resistant-encryption-apps-apk-teardown-3746149/",
+    "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era"
    ],
    "id": "android-kex",
    "last_checked": "2026-12-24"
+  },
+  {
+   "company": "android",
+   "layer": "certs",
+   "component": "Platform trust store (WebPKI and private trust anchors)",
+   "vulnerable": [
+    "ecdsa",
+    "rsa"
+   ],
+   "vulnerability": "shor",
+   "status": "Proposed",
+   "proposed": "Private ML-DSA trust anchors in early 2027; post-quantum trust store based on Merkle Tree Certificates later in 2027",
+   "solution": "None shipped",
+   "pq_algorithms": [
+    "ml-dsa",
+    "mtc"
+   ],
+   "notes": "Android Developers' Blog (29 Dec 2026): Android plans to add support for private ML-DSA trust anchors in early 2027 and a post-quantum trust store based on Merkle Tree Certificates (MTCs) later in 2027; Google will share more details and developer testing guidance later. Android also plans to stop trusting public root and intermediate CA certificates using ECDSA P-256 shortly after Chrome's transition in March 2027; ECDSA P-256 leaf certificates remain accepted. Apps with bundled custom TLS libraries will not receive platform updates automatically.",
+   "sources": [
+    "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era"
+   ],
+   "id": "android-certs",
+   "last_checked": "2026-12-30"
   },
   {
    "company": "android",
@@ -2713,7 +2742,7 @@
     "https://openssl-corporation.org/blog/fips-provider-3-5-9-validated-post-quantum-included.html"
    ],
    "id": "openssl-kex",
-   "last_checked": "2026-12-22"
+   "last_checked": "2026-12-30"
   },
   {
    "company": "openssl",
@@ -2790,7 +2819,7 @@
     "https://openssl-corporation.org/blog/fips-provider-3-5-9-validated-post-quantum-included.html"
    ],
    "id": "openssl-certs",
-   "last_checked": "2026-12-22"
+   "last_checked": "2026-12-30"
   },
   {
    "company": "openssl",
@@ -2869,16 +2898,17 @@
    "proposed": "Hybrid post-quantum protection (algorithm not named by Meta)",
    "solution": "Rollout begun for one-to-one messages on mobile and web; more surfaces and platforms to follow in H1 2027",
    "pq_algorithms": [],
-   "notes": "Meta (Engineering at Meta, 21 Dec 2026) says it has begun rolling out hybrid post-quantum protection in WhatsApp's end-to-end encryption, starting with one-to-one messages on mobile and web, with more surfaces and platforms to follow in the first half of 2027, as part of completing its planned mitigations by the end of 2027. Meta does not name the algorithm or protocol used for WhatsApp E2EE in that post; it describes its overall direction as NIST-standardized PQC through reviewed hybrid implementations (ML-KEM for key establishment, ML-DSA for signatures). Messenger is not mentioned. This primary statement supersedes the earlier secondary reports: [unconfirmed] Meta told EFF (3 Dec 2026, by email) it was rolling out post-quantum protections for WhatsApp, and [unconfirmed] WABetaInfo (9 Dec 2026) found a post-quantum encryption indicator under development in WhatsApp beta for Android 2.26.49.2.",
+   "notes": "Meta (Engineering at Meta, 21 Dec 2026) says it has begun rolling out hybrid post-quantum protection in WhatsApp's end-to-end encryption, starting with one-to-one messages on mobile and web, with more surfaces and platforms to follow in the first half of 2027, as part of completing its planned mitigations by the end of 2027. Meta does not name the algorithm or protocol used for WhatsApp E2EE in that post; it describes its overall direction as NIST-standardized PQC through reviewed hybrid implementations (ML-KEM for key establishment, ML-DSA for signatures). Messenger is not mentioned. This primary statement supersedes the earlier secondary reports: [unconfirmed] Meta told EFF (3 Dec 2026, by email) it was rolling out post-quantum protections for WhatsApp, and [unconfirmed] WABetaInfo (9 Dec 2026) found a post-quantum encryption indicator under development in WhatsApp beta for Android 2.26.49.2. [unconfirmed] WABetaInfo (24 Dec 2026) reported that WhatsApp was also slowly introducing the same protection to some group chats and planned to bring it to calls over the coming months; Meta's post does not mention group chats or calls.",
    "sources": [
     "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/",
     "https://engineering.fb.com/2026/04/16/security/post-quantum-cryptography-migration-at-meta-framework-lessons-and-takeaways/",
     "https://qdaycountdown.com/is-whatsapp-quantum-safe/",
     "https://www.eff.org/deeplinks/2026/12/what-weeks-cryptography-news-means-you",
-    "https://wabetainfo.com/whatsapp-is-testing-post-quantum-encryption-on-android/"
+    "https://wabetainfo.com/whatsapp-is-testing-post-quantum-encryption-on-android/",
+    "https://wabetainfo.com/whatsapp-is-rolling-out-post-quantum-encryption-for-messages/"
    ],
    "id": "meta-e2ee",
-   "last_checked": "2026-12-23"
+   "last_checked": "2026-12-30"
   },
   {
    "company": "meta",
@@ -2900,7 +2930,7 @@
     "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/"
    ],
    "id": "meta-kex",
-   "last_checked": "2026-12-23"
+   "last_checked": "2026-12-30"
   },
   {
    "company": "meta",
@@ -2919,7 +2949,7 @@
     "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/"
    ],
    "id": "meta-kex-2",
-   "last_checked": "2026-12-23"
+   "last_checked": "2026-12-30"
   },
   {
    "company": "meta",
@@ -2939,7 +2969,7 @@
     "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/"
    ],
    "id": "meta-kms",
-   "last_checked": "2026-12-23"
+   "last_checked": "2026-12-30"
   },
   {
    "company": "zoom",
@@ -3379,7 +3409,7 @@
     "https://stripe.com/pqc"
    ],
    "id": "stripe-kex",
-   "last_checked": "2026-12-22"
+   "last_checked": "2026-12-30"
   },
   {
    "company": "swift",
@@ -3843,6 +3873,14 @@
    "url": "https://www.iosco.org/library/pubdocs/pdf/IOSCOPD836.pdf"
   },
   {
+   "date": "2026-12-23",
+   "body": "National CERT (Pakistan)",
+   "title": "Advisory NCA-34.231226 on AI-enabled risks to encryption and PQC readiness",
+   "text": "Advises government and public and private organisations to inventory encryption use, replace outdated protocols, upgrade internet-facing systems to TLS 1.3 and begin implementing post-quantum or hybrid key exchange where supported. Also advises preparing to replace certificates and keys with post-quantum alternatives and considering FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA); no deadline given.",
+   "kind": "statement",
+   "url": "https://pkcert.gov.pk/advisory/26/34.pdf"
+  },
+  {
    "date": "2026-12-25",
    "body": "Japan (Prime Minister / Cybersecurity Strategic Headquarters)",
    "title": "Government PQC migration of high-priority systems by 2031",
@@ -3857,6 +3895,16 @@
    "text": "South Korea's Financial Services Commission announced plans for a phased financial-sector PQC roadmap, with shared core infrastructure and core systems of major financial institutions migrating first; large financial institutions will be required to submit PQC transition plans to the Financial Supervisory Service. For virtual asset service providers, the gradual transition of internal systems starts with essential services from Q4 2027, and all relevant IT systems follow in 2028-2030.",
    "kind": "statement",
    "url": "https://www.fsc.go.kr/eng/pr010101/88477"
+  },
+  {
+   "date": "2026-12-29",
+   "body": "Bank of Israel / Israel Innovation Authority",
+   "title": "Regulatory sandbox for quantum technologies in finance",
+   "text": "Joint regulatory sandbox allowing Israeli technology companies to propose pilots testing PQC and quantum key distribution to protect financial systems, including payments, digital signatures and customer identity authentication. The Bank of Israel will provide synthetic financial data and a secure API environment. A separate track covers quantum computing applications in finance.",
+   "kind": "statement",
+   "url": "https://thequantuminsider.com/2026/12/29/israel-launches-regulatory-sandbox-for-quantum-technologies-in-finance/",
+   "unconfirmed": true,
+   "unconfirmed_reason": "The joint press release was found only as reproduced by The Quantum Insider and reported by other news outlets; no copy on the Bank of Israel or Israel Innovation Authority websites was located."
   },
   {
    "date": "2027-01-01",
