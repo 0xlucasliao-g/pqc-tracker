@@ -1,6 +1,111 @@
 {
   "entries": [
     {
+      "date": "2027-01-01",
+      "chain": "bitcoin",
+      "type": "proposal",
+      "summary": "A Delving Bitcoin post proposed an initial two-stage spending mechanism for quantum-vulnerable UTXOs: an unrestricted first spend, followed by a rate limit on the second spend. The author described it as an initial idea.",
+      "url": "https://delvingbitcoin.org/t/a-two-stage-spending-mechanism-for-quantum-vulnerable-bitcoin-utxos/4141"
+    },
+    {
+      "date": "2027-01-01",
+      "chain": "bitcoin",
+      "type": "proposal",
+      "summary": "Strahn published Lightspeed, an early third-party Bitcoin proposal to compress SLH-DSA-128s and SHRINCS fallback signature witnesses using its Loki+Binary proof system; no draft BIP has been published.",
+      "url": "https://delvingbitcoin.org/t/efficient-post-quantum-block-compression-algorithms/4161"
+    },
+    {
+      "date": "2027-01-01",
+      "chain": "bitcoin",
+      "type": "implementation",
+      "summary": "Foundation Devices published optimized SHRINCS signing code for a prototype app; it described the results as a preliminary benchmark, not a production signer.",
+      "url": "https://delvingbitcoin.org/t/shrincs-signing-performance-on-hardware-wallets/3809/6"
+    },
+    {
+      "date": "2027-01-01",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "EIPs PR #12968 merged a rewrite of EIP-8394 (still Draft) into a registry-backed system contract for post-quantum validator and builder deposits and top-ups; an operator can preregister a configuration and a separate funder finalizes it. Deployment constants remain open.",
+      "url": "https://github.com/ethereum/EIPs/pull/12968"
+    },
+    {
+      "date": "2027-01-01",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "A new unnumbered draft EIP, Key Registry Backfill (EIPs PR #13076), proposes recording keys registered through EIP-8483 in the System Registry over multiple blocks; deposits would remain disabled until the backfill finishes.",
+      "url": "https://github.com/ethereum/EIPs/pull/13076"
+    },
+    {
+      "date": "2027-01-01",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "EIPs PR #13078 merged a change to draft EIP-8151 that removes its public-mempool signer tracking, noting that EIP-8141 public mempool rules do not allow a frame transaction's validation prefix to call ecRecover.",
+      "url": "https://github.com/ethereum/EIPs/pull/13078"
+    },
+    {
+      "date": "2027-01-01",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "consensus-specs PR #6144 merged into the Izar specification: ties when selecting the first core are broken with the seed of an earlier epoch, INITIAL_CORE_SEED_EPOCH, which is still TBD.",
+      "url": "https://github.com/ethereum/consensus-specs/pull/6144"
+    },
+    {
+      "date": "2027-01-01",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "consensus-specs PR #6145 merged into the Izar specification so that non-slashed legacy validators already waiting in the exit queue get the same withdrawal delay as other legacy validators exited at the upgrade.",
+      "url": "https://github.com/ethereum/consensus-specs/pull/6145"
+    },
+    {
+      "date": "2027-01-01",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "consensus-specs PR #6146 merged into the Izar specification, limiting the XMSS signatures in an attestation to the maximum number of attesters in a slot (512 on mainnet, previously 131,072).",
+      "url": "https://github.com/ethereum/consensus-specs/pull/6146"
+    },
+    {
+      "date": "2027-01-01",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "An open consensus-specs PR #6147 proposes counting attestations from before the Izar upgrade in Izar fork choice.",
+      "url": "https://github.com/ethereum/consensus-specs/pull/6147"
+    },
+    {
+      "date": "2027-01-01",
+      "chain": "ethereum",
+      "type": "context",
+      "summary": "An ethresear.ch post described Gossipsub-Plus and Gossipsub-PushPull, tested on the orb-devnet-1 post-quantum devnet to reduce duplicate traffic from large post-quantum messages; these changes do not replace consensus-layer transport cryptography.",
+      "url": "https://ethresear.ch/t/pq-orbit-networking-making-room-for-larger-messages-with-gossipsub-plus-and-gossipsub-pushpull/26582"
+    },
+    {
+      "date": "2027-01-01",
+      "chain": "solana",
+      "type": "implementation",
+      "summary": "Three stacked solana-sdk pull requests (#1149, #1150 and #1151) were opened to implement SIMD-0759: typed Ed25519 and ML-DSA-44 signatures, ML-DSA-44 keypairs, and v2 transactions. All three remain open and unmerged.",
+      "url": "https://github.com/anza-xyz/solana-sdk/pull/1151"
+    },
+    {
+      "date": "2027-01-01",
+      "chain": "tron",
+      "type": "proposal",
+      "summary": "New draft TIP-972 specifies how TRON wallets derive and recover post-quantum signing keys from a BIP-39 mnemonic, with a separate derivation path per signature scheme, and how existing accounts can authorize a post-quantum key while keeping their address.",
+      "url": "https://github.com/tronprotocol/tips/issues/972"
+    },
+    {
+      "date": "2027-01-01",
+      "chain": "zcash",
+      "type": "implementation",
+      "summary": "librustzcash PR #3886 merged to main, deriving incoming viewing keys from post-quantum full viewing keys for single-key and ZIP 48 threshold wallets; its SQLite wallet storage still does not accept these keys.",
+      "url": "https://github.com/zcash/librustzcash/pull/3886"
+    },
+    {
+      "date": "2027-01-01",
+      "chain": "dogecoin",
+      "type": "proposal",
+      "summary": "The unnumbered draft Dogecoin DIP for claims on hash-locked outputs (dips PR #14) now signs an opening under a dedicated \"Dogecoin PQ Rescue Opening\" message prefix, so that an ordinary signed message cannot be reused as an opening.",
+      "url": "https://github.com/dogecoin/dips/commit/2a377a66"
+    },
+    {
       "date": "2026-12-31",
       "chain": "all",
       "type": "statement",
