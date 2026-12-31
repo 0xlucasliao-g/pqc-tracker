@@ -1,11 +1,16 @@
 {
  "meta": {
   "title": "Web2 Post-Quantum Readiness Tracker",
-  "last_updated": "2026-12-30",
+  "last_updated": "2026-12-31",
   "schema_version": 1,
   "description": "Independent tracker of post-quantum cryptography research and deployment across major technology companies, mapped to the web2 cryptographic lifecycle.",
   "selection": "Companies chosen for the scale of the traffic, devices, keys or payments they secure, across nine segments. A company appears only in layers where public evidence exists or where an explicit gap is notable.",
   "context": [
+   {
+    "date": "2026-12-30",
+    "text": "NIST accelerates its transition timeline: elliptic curves smaller than 384 bits are deprecated now and disallowed for new protection after 2027; other quantum-vulnerable public-key algorithms are deprecated after 2028 and planned to be generally disallowed after 2032.",
+    "url": "https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition"
+   },
    {
     "date": "2026-12-29",
     "text": "Android plans to roll out X25519MLKEM768 as the preferred TLS 1.3 key exchange on supported Android 12+ devices through January 2027, add private ML-DSA trust anchors in early 2027 and add an MTC trust store later in 2027.",
@@ -30,11 +35,6 @@
     "date": "2026-12-03",
     "text": "Chrome will stop trusting ECDSA P-256 CA keys from 15 Mar 2027 and says MTCs will be available 'very early next year'; Mozilla, Let's Encrypt, Cloudflare and Akamai published accelerated PQ plans the same day.",
     "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
-   },
-   {
-    "date": "2026-12-03",
-    "text": "NIST remains confident in ML-KEM/ML-DSA/SLH-DSA but will publish a more aggressive deprecation timeline for RSA and elliptic curves.",
-    "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security"
    }
   ]
  },
@@ -527,7 +527,7 @@
     "kms.us-east-1.amazonaws.com",
     "aws.amazon.com"
    ],
-   "last_checked": "2026-12-24"
+   "last_checked": "2026-12-31"
   },
   {
    "id": "gcp",
@@ -592,7 +592,7 @@
    "name": "Oracle (OCI & Java)",
    "segment": "cloud",
    "summary": "Oracle JDK 27 (Sep 2026) enables X25519MLKEM768 by default in JSSE (JEP 527), backported to JDK 25.0.5; ML-KEM/ML-DSA APIs backported to JDK 21 and 17 (Oct 2026). On 16 Dec 2026 Oracle said it is accelerating PQC plans across product roadmaps including OCI after the NSA advisory, detailing Oracle Linux 9.7/10.1 (PQC enabled by default in 10.1 with OpenSSL 3.5), Database 19c RU 19.32 and 26ai ML-KEM TLS 1.3, Jipher 20/20.1 FIPS 140-3, and Data Safe Cryptographic Posture Assessment. OCI-specific PQ endpoint/KMS status remains undocumented, except that Autonomous AI Database Serverless documentation (24 Dec 2026) says the service supports TLS 1.3 connections with the hybrid and ml-kem key-exchange groups once clients are configured.",
-   "roadmap": "Hybrid TLS for JDK 21/17 in the January 2027 CPU; JDK 11/8 'in the second half'; ML-DSA TLS authentication in JDK 28; no OCI-wide date",
+   "roadmap": "Hybrid TLS for JDK 21/17 in the January 2027 CPU; JDK 11/8 'in the second half'; ML-DSA TLS authentication in JDK 28; Oracle Database default post-quantum key-exchange groups expected April 2027; no OCI-wide date",
    "headline": [
     {
      "label": "Accelerating PQC path (16 Dec 2026)",
@@ -613,13 +613,18 @@
      "label": "Accelerating transition to PQC (11 Dec 2026)",
      "url": "https://blogs.oracle.com/security/post-quantum-cryptography-strategy",
      "status": "Plan"
+    },
+    {
+     "label": "Database April 2027 cryptographic defaults (30 Dec 2026)",
+     "url": "https://blogs.oracle.com/database/strengthen-oracle-database-cryptography-today-and-prepare-for-the-april-2027-release-update",
+     "status": "Plan"
     }
    ],
    "probe_hosts": [
     "www.oracle.com",
     "cloud.oracle.com"
    ],
-   "last_checked": "2026-12-25"
+   "last_checked": "2026-12-31"
   },
   {
    "id": "ibm",
@@ -694,7 +699,7 @@
    "probe_hosts": [
     "www.cloudflare.com"
    ],
-   "last_checked": "2026-12-28"
+   "last_checked": "2026-12-31"
   },
   {
    "id": "akamai",
@@ -1168,7 +1173,7 @@
     "dashboard.stripe.com",
     "checkout.stripe.com"
    ],
-   "last_checked": "2026-12-30"
+   "last_checked": "2026-12-31"
   },
   {
    "id": "swift",
@@ -1197,7 +1202,7 @@
    "id": "intel",
    "name": "Intel",
    "segment": "chips",
-   "summary": "Quantum-resistant microcode authentication shipped since 2023 (Core Ultra, Xeon 6); deploying CNSA 2.0 algorithms for CPU/SoC firmware; full PQC across all new platforms by 2030. PQ TDX/SGX attestation arrives first with Diamond Rapids. Intel said on 14 Dec 2026 that Core Ultra Series 4 will add PQC protection to critical Intel and OEM boot firmware, and that Ethernet to Atom product lines should complete the transition in one to two years.",
+   "summary": "Quantum-resistant microcode authentication shipped since 2023 (Core Ultra, Xeon 6); deploying CNSA 2.0 algorithms for CPU/SoC firmware; full PQC across all new platforms by 2030. PQC DICE-based TDX attestation is planned for Diamond Rapids; Intel says SGX will not undergo the transition to PQC. Intel said on 14 Dec 2026 that Core Ultra Series 4 will add PQC protection to critical Intel and OEM boot firmware, and that Ethernet to Atom product lines should complete the transition in one to two years.",
    "roadmap": "Full PQC compliance on all new platforms by 2030",
    "headline": [
     {
@@ -1209,7 +1214,7 @@
    "probe_hosts": [
     "www.intel.com"
    ],
-   "last_checked": "2026-12-23"
+   "last_checked": "2026-12-31"
   },
   {
    "id": "nxp",
@@ -1590,11 +1595,11 @@
    "vulnerability": "shor",
    "status": "Default on",
    "proposed": "Hybrid ML-KEM",
-   "solution": "Server-side enforced for any client that offers ML-KEM (FIPS and non-FIPS endpoints for most services; DynamoDB FIPS endpoints are listed as coming soon)",
+   "solution": "Server-side enforced for any client that offers ML-KEM (FIPS and non-FIPS endpoints for most services)",
    "pq_algorithms": [
     "ml-kem"
    ],
-   "notes": "Customers must update SDK/TLS clients to advertise ML-KEM. AWS Security Blog (16 Dec 2026): 90% of AWS services already support PQ key exchange on public endpoints, targeting completion across all public service TLS endpoints and all protocols by Mar 2027; TLS key-exchange logging added to CloudTrail and ELB connection logs. Amazon SES (22 Dec 2026) added hybrid ML-KEM for TLS 1.3 on its API, SMTP sending, email receiving, feedback and Mail Manager ingress endpoints, in all commercial and GovCloud (US) Regions where SES is offered, including FIPS endpoints; clients must offer ML-KEM.",
+   "notes": "Customers must update SDK/TLS clients to advertise ML-KEM. AWS Security Blog (16 Dec 2026): 90% of AWS services already support PQ key exchange on public endpoints, targeting completion across all public service TLS endpoints and all protocols by Mar 2027; TLS key-exchange logging added to CloudTrail and ELB connection logs. Amazon SES (22 Dec 2026) added hybrid ML-KEM for TLS 1.3 on its API, SMTP sending, email receiving, feedback and Mail Manager ingress endpoints, in all commercial and GovCloud (US) Regions where SES is offered, including FIPS endpoints; clients must offer ML-KEM. AWS's confidentiality readiness table (checked 31 Dec 2026) lists hybrid PQ key exchange as launched on DynamoDB FIPS and non-FIPS endpoints in commercial and US GovCloud regions; DynamoDB Accelerator support is listed as coming soon.",
    "sources": [
     "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/",
     "https://docs.aws.amazon.com/kms/latest/developerguide/pqtls.html",
@@ -1603,7 +1608,7 @@
     "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-supports-post-quantum-tls/"
    ],
    "id": "aws-kex",
-   "last_checked": "2026-12-24"
+   "last_checked": "2026-12-31"
   },
   {
    "company": "aws",
@@ -1876,7 +1881,7 @@
     "https://docs.cloud.google.com/kms/docs/release-notes"
    ],
    "id": "gcp-kms",
-   "last_checked": "2026-12-24"
+   "last_checked": "2026-12-31"
   },
   {
    "company": "gcp",
@@ -2448,7 +2453,7 @@
     "https://www.fastly.com/documentation/guides/getting-started/hosts/enabling-post-quantum-key-exchange/"
    ],
    "id": "fastly-kex-2",
-   "last_checked": "2026-12-24"
+   "last_checked": "2026-12-31"
   },
   {
    "company": "fastly",
@@ -2584,7 +2589,7 @@
     "https://blog.google/security/post-quantum-security-on-android/"
    ],
    "id": "android-codesign",
-   "last_checked": "2026-12-24"
+   "last_checked": "2026-12-31"
   },
   {
    "company": "android",
@@ -2609,7 +2614,7 @@
     "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era"
    ],
    "id": "android-kex",
-   "last_checked": "2026-12-24"
+   "last_checked": "2026-12-31"
   },
   {
    "company": "android",
@@ -2655,7 +2660,7 @@
     "https://blog.google/security/post-quantum-security-on-android/"
    ],
    "id": "android-kms",
-   "last_checked": "2026-12-24"
+   "last_checked": "2026-12-31"
   },
   {
    "company": "android",
@@ -2675,7 +2680,7 @@
     "https://blog.google/security/post-quantum-security-on-android/"
    ],
    "id": "android-rot",
-   "last_checked": "2026-12-24"
+   "last_checked": "2026-12-31"
   },
   {
    "company": "samsung",
@@ -3231,7 +3236,7 @@
     "https://utimaco.com/data-protection/gp-hsm/application-package/quantum-protect"
    ],
    "id": "utimaco-kms",
-   "last_checked": "2026-12-24"
+   "last_checked": "2026-12-31"
   },
   {
    "company": "visa",
@@ -3254,7 +3259,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "visa-kex",
-   "last_checked": "2026-12-24"
+   "last_checked": "2026-12-31"
   },
   {
    "company": "visa",
@@ -3320,7 +3325,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "mastercard-kex",
-   "last_checked": "2026-12-24"
+   "last_checked": "2026-12-31"
   },
   {
    "company": "mastercard",
@@ -3364,7 +3369,7 @@
     "https://www.finextra.com/newsarticle/44060/hsbc-and-paypal-tackle-quantum-safe-cryptography-in-payments"
    ],
    "id": "paypal-kex",
-   "last_checked": "2026-12-24"
+   "last_checked": "2026-12-31"
   },
   {
    "company": "paypal",
@@ -3409,7 +3414,7 @@
     "https://stripe.com/pqc"
    ],
    "id": "stripe-kex",
-   "last_checked": "2026-12-30"
+   "last_checked": "2026-12-31"
   },
   {
    "company": "swift",
@@ -3430,7 +3435,7 @@
     "https://github.com/bnb-chain/pqc-tracker/blob/main/data/web2/tls-probes.json"
    ],
    "id": "swift-kex",
-   "last_checked": "2026-12-24"
+   "last_checked": "2026-12-31"
   },
   {
    "company": "swift",
@@ -3475,7 +3480,7 @@
     "https://www.intel.com/content/www/us/en/newsroom/opinion/recent-cryptography-developments.html"
    ],
    "id": "intel-rot",
-   "last_checked": "2026-12-24"
+   "last_checked": "2026-12-31"
   },
   {
    "company": "intel",
@@ -3589,6 +3594,49 @@
    ],
    "id": "infineon-kms",
    "last_checked": "2026-12-29"
+  },
+  {
+   "company": "oracle",
+   "layer": "kex",
+   "component": "Oracle Database 19c and Oracle AI Database 26ai TLS",
+   "vulnerable": [
+    "ecdh"
+   ],
+   "vulnerability": "shor",
+   "status": "Partially deployed",
+   "proposed": "April 2027 release updates: default TLS key-exchange groups 'hybrid, ml-kem, ec'",
+   "solution": "Oracle Database 19c supports TLS 1.3 with post-quantum key exchange from DBRU 19.32 through the opt-in Next Generation cryptographic provider; Oracle AI Database 26ai supports TLS 1.3 with PQC by default",
+   "pq_algorithms": [
+    "ml-kem"
+   ],
+   "notes": "Oracle Database blog (30 Dec 2026): the Legacy provider remains the current default in 19c. Oracle expects Database 19c DBRU 19.35 and Oracle AI Database 26ai DBRU 23.27.2 in April 2027 to make 'hybrid, ml-kem, ec' the default TLS key-exchange groups (in 19c, for the Next Generation provider, which 19.35 is expected to make the default); the 19c Legacy provider would default to 'ec'. In Oracle's table of 19c FIPS behavior with the April 2027 update, hybrid ML-KEM and ML-KEM are supported with the Next Generation provider in FIPS 140-3 mode, but not in FIPS 140-2 mode. Post-quantum key exchange is negotiated only when both endpoints support TLS 1.3 with a common enabled PQC key-exchange group.",
+   "sources": [
+    "https://blogs.oracle.com/database/strengthen-oracle-database-cryptography-today-and-prepare-for-the-april-2027-release-update"
+   ],
+   "id": "oracle-kex-4",
+   "last_checked": "2026-12-31"
+  },
+  {
+   "company": "cloudflare",
+   "layer": "certs",
+   "component": "Cloudflare Access JWT signing",
+   "vulnerable": [
+    "rsa"
+   ],
+   "vulnerability": "shor",
+   "status": "Testing",
+   "proposed": "ML-DSA-44 signatures on tokens sent by Cloudflare Access to origins",
+   "solution": "Beta released 30 Dec 2026; customers can opt in to ML-DSA-44 for individual Access applications",
+   "pq_algorithms": [
+    "ml-dsa"
+   ],
+   "notes": "Opt-in beta configured per application; applications use RS256 by default. Cloudflare advises keeping RS256 for applications that use Cloudflare Tunnel's Protect with Access feature to validate JWTs, because cloudflared does not support validating ML-DSA-44 Access JWTs.",
+   "sources": [
+    "https://developers.cloudflare.com/changelog/post/2026-12-30-access-post-quantum-jwt-signing/",
+    "https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/"
+   ],
+   "id": "cloudflare-certs-2",
+   "last_checked": "2026-12-31"
   }
  ],
  "standards": [
@@ -3668,9 +3716,12 @@
    "date": "2026-10-01",
    "body": "NIST",
    "title": "IR 8547 final",
-   "text": "Quantum-vulnerable public-key algorithms deprecated after 2030 and disallowed after 2035 (112-bit security deprecated 2030).",
+   "text": "Quantum-vulnerable public-key algorithms deprecated after 2030 and disallowed after 2035 (112-bit security deprecated 2030). NIST superseded the IR 8547 transition guidelines on 30 Dec 2026 with its revised cryptographic algorithm transition timelines.",
    "kind": "published",
-   "url": "https://csrc.nist.gov/pubs/ir/8547/final"
+   "url": "https://csrc.nist.gov/pubs/ir/8547/final",
+   "extra_sources": [
+    "https://csrc.nist.gov/projects/crypto-transitions/timelines"
+   ]
   },
   {
    "date": "2026-11-06",
@@ -3724,9 +3775,12 @@
    "date": "2026-12-03",
    "body": "NIST",
    "title": "Statement on recent research",
-   "text": "Remains confident in its PQC standards; will publish a revised, more aggressive deprecation timeline (no new dates yet).",
+   "text": "Remains confident in its PQC standards; said it would publish a revised, more aggressive deprecation timeline, which it published on 30 Dec 2026.",
    "kind": "statement",
-   "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security"
+   "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security",
+   "extra_sources": [
+    "https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition"
+   ]
   },
   {
    "date": "2026-12-03",
@@ -3907,6 +3961,37 @@
    "unconfirmed_reason": "The joint press release was found only as reproduced by The Quantum Insider and reported by other news outlets; no copy on the Bank of Israel or Israel Innovation Authority websites was located."
   },
   {
+   "date": "2026-12-30",
+   "body": "NIST",
+   "title": "Accelerated cryptographic algorithm transition timelines",
+   "text": "NIST deprecates immediately elliptic-curve cryptography on curves smaller than 384 bits, including P-256 and Ed25519; finite-field Diffie-Hellman and MQV with FIPS 186-type parameters are disallowed. These statuses and dates supersede the transition guidelines in SP 800-131A and NIST IR 8547.",
+   "kind": "published",
+   "url": "https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition",
+   "extra_sources": [
+    "https://csrc.nist.gov/projects/crypto-transitions/timelines"
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "body": "ODNI / ONCD / NSA / CISA / NIST",
+   "title": "US government follow-up joint statement on post-quantum cryptography",
+   "text": "Prioritises migration away from DSA, deprecated Diffie-Hellman groups (such as IKE groups 22, 23 and 24), elliptic-curve pairing-based cryptography, and prime-field elliptic curves other than P-384 or P-521 (such as P-256 and Ed25519). DSA, the deprecated Diffie-Hellman groups and pairing-based cryptography should be mitigated immediately. National security systems owners should migrate to CNSA 2.0, or use CNSA 1.0 until CNSA 2.0 implementations are possible.",
+   "kind": "statement",
+   "url": "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography",
+   "extra_sources": [
+    "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/",
+    "https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography"
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "body": "UK NCSC",
+   "title": "NCSC statement on algorithms requiring post-quantum cryptography migration",
+   "text": "Responding to the NSA update, NCSC CEO Richard Horne said it does not change the calculus on PQC migration and reiterated that UK organisations with high-value data, critical systems or complex technical dependencies should work urgently towards the NCSC timelines, particularly completing the highest-priority actions by 1 Jan 2031. The NCSC will keep its timelines and advice under review.",
+   "kind": "statement",
+   "url": "https://www.ncsc.gov.uk/news/statement-on-algorithms-requiring-post-quantum-cryptography-migration"
+  },
+  {
    "date": "2027-01-01",
    "body": "CNSSP 15 / NSA",
    "title": "CNSA 2.0 for new NSS acquisitions",
@@ -3950,14 +4035,31 @@
    "url": "https://dps.ny.gov/order-directing-appropriate-actions-response-developments-cryptography"
   },
   {
+   "date": "2027-12-31",
+   "body": "NIST",
+   "title": "Smaller elliptic curves disallowed after 2027",
+   "text": "After 31 Dec 2027, NIST disallows elliptic-curve cryptography on curves smaller than 384 bits, including P-256 and Ed25519, except for legacy use: verifying signatures and recomputing keys for information already protected.",
+   "kind": "deadline",
+   "url": "https://csrc.nist.gov/projects/crypto-transitions/timelines"
+  },
+  {
+   "date": "2028-12-31",
+   "body": "NIST",
+   "title": "Other quantum-vulnerable public-key algorithms deprecated after 2028",
+   "text": "After 31 Dec 2028, NIST deprecates other quantum-vulnerable public-key algorithms, such as RSA and elliptic-curve cryptography on P-384 and larger curves, under its revised timeline of 30 Dec 2026.",
+   "kind": "deadline",
+   "url": "https://csrc.nist.gov/projects/crypto-transitions/timelines"
+  },
+  {
    "date": "2030-12-31",
    "body": "NIST / US / EU",
    "title": "2030 milestone",
-   "text": "NIST IR 8547: quantum-vulnerable algorithms deprecated after 2030. EO 14412: PQC key establishment on high-value and high-impact federal systems by 31 Dec 2030. EU roadmap: high-risk use cases migrated by end-2030.",
+   "text": "NIST IR 8547: quantum-vulnerable algorithms deprecated after 2030. EO 14412: PQC key establishment on high-value and high-impact federal systems by 31 Dec 2030. EU roadmap: high-risk use cases migrated by end-2030. NIST superseded the IR 8547 transition guidelines on 30 Dec 2026 with its revised cryptographic algorithm transition timelines.",
    "kind": "deadline",
    "url": "https://csrc.nist.gov/pubs/ir/8547/final",
    "extra_sources": [
-    "https://www.enisa.europa.eu/sites/default/files/2026-04/NEW-Fabiana_Da_Pieve_EC-for-sharing.pdf"
+    "https://www.enisa.europa.eu/sites/default/files/2026-04/NEW-Fabiana_Da_Pieve_EC-for-sharing.pdf",
+    "https://csrc.nist.gov/projects/crypto-transitions/timelines"
    ]
   },
   {
@@ -3993,15 +4095,24 @@
    "url": "https://www.kantei.go.jp/jp/105/actions/202612/25security.html"
   },
   {
+   "date": "2032-12-31",
+   "body": "NIST",
+   "title": "Quantum-vulnerable public-key algorithms planned to be disallowed after 2032",
+   "text": "After 31 Dec 2032, quantum-vulnerable public-key algorithms are planned to be generally disallowed, under NIST's revised timeline of 30 Dec 2026.",
+   "kind": "deadline",
+   "url": "https://csrc.nist.gov/projects/crypto-transitions/timelines"
+  },
+  {
    "date": "2035-12-31",
    "body": "NIST / UK / EU",
    "title": "2035 milestone",
-   "text": "NIST IR 8547: quantum-vulnerable public-key algorithms disallowed after 2035. UK NCSC: migration complete by 2035. EU roadmap: remaining systems migrated by 2035.",
+   "text": "NIST IR 8547: quantum-vulnerable public-key algorithms disallowed after 2035. UK NCSC: migration complete by 2035. EU roadmap: remaining systems migrated by 2035. NIST superseded the IR 8547 transition guidelines on 30 Dec 2026 with its revised cryptographic algorithm transition timelines.",
    "kind": "deadline",
    "url": "https://csrc.nist.gov/pubs/ir/8547/final",
    "extra_sources": [
     "https://www.enisa.europa.eu/sites/default/files/2026-04/NEW-Fabiana_Da_Pieve_EC-for-sharing.pdf",
-    "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"
+    "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+    "https://csrc.nist.gov/projects/crypto-transitions/timelines"
    ]
   }
  ]

@@ -1,6 +1,55 @@
 {
  "entries": [
   {
+   "date": "2026-12-31",
+   "company": "all",
+   "type": "standard",
+   "summary": "NIST (30 Dec 2026) published accelerated transition timelines that supersede SP 800-131A and NIST IR 8547: elliptic curves smaller than 384 bits are deprecated now and disallowed after 31 Dec 2027 except for legacy use; other quantum-vulnerable public-key algorithms are deprecated after 31 Dec 2028 and all quantum-vulnerable public-key algorithms are planned to be generally disallowed after 31 Dec 2032. Added standards entries and marked earlier NIST guidelines as superseded.",
+   "url": "https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition"
+  },
+  {
+   "date": "2026-12-31",
+   "company": "all",
+   "type": "statement",
+   "summary": "ODNI, ONCD, NSA, CISA and NIST (30 Dec 2026) issued a follow-up joint statement prioritising migration away from DSA, deprecated Diffie-Hellman groups, pairing-based cryptography and prime-field elliptic curves other than P-384 and P-521. Added to the standards timeline.",
+   "url": "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography"
+  },
+  {
+   "date": "2026-12-31",
+   "company": "all",
+   "type": "statement",
+   "summary": "UK NCSC (30 Dec 2026) said the NSA update does not change its PQC migration advice and reiterated the priority of completing the highest-priority actions by 1 Jan 2031. Added to the standards timeline.",
+   "url": "https://www.ncsc.gov.uk/news/statement-on-algorithms-requiring-post-quantum-cryptography-migration"
+  },
+  {
+   "date": "2026-12-31",
+   "company": "oracle",
+   "type": "plan",
+   "summary": "Oracle Database blog (30 Dec 2026): Oracle expects the April 2027 release updates (19c DBRU 19.35 and AI Database 26ai DBRU 23.27.2) to default TLS key-exchange groups to 'hybrid, ml-kem, ec', with 19c also moving to the Next Generation cryptographic provider by default. Added row oracle-kex-4 (Partially deployed).",
+   "url": "https://blogs.oracle.com/database/strengthen-oracle-database-cryptography-today-and-prepare-for-the-april-2027-release-update"
+  },
+  {
+   "date": "2026-12-31",
+   "company": "cloudflare",
+   "type": "implementation",
+   "summary": "Cloudflare changelog (30 Dec 2026): Cloudflare Access supports post-quantum JWT signing in beta; customers can opt individual Access applications in to ML-DSA-44 for tokens sent to their origins. Added row cloudflare-certs-2 (Testing).",
+   "url": "https://developers.cloudflare.com/changelog/post/2026-12-30-access-post-quantum-jwt-signing/"
+  },
+  {
+   "date": "2026-12-31",
+   "company": "aws",
+   "type": "implementation",
+   "summary": "AWS confidentiality readiness table now lists hybrid PQ key exchange as launched on DynamoDB FIPS and non-FIPS endpoints in commercial and US GovCloud regions; only DynamoDB Accelerator support is listed as coming soon. aws-kex previously said DynamoDB FIPS endpoints were coming soon; status unchanged (Default on).",
+   "url": "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/"
+  },
+  {
+   "date": "2026-12-31",
+   "company": "intel",
+   "type": "correction",
+   "summary": "Corrected the Intel company summary, which still said PQ TDX/SGX attestation arrives first with Diamond Rapids. Intel stated on 21 Oct 2026 that SGX will not undergo the transition to PQC; Diamond Rapids is planned to support PQC DICE-based attestation for TDX.",
+   "url": "https://community.intel.com/t/post-quantum-signatures-for-sgx-tdx-dcap-attestation-planned-and-when/144115"
+  },
+  {
    "date": "2026-12-30",
    "company": "android",
    "type": "plan",
