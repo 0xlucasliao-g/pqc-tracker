@@ -1,6 +1,20 @@
 {
  "entries": [
   {
+   "date": "2027-01-01",
+   "company": "all",
+   "type": "statement",
+   "summary": "NIST's Dustin Moody clarified on pqc-forum (31 Dec 2026) that a disallowed algorithm may continue to be used as a component of an approved hybrid construction; NIST considers RFC 10042 SSH hybrids, including mlkem768x25519-sha256, acceptable under SP 800-56C and SP 800-135. Added to the standards timeline.",
+   "url": "https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/3IPQjVAp6QY/m/abFJA-voBQAJ"
+  },
+  {
+   "date": "2027-01-01",
+   "company": "all",
+   "type": "statement",
+   "summary": "Israel National Cyber Directorate (31 Dec 2026) urged organisations to act immediately to replace mechanisms based on standard elliptic curves, particularly P-256 and Ed25519, excluding P-384 and P-521 for now, and to accelerate cryptographic inventories. Added to the standards timeline.",
+   "url": "https://www.gov.il/he/pages/qu311226"
+  },
+  {
    "date": "2026-12-31",
    "company": "all",
    "type": "standard",

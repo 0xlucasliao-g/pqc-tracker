@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "Web2 Post-Quantum Readiness Tracker",
-  "last_updated": "2026-12-31",
+  "last_updated": "2027-01-01",
   "schema_version": 1,
   "description": "Independent tracker of post-quantum cryptography research and deployment across major technology companies, mapped to the web2 cryptographic lifecycle.",
   "selection": "Companies chosen for the scale of the traffic, devices, keys or payments they secure, across nine segments. A company appears only in layers where public evidence exists or where an explicit gap is notable.",
@@ -653,7 +653,7 @@
     "www.ibm.com",
     "cloud.ibm.com"
    ],
-   "last_checked": "2026-12-25"
+   "last_checked": "2027-01-01"
   },
   {
    "id": "alibaba",
@@ -745,7 +745,7 @@
    "probe_hosts": [
     "www.fastly.com"
    ],
-   "last_checked": "2026-12-24"
+   "last_checked": "2027-01-01"
   },
   {
    "id": "windows",
@@ -1173,7 +1173,7 @@
     "dashboard.stripe.com",
     "checkout.stripe.com"
    ],
-   "last_checked": "2026-12-31"
+   "last_checked": "2027-01-01"
   },
   {
    "id": "swift",
@@ -2106,7 +2106,7 @@
     "https://docs.oracle.com/en/cloud/paas/autonomous-database/serverless/adbsb/connect-prepare-oci-pqc.html"
    ],
    "id": "oracle-kex-2",
-   "last_checked": "2026-12-25"
+   "last_checked": "2027-01-01"
   },
   {
    "company": "oracle",
@@ -2127,7 +2127,7 @@
     "https://docs.oracle.com/en/cloud/paas/autonomous-database/serverless/adbsb/connect-prepare-oci-pqc.html"
    ],
    "id": "oracle-kex-3",
-   "last_checked": "2026-12-25"
+   "last_checked": "2027-01-01"
   },
   {
    "company": "ibm",
@@ -2149,7 +2149,7 @@
     "https://newsroom.ibm.com/blog-ibm-advances-post-quantum-protections-for-clients"
    ],
    "id": "ibm-kex",
-   "last_checked": "2026-12-25"
+   "last_checked": "2027-01-01"
   },
   {
    "company": "ibm",
@@ -2175,7 +2175,7 @@
     "https://newsroom.ibm.com/2026-12-07-ibm-accelerates-efforts-to-help-businesses-and-governments-transition-to-post-quantum-cryptography"
    ],
    "id": "ibm-kms",
-   "last_checked": "2026-12-25"
+   "last_checked": "2027-01-01"
   },
   {
    "company": "ibm",
@@ -2198,7 +2198,7 @@
     "https://www.ibm.com/products/cloud/quantum-safe"
    ],
    "id": "ibm-rot",
-   "last_checked": "2026-12-25"
+   "last_checked": "2027-01-01"
   },
   {
    "company": "alibaba",
@@ -3414,7 +3414,7 @@
     "https://stripe.com/pqc"
    ],
    "id": "stripe-kex",
-   "last_checked": "2026-12-31"
+   "last_checked": "2027-01-01"
   },
   {
    "company": "swift",
@@ -3990,6 +3990,22 @@
    "text": "Responding to the NSA update, NCSC CEO Richard Horne said it does not change the calculus on PQC migration and reiterated that UK organisations with high-value data, critical systems or complex technical dependencies should work urgently towards the NCSC timelines, particularly completing the highest-priority actions by 1 Jan 2031. The NCSC will keep its timelines and advice under review.",
    "kind": "statement",
    "url": "https://www.ncsc.gov.uk/news/statement-on-algorithms-requiring-post-quantum-cryptography-migration"
+  },
+  {
+   "date": "2026-12-31",
+   "body": "NIST",
+   "title": "Clarification on hybrid cryptography under accelerated transition timelines",
+   "text": "Dustin Moody, writing for NIST on pqc-forum, said a disallowed algorithm may continue to be used as a component of an approved hybrid construction, including dual signatures with at least one NIST-approved signature algorithm. NIST considers the RFC 10042 SSH hybrid construction, including mlkem768x25519-sha256, acceptable under SP 800-56C and SP 800-135. Ed448 signatures have the same transition status as P-384 and P-521. NIST expects to publish revised versions of SP 800-131A and NIST IR 8547 shortly.",
+   "kind": "statement",
+   "url": "https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/3IPQjVAp6QY/m/abFJA-voBQAJ"
+  },
+  {
+   "date": "2026-12-31",
+   "body": "Israel National Cyber Directorate",
+   "title": "Call to accelerate replacement of encryption mechanisms ahead of 2027",
+   "text": "Following the US agencies' follow-up warning, Israel's National Cyber Directorate urged organisations to act immediately to replace mechanisms based on standard elliptic curves, particularly P-256 and Ed25519, excluding P-384 and P-521 for now. It also advised accelerating cryptographic inventories, updating replacement priorities and timelines, and working with technology suppliers to speed the transition.",
+   "kind": "statement",
+   "url": "https://www.gov.il/he/pages/qu311226"
   },
   {
    "date": "2027-01-01",
