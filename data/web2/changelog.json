@@ -1,6 +1,13 @@
 {
  "entries": [
   {
+   "date": "2027-01-02",
+   "company": "edge",
+   "type": "correction",
+   "summary": "Corrected edge-kex using Microsoft Learn: the PostQuantumKeyAgreementEnabled policy was removed starting in Microsoft Edge 147, and post-quantum key agreement is now enabled by default and cannot be disabled. The row previously said only that the policy was scheduled for removal in Edge 141. Status unchanged (Default on).",
+   "url": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/postquantumkeyagreementenabled"
+  },
+  {
    "date": "2027-01-01",
    "company": "all",
    "type": "statement",
